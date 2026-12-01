@@ -8,6 +8,8 @@ A clickable concept prototype for Hauls, a library for the links and resources t
 
 **Watch the demo play itself: https://araghupr26.github.io/creatordm-prototype/?play**
 
+**Features (12 looping mini-demos): https://araghupr26.github.io/creatordm-prototype/features.html**
+
 Concept document (13 pages, flows, delivery rules, edge cases, proposed scope): [docs/drops-concept-v5.pdf](docs/drops-concept-v5.pdf). Product requirements (epics, stories, tasks, bugs): [docs/PRD.md](docs/PRD.md)
 
 Educational concept by Archana Raghu Prasad. Not affiliated with Meta or Instagram. Handles and people are invented. All data is fake, and nothing here detects links from real messages.
@@ -21,12 +23,12 @@ On a desktop, the left panel has two tabs. "Watch it play" runs a narrated tour 
 URL options:
 
 - `?play` starts the narrated tour on load.
+- `?mini=N` runs a single looping mini-demo (0-11), used by the features page iframes.
 - `#0` to `#16` jumps to a step in the story.
 - `#x0` and up jumps to an extra screen (search, topics, edge cases, labels, creators).
 - `?light` switches to the light theme.
 - `?board` shows every screen side by side.
-- `?shot=N` shows one bare screen. Add `&scroll=Y` to scroll it.
 
 ## Notes
 
-One HTML file. No dependencies and no build step. The page asks search engines not to index it.
+Three HTML files (index.html, pitch.html, features.html). No dependencies and no build step. The pages ask search engines not to index them.
