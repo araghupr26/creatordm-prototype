@@ -538,7 +538,11 @@ const POSTS=[
 /* ---------- state ---------- */
 let THEME='dark',S,tm=null,ct=null;
 const clone=o=>JSON.parse(JSON.stringify(o));
-function reset(o={}){ S=Object.assign({mode:'before',stack:['feed'],comments:false,commented:false,replied:false,notif:null,sheet:null,waiting:false,waitLink:false,label:null,labelDraft:'',msearch:false,mq:'',early:true,dmIn:false,openedFit:false,accepted:false,browser:null,lists:[],listSheet:null,listDraft:'',focusPost:null,followed:{},profile:null,sent:{},hlId:null,focusMsg:false,autotype:null,capOpen:null,query:'',searchMode:false,recents:['that pasta thing','resume'],topics:clone(TOPICS),topicsSheet:false,tuckSheet:false,filter:'all',toast:null,hl:false,flash:null,following:false,msgs:[],busy:false,draft:'',step:null,postedText:'',data:clone(SEED)},o); }
+const _persist={lists:null,aliases:{}};
+function reset(o={}){ S=Object.assign({mode:'before',stack:['feed'],comments:false,commented:false,replied:false,notif:null,sheet:null,waiting:false,waitLink:false,label:null,labelDraft:'',msearch:false,mq:'',early:true,dmIn:false,openedFit:false,accepted:false,browser:null,lists:[],listSheet:null,listDraft:'',focusPost:null,followed:{},profile:null,sent:{},hlId:null,focusMsg:false,autotype:null,capOpen:null,query:'',searchMode:false,recents:['that pasta thing','resume'],topics:clone(TOPICS),topicsSheet:false,tuckSheet:false,filter:'all',toast:null,hl:false,flash:null,following:false,msgs:[],busy:false,draft:'',step:null,postedText:'',data:clone(SEED)},o);
+  if(_persist.lists&&!o.lists) S.lists=clone(_persist.lists);
+  Object.entries(_persist.aliases).forEach(([id,alias])=>{ const r=S.data.res.find(x=>x.id===id); if(r&&alias) r.alias=alias; });
+}
 reset();
 const cur=()=>S.stack[S.stack.length-1];
 const col=c=>`var(--media-${c})`;
@@ -802,7 +806,7 @@ const linkify=(r,txt)=>r.src==='text'?txt.replace(r.link,`<a class="ulk" data-a=
 function sheet(){
   const r=findRes(S.sheet); if(!r) return ''; const isMsg=r.src==='msg'; const nz=r.noise.after; const kind=r.type==='reel'?'Reel':'Post'; const mine=S.lists.filter(l=>l.ids.includes(r.id));
   const listUI=!S.lists.length?`<button class="addl" data-a="addlist" data-v="${r.id}">${ic('plus',20,'var(--tx)')}<div><b>Add to list</b><span>Group links your own way</span></div></button>`:`<div class="lr">${mine.map(l=>`<button class="lc" data-a="addlist" data-v="${r.id}">${ic('bookmark',13,'currentColor')}${l.n}</button>`).join('')}<button class="lp" data-a="addlist" data-v="${r.id}" aria-label="Add to list">${ic('plus',13,'var(--tx2)')}${mine.length?'':'List'}</button></div>`;
-  const quote=isMsg?`<div class="quote">${r.lines.map(l=>l.u?`<div>• ${l.t}: <a class="ulk" data-a="openurl" data-v="${l.u}">${l.u}</a></div>`:`<div style="margin-bottom:6px">${l.t}</div>`).join('')}</div>`:'';
+  const quote=isMsg?`<div class="quote">${r.lines.map(l=>l.u?`<div>• ${l.t}: <a class="ulk" data-a="openurl" data-v="${l.u}">${l.u}</a></div>`:`<div style="margin-bottom:6px">${l.t}</div>`).join('')}</div>`:r.src==='text'?`<div class="quote"><div style="font-size:12px;color:var(--tx2);margin-bottom:4px">Link found in message text:</div><div>${linkify(r,r.said)}</div></div>`:'';
   const sum=`<div class="sum">${SUM[r.id]||''}<small>You commented <b>${KW[r.id]||'here'}</b> on their ${kind.toLowerCase()}</small></div>`;
   return `<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="big" style="background:${col(r.color)}"><span class="tp">${ic(r.type==='reel'?'reels':'image',13,'#fff')}${kind}</span><button class="pinb ${r.pinned?'on':''}" data-a="pin" data-v="${r.id}" aria-label="${r.pinned?'Unpin':'Pin'}">${ic('pin',18,r.pinned?'#262626':'#fff')}</button><span class="gl">${ic(r.type==='reel'?'play':'image',44,'#fff',r.type==='reel')}</span></div>
   <div><div class="tt">${r.title}<button class="al" data-a="label" data-v="res:${r.id}">${r.alias?'('+r.alias+')':'(add alias)'}</button></div><div class="meta"><button class="cr" data-a="creator" data-v="${r.by}">${dn(r.by)}</button><span class="mc">${r.date}${r.tags.length?' · '+r.tags.join(', '):''}</span></div></div>
@@ -810,7 +814,7 @@ function sheet(){
   ${nz?`<div class="nz">${ic('check',14,'var(--tx2)')}<span>${nz} messages after the link are tucked away.</span></div>`:''}
   <div class="act">${isMsg?'':`<button class="btn p" data-a="open" data-v="${r.id}">Open link</button>`}<button class="btn ${isMsg?'p':'s'}" data-a="gochat" data-v="${r.id}">Go to chat</button></div></div>`;
 }
-const topicsSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Your topics</div><div class="cp">Topics come from the reels and posts you comment on. Turn any off to hide its row.</div><div class="tg">${S.topics.map(t=>`<button class="${t.on?'on':''}" data-a="topic" data-v="${t.n}">${t.on?ic('check',14,'currentColor'):''}${t.n}</button>`).join('')}</div><button class="btn p" data-a="close">Done</button></div>`;
+const topicsSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Your topics</div><div class="cp">Topics come from the tags and metadata of the reels you comment on. Comment on more posts and new topics show up here automatically. Turn any off to hide its row.</div><div class="tg">${S.topics.map(t=>`<button class="${t.on?'on':''}" data-a="topic" data-v="${t.n}">${t.on?ic('check',14,'currentColor'):''}${t.n}</button>`).join('')}</div><button class="btn p" data-a="close">Done</button></div>`;
 const tuckSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Tucked away</div><div class="cp">Hauls tucks away what a creator sends after your link arrives: confirmations, follow-ups and promos. Nothing is deleted. Each message is still in its chat.</div>
   <div><div class="nzrow"><span>Messages after the link</span><span>${noiseTotal()}</span></div></div>
   <div class="cp">Comments and the replies under them are not touched. Creators rely on comments.</div><button class="btn p" data-a="close">Got it</button></div>`;
@@ -889,13 +893,13 @@ scr.addEventListener('click',e=>{
   else if(a==='creator'){ S.sheet=null; S.searchMode=false; S.stack.push('cr:'+v); }
   else if(a==='label'){ const id=v.slice(v.indexOf(':')+1); S.label={kind:'res',id}; S.labelDraft=findRes(id).alias||''; }
   else if(a==='lfill'){ S.labelDraft=v; render(false); const i=document.getElementById('lin'); if(i){i.focus();i.setSelectionRange(v.length,v.length);} return; }
-  else if(a==='lsave'||a==='lremove'){ const d=a==='lremove'?'':S.labelDraft.trim(); findRes(S.label.id).alias=d||undefined; S.label=null; toast(d?'Alias saved':'Alias removed'); }
+  else if(a==='lsave'||a==='lremove'){ const d=a==='lremove'?'':S.labelDraft.trim(); findRes(S.label.id).alias=d||undefined; if(d) _persist.aliases[S.label.id]=d; else delete _persist.aliases[S.label.id]; S.label=null; toast(d?'Alias saved':'Alias removed'); }
   else if(a==='lclose') S.label=null;
   else if(a==='addlist'){ S.listSheet={id:v}; S.listDraft=''; }
   else if(a==='lsclose') S.listSheet=null;
-  else if(a==='lstoggle'){ const l=S.lists.find(x=>x.n===v), id=S.listSheet.id, i=l.ids.indexOf(id); if(i<0) l.ids.push(id); else l.ids.splice(i,1); }
+  else if(a==='lstoggle'){ const l=S.lists.find(x=>x.n===v), id=S.listSheet.id, i=l.ids.indexOf(id); if(i<0) l.ids.push(id); else l.ids.splice(i,1); _persist.lists=clone(S.lists); }
   else if(a==='lsfill'){ S.listDraft=v; render(false); const i=document.getElementById('lsin'); if(i){i.focus();i.setSelectionRange(v.length,v.length);} return; }
-  else if(a==='lscreate'){ const n=S.listDraft.trim(); if(!n){ toast('Name your list first'); } else { const id=S.listSheet.id; let l=S.lists.find(x=>x.n.toLowerCase()===n.toLowerCase()); if(!l){ l={n,ids:[]}; S.lists.push(l); } if(!l.ids.includes(id)) l.ids.push(id); S.listSheet=null; S.listDraft=''; toast('Added to '+l.n); } }
+  else if(a==='lscreate'){ const n=S.listDraft.trim(); if(!n){ toast('Name your list first'); } else { const id=S.listSheet.id; let l=S.lists.find(x=>x.n.toLowerCase()===n.toLowerCase()); if(!l){ l={n,ids:[]}; S.lists.push(l); } if(!l.ids.includes(id)) l.ids.push(id); _persist.lists=clone(S.lists); S.listSheet=null; S.listDraft=''; toast('Added to '+l.n); } }
   else if(a==='requests'){ if(!S.msgs.length) S.msgs=T0(); S.stack.push('req:fitwithtara'); }
   else if(a==='accept'){ S.accepted=true; S.openedFit=true; if(!S.msgs.length) S.msgs=T0(); S.stack=['inbox','chat:fitwithtara']; toast('Accepted. The chat is now in your inbox'); }
   else if(a==='noreq') toast('Not part of this prototype');
@@ -950,7 +954,7 @@ const STORY=[
  ['Search finds it',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],searchMode:true,query:'that pasta thing',lists:LISTS()})),'After']
 ];
 const A=o=>{ if(!o.lists) o.lists=LISTS(); return reset(Object.assign({},AFTER,o)); };
-const LISTS=()=>[{n:'Prompts to reuse',ids:['r3','r1']},{n:'Notion and tools',ids:['r15','r19']}];
+const LISTS=()=>[{n:'Created list',ids:['r3','r1']},{n:'Notion and tools',ids:['r15','r19']}];
 const EXTRA=[
  ['Search and browse',[
   ['—','Recent searches (delete one)',()=>A({stack:['inbox','stuff'],searchMode:true})],
@@ -1240,7 +1244,7 @@ const MINI=[
  }},
  // 10 Lists — add to list
  {name:'Lists across creators',run:async()=>{
-   AT({stack:['inbox','stuff'],sheet:'r16',lists:[{n:'Prompts to reuse',ids:['r3','r1']}]});render();await msleep(1400);
+   AT({stack:['inbox','stuff'],sheet:'r16',lists:[{n:'Created list',ids:['r3','r1']}]});render();await msleep(1400);
    S.listSheet={id:'r16'};S.listDraft='';render();await msleep(2600);
    S.lists[0].ids.push('r16');render();await msleep(1400);
    S.listSheet=null;render();await msleep(500);
