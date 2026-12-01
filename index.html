@@ -943,13 +943,13 @@ const STORY=[
  ["A friend's message is buried",()=>reset(Object.assign({},L0,{stack:['inbox'],flash:'emily'})),'Before'],
  ['Search finds nothing',()=>reset(Object.assign({},L0,{stack:['inbox'],msearch:true,mq:'pasta'})),'Before'],
  ['Scrolling the thread to find the link',()=>reset(Object.assign({},L0,{stack:['inbox','chat:fitwithtara']})),'Before'],
- ['Friends first, Hauls banner',()=>reset(Object.assign({},AFTER,{stack:['inbox']})),'After'],
- ['Hauls',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff']})),'After'],
- ['Resource card',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],sheet:'r6'})),'After'],
- ['Go to chat',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff','chat:fitwithtara'],hl:true})),'After'],
- ['Search finds it',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],searchMode:true,query:'that pasta thing'})),'After']
+ ['Friends first, Hauls banner',()=>reset(Object.assign({},AFTER,{stack:['inbox'],lists:LISTS()})),'After'],
+ ['Hauls',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],lists:LISTS()})),'After'],
+ ['Resource card',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],sheet:'r6',lists:LISTS()})),'After'],
+ ['Go to chat',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff','chat:fitwithtara'],hl:true,lists:LISTS()})),'After'],
+ ['Search finds it',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],searchMode:true,query:'that pasta thing',lists:LISTS()})),'After']
 ];
-const A=o=>reset(Object.assign({},AFTER,o));
+const A=o=>{ if(!o.lists) o.lists=LISTS(); return reset(Object.assign({},AFTER,o)); };
 const LISTS=()=>[{n:'Prompts to reuse',ids:['r3','r1']},{n:'Notion and tools',ids:['r15','r19']}];
 const EXTRA=[
  ['Search and browse',[
@@ -1001,7 +1001,7 @@ function panel(){
 }
 document.getElementById('panel').addEventListener('click',e=>{
   const th=e.target.closest('[data-th]'); if(th){ THEME=th.dataset.th; render(); return; }
-  const m=e.target.closest('[data-m]'); if(m){ S.mode=m.dataset.m; render(); return; }
+  const m=e.target.closest('[data-m]'); if(m){ S.mode=m.dataset.m; if(S.mode==='after'&&!S.lists.length) S.lists=LISTS(); render(); return; }
   const n=e.target.closest('[data-n]'); if(n){ const i=+n.dataset.n; if(S.step!==null&&S.step>=STORY.length-1){ STORY[0][1](); S.step=0; } else { STORY[i][1](); S.step=i; } render(false); return; }
   const s=e.target.closest('[data-s]'); if(s){ const i=+s.dataset.s; STORY[i][1](); S.step=i; render(false); return; }
   const f=e.target.closest('[data-f]'); if(f){ FI[+f.dataset.f](); S.step=null; render(false); }
