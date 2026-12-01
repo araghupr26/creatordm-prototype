@@ -42,7 +42,11 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 .shot{position:relative;background:radial-gradient(ellipse at 50% 50%,#262433 0%,#121117 75%);height:540px;padding-top:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .shot iframe{width:422px;height:894px;border:0;pointer-events:none;transform:scale(0.54);transform-origin:center center;flex-shrink:0}
 .shot .live{position:absolute;top:8px;left:8px;background:rgba(10,10,20,.6);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center;z-index:2;backdrop-filter:blur(8px)}
-.shot .live i{width:6px;height:6px;border-radius:50%;background:#2FBF71;animation:pulse 1.5s infinite}
+.shot .live i{width:6px;height:6px;border-radius:50%;background:#8E8A9C}
+.shot .live b{font-weight:700}
+.card{cursor:pointer;transition:border-color .2s}
+.card.playing{border-color:#6A40F0}
+.card.playing .shot .live i{background:#2FBF71;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
 .num{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--acc)}
@@ -58,8 +62,33 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 .dirs .intro{font-size:16px;color:var(--mute);max-width:680px;line-height:1.5}
 .dirs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
 .dir{border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
-.dir .pic{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.dir .pic svg{width:100%;height:100%;display:block}
+.dir .pic{aspect-ratio:3/2;display:flex;align-items:flex-start;justify-content:center;position:relative;overflow:hidden;padding-top:22px;background:radial-gradient(ellipse at 50% 35%,#262433 0%,#121117 80%)}
+.mph{width:214px;flex:none;border-radius:32px 32px 0 0;background:#2B2A31;padding:6px 6px 0;box-shadow:inset 0 0 0 1.5px #4A4852}
+.mph .scr{background:#000;border-radius:26px 26px 0 0;color:#F5F5F5;padding:9px 12px 0;height:240px;overflow:hidden;font-size:10px;line-height:1.3}
+.mph .sb{display:flex;justify-content:space-between;font-size:8.5px;font-weight:600;padding:0 8px 9px}
+.mph .hd{font-weight:700;font-size:11px;text-align:center;margin-bottom:10px}
+.mph .sec{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:10.5px;margin:0 0 6px}
+.mph .sub{font-size:8px;color:#A8A8A8;font-weight:500}
+.mph .row{display:flex;gap:6px;margin-bottom:10px}
+.mph .row>div{flex:1;min-width:0}
+.mph .th{aspect-ratio:3/4;border-radius:7px;position:relative}
+.mph .th::after{content:'';position:absolute;left:50%;top:50%;border-left:7px solid rgba(255,255,255,.85);border-top:5px solid transparent;border-bottom:5px solid transparent;transform:translate(-35%,-50%)}
+.mph .cap{font-size:8px;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mph .chip{display:inline-flex;align-items:center;background:#251F3D;color:#B9A4FF;font-size:7.5px;font-weight:700;padding:2px 6px;border-radius:99px}
+.mph .nt{background:#1E1E22;border-radius:12px;padding:9px 10px;margin-bottom:10px}
+.mph .nt .top{display:flex;align-items:center;gap:6px;font-size:8px;color:#A8A8A8;margin-bottom:4px}
+.mph .nt .ap{width:16px;height:16px;border-radius:5px;background:#6A40F0;color:#fff;font-size:8px;font-weight:800;display:grid;place-items:center}
+.mph .nt b{display:block;font-size:10px;margin-bottom:2px}
+.mph .li{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid #262626}
+.mph .li i{width:22px;height:28px;border-radius:5px;flex:none}
+.mph .li b{display:block;font-size:9.5px}
+.mph .ch{display:flex;align-items:center;gap:7px;padding-bottom:9px;border-bottom:1px solid #262626;margin:0 -12px 10px;padding-left:12px}
+.mph .av{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700;color:#fff}
+.mph .in{background:#262626;border-radius:14px;padding:7px 10px;max-width:72%;margin-bottom:8px;font-size:9px}
+.mph .out{background:#6A40F0;border-radius:14px;padding:8px;margin-left:auto;width:78%}
+.mph .out .t{font-weight:700;font-size:10px}
+.mph .out .row{margin:6px 0 0}
+.mph .seen{text-align:right;font-size:7.5px;color:#A8A8A8;margin-top:3px}
 .dir .cp{padding:16px 18px 18px}
 .dir h3{font-size:18px;font-weight:800;margin-bottom:6px;letter-spacing:-.005em}
 .dir p{font-size:14.5px;color:var(--mute);line-height:1.5}
@@ -88,37 +117,37 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 
 <header class="hero">
   <div>
-    <div class="kick">Features · 12 looping demos</div>
+    <div class="kick">Features · 12 demos</div>
     <h1>What's inside Hauls.</h1>
-    <p class="lede">Each tile is the live prototype running its own mini-demo on repeat — typing, tapping, scrolling. Pick one to play on the full phone, or try them all.</p>
+    <p class="lede">Each tile is the real prototype, not a recording. Hover over a phone to play its demo from the start. Move away and it finishes the loop, then stops.</p>
   </div>
   <a class="big-cta" href="#grid">Overview ↓</a>
 </header>
 
 <section class="grid" id="grid">
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=0" loading="lazy" scrolling="no" title="Friends first"></iframe></div><div class="body"><div class="num">01</div><h2>Friends first</h2><p>Automated DMs fold into a single row. Friends stay on top.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=0&hover" loading="lazy" scrolling="no" title="Friends first"></iframe></div><div class="body"><div class="num">01</div><h2>Friends first</h2><p>Automated DMs fold into a single row. Friends stay on top.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=1" loading="lazy" scrolling="no" title="Resources as reels"></iframe></div><div class="body"><div class="num">02</div><h2>Resources as reels</h2><p>What you commented on, as thumbnails. Recognition over recall.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=1&hover" loading="lazy" scrolling="no" title="Resources as reels"></iframe></div><div class="body"><div class="num">02</div><h2>Resources as reels</h2><p>What you commented on, as thumbnails. Recognition over recall.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=2" loading="lazy" scrolling="no" title="Link in a button"></iframe></div><div class="body"><div class="num">03</div><h2>Link in a button</h2><p>Resource card: the promise, the link, a way back to the chat.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=2&hover" loading="lazy" scrolling="no" title="Link in a button"></iframe></div><div class="body"><div class="num">03</div><h2>Link in a button</h2><p>Resource card: the promise, the link, a way back to the chat.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=3" loading="lazy" scrolling="no" title="Link in message text"></iframe></div><div class="body"><div class="num">04</div><h2>Link in message text</h2><p>Inline URLs picked up without a button and surfaced on the card.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=3&hover" loading="lazy" scrolling="no" title="Link in message text"></iframe></div><div class="body"><div class="num">04</div><h2>Link in message text</h2><p>Inline URLs picked up without a button and surfaced on the card.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=4" loading="lazy" scrolling="no" title="Link per bullet"></iframe></div><div class="body"><div class="num">05</div><h2>Link per bullet</h2><p>Multi-link messages (five tools, one link each) stay structured.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=4&hover" loading="lazy" scrolling="no" title="Link per bullet"></iframe></div><div class="body"><div class="num">05</div><h2>Link per bullet</h2><p>Multi-link messages (five tools, one link each) stay structured.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=5" loading="lazy" scrolling="no" title="Open stays open"></iframe></div><div class="body"><div class="num">06</div><h2>Open stays open</h2><p>"Go to chat" opens the original thread and scrolls to the link.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=5&hover" loading="lazy" scrolling="no" title="Jump to the message"></iframe></div><div class="body"><div class="num">06</div><h2>Jump to the message</h2><p>Tap "Go to chat" and the original thread opens, scrolled to the message with the link.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=6" loading="lazy" scrolling="no" title="Tag visible in DM"></iframe></div><div class="body"><div class="num">07</div><h2>Tag visible in DM</h2><p>A chip under the delivered message names the alias or list — a back-route into the organized view.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=6&hover" loading="lazy" scrolling="no" title="Tag visible in DM"></iframe></div><div class="body"><div class="num">07</div><h2>Tag visible in DM</h2><p>A chip under the delivered message names the alias or list, so the chat links back to Hauls.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=7" loading="lazy" scrolling="no" title="Waiting on you"></iframe></div><div class="body"><div class="num">08</div><h2>Waiting on you</h2><p>Follow-first and reply-required items wait together; the creator's buttons stay.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=7&hover" loading="lazy" scrolling="no" title="Waiting on you"></iframe></div><div class="body"><div class="num">08</div><h2>Waiting on you</h2><p>Follow-first and reply-required items wait together; the creator's buttons stay.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=8" loading="lazy" scrolling="no" title="Aliases"></iframe></div><div class="body"><div class="num">09</div><h2>Rename to what you remember</h2><p>"Ferment kit" instead of "Fermentation starter kit." Private to you.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=8&hover" loading="lazy" scrolling="no" title="Aliases"></iframe></div><div class="body"><div class="num">09</div><h2>Rename to what you remember</h2><p>"Ferment kit" instead of "Fermentation starter kit." Private to you.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=9" loading="lazy" scrolling="no" title="Lists"></iframe></div><div class="body"><div class="num">10</div><h2>Lists across creators</h2><p>Group resources from different creators into one list.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=9&hover" loading="lazy" scrolling="no" title="Lists"></iframe></div><div class="body"><div class="num">10</div><h2>Lists across creators</h2><p>Group resources from different creators into one list.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=10" loading="lazy" scrolling="no" title="Search by reel"></iframe></div><div class="body"><div class="num">11</div><h2>Search by reel</h2><p>"pasta" finds the pasta reel, even without the sender's handle.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=10&hover" loading="lazy" scrolling="no" title="Search by reel"></iframe></div><div class="body"><div class="num">11</div><h2>Search by reel</h2><p>"pasta" finds the pasta reel, even without the sender's handle.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=11" loading="lazy" scrolling="no" title="Pin"></iframe></div><div class="body"><div class="num">12</div><h2>Pin to top</h2><p>Double-tap any card. Three favorites stay above the fold.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=11&hover" loading="lazy" scrolling="no" title="Pin"></iframe></div><div class="body"><div class="num">12</div><h2>Pin to top</h2><p>Double-tap any card. Three favorites stay above the fold.</p></div></article>
 </section>
 
 <div class="cta-row"><a class="big-cta" href="./">Feature Walkthrough →</a></div>
@@ -130,87 +159,36 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
   <div class="dirs-grid">
 
     <article class="dir">
-      <div class="pic" style="background:linear-gradient(135deg,#6A40F0,#A078FF)">
-        <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(26,32)">
-            <rect x="0" y="0" width="80" height="106" rx="12" fill="#fff" opacity=".92"/>
-            <rect x="12" y="12" width="56" height="60" rx="6" fill="#F4515F"/>
-            <rect x="12" y="78" width="40" height="7" rx="2" fill="#141218"/>
-            <rect x="12" y="90" width="28" height="5" rx="2" fill="#8E8A9C"/>
-
-            <rect x="92" y="18" width="80" height="106" rx="12" fill="#fff" opacity=".92"/>
-            <rect x="104" y="30" width="56" height="60" rx="6" fill="#F28C28"/>
-            <rect x="104" y="96" width="46" height="7" rx="2" fill="#141218"/>
-            <rect x="104" y="108" width="30" height="5" rx="2" fill="#8E8A9C"/>
-
-            <rect x="184" y="6" width="80" height="106" rx="12" fill="#fff" opacity=".92"/>
-            <rect x="196" y="18" width="56" height="60" rx="6" fill="#2F8F5B"/>
-            <rect x="196" y="84" width="48" height="7" rx="2" fill="#141218"/>
-            <rect x="196" y="96" width="26" height="5" rx="2" fill="#8E8A9C"/>
-          </g>
-          <g transform="translate(26,146)">
-            <rect x="0" y="0" width="268" height="36" rx="10" fill="#fff" opacity=".2"/>
-            <circle cx="22" cy="18" r="10" fill="#fff"/>
-            <path d="M18 18l3 3 6-7" stroke="#6A40F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <text x="44" y="23" font-size="13" font-weight="700" fill="#fff" font-family="ui-sans-serif,system-ui">All Workouts · 7 · 3 creators</text>
-          </g>
-        </svg>
-      </div>
+      <div class="pic"><div class="mph"><div class="scr">
+          <div class="sb"><span>9:41</span><span>5G</span></div>
+          <div class="hd">Hauls</div>
+          <div class="sec"><span>Workouts <span class="sub">· 7 from 3 creators</span></span><span class="chip">Auto</span></div>
+          <div class="row"><div><div class="th" style="background:#F4515F"></div><div class="cap">Full body</div></div><div><div class="th" style="background:#F28C28"></div><div class="cap">Mobility reset</div></div><div><div class="th" style="background:#2F8F5B"></div><div class="cap">Leg day plan</div></div></div>
+          <div class="sec"><span>Recipes <span class="sub">· 5 from 2 creators</span></span><span class="chip">Auto</span></div>
+          <div class="row"><div><div class="th" style="background:#3B4FD8"></div></div><div><div class="th" style="background:#A0522D"></div></div><div><div class="th" style="background:#7C4DEB"></div></div></div>
+        </div></div></div>
       <div class="cp"><div class="lbl">01 · Meta AI</div><h3>Smart collections</h3><p>Group by what the reel is about, not by who sent it. Every workout plan from any creator lands in "Workouts." Zero setup.</p></div>
     </article>
 
     <article class="dir">
-      <div class="pic" style="background:linear-gradient(135deg,#F28C28,#F4515F)">
-        <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(40,26)">
-            <rect x="0" y="0" width="240" height="158" rx="16" fill="#fff"/>
-            <rect x="18" y="20" width="110" height="11" rx="3" fill="#141218"/>
-            <rect x="18" y="38" width="200" height="7" rx="2" fill="#8E8A9C"/>
-            <rect x="18" y="52" width="140" height="7" rx="2" fill="#8E8A9C"/>
-            <g transform="translate(18,74)">
-              <rect x="0" y="0" width="204" height="30" rx="8" fill="#F5F4FA"/>
-              <circle cx="16" cy="15" r="6" fill="#F4515F"/>
-              <text x="30" y="19" font-size="11" font-weight="600" fill="#141218" font-family="ui-sans-serif,system-ui">Fermentation kit · not opened</text>
-            </g>
-            <g transform="translate(18,110)">
-              <rect x="0" y="0" width="204" height="30" rx="8" fill="#F5F4FA"/>
-              <circle cx="16" cy="15" r="6" fill="#F28C28"/>
-              <text x="30" y="19" font-size="11" font-weight="600" fill="#141218" font-family="ui-sans-serif,system-ui">Pasta recipe · not opened</text>
-            </g>
-          </g>
-          <circle cx="280" cy="22" r="14" fill="#fff"/>
-          <circle cx="280" cy="22" r="7" fill="#F4515F"/>
-          <text x="277" y="26" font-size="10" font-weight="800" fill="#fff" font-family="ui-sans-serif,system-ui">2</text>
-        </svg>
-      </div>
+      <div class="pic"><div class="mph"><div class="scr">
+          <div class="sb"><span>9:41</span><span>5G</span></div>
+          <div class="nt"><div class="top"><span class="ap">H</span>Hauls · Monday</div><b>Your week in Hauls</b>You asked for 4 workouts and 3 recipes. 2 links aren't opened yet.</div>
+          <div class="li"><i style="background:#F4515F"></i><div><b>Fermentation starter kit</b><span class="sub">Not opened · @fitwithtara</span></div></div>
+          <div class="li"><i style="background:#F28C28"></i><div><b>Weeknight pasta</b><span class="sub">Not opened · @mealprepmandy</span></div></div>
+        </div></div></div>
       <div class="cp"><div class="lbl">02 · Re-engagement</div><h3>Weekly digest</h3><p>"You asked for 4 workouts, 3 recipes. Two links aren't opened yet." A Monday nudge grounded in what you actually saved.</p></div>
     </article>
 
     <article class="dir">
-      <div class="pic" style="background:linear-gradient(135deg,#1F9D8A,#3B4FD8)">
-        <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(60,24)">
-            <rect x="0" y="0" width="200" height="162" rx="18" fill="#fff"/>
-            <rect x="16" y="16" width="130" height="10" rx="3" fill="#141218"/>
-            <rect x="16" y="32" width="90" height="7" rx="2" fill="#8E8A9C"/>
-            <g transform="translate(16,54)">
-              <rect x="0" y="0" width="80" height="52" rx="8" fill="#F28C28"/>
-              <rect x="88" y="0" width="80" height="52" rx="8" fill="#3B4FD8"/>
-              <circle cx="40" cy="26" r="10" fill="#fff" opacity=".9"/>
-              <path d="M36 21v10l9-5z" fill="#F28C28"/>
-              <circle cx="128" cy="26" r="10" fill="#fff" opacity=".9"/>
-              <path d="M124 21v10l9-5z" fill="#3B4FD8"/>
-            </g>
-            <g transform="translate(16,116)">
-              <rect x="0" y="0" width="168" height="36" rx="12" fill="#6A40F0"/>
-              <text x="14" y="23" font-size="13" font-weight="700" fill="#fff" font-family="ui-sans-serif,system-ui">Send to Emily</text>
-              <circle cx="152" cy="18" r="10" fill="#fff" opacity=".3"/>
-              <path d="M148 18h8m-3-3l3 3-3 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-      <div class="cp"><div class="lbl">03 · Soft virality</div><h3>Share a Haul</h3><p>Send a friend your Lisbon trip list — reel thumbnails and links, no creator thread chrome. A quiet growth loop.</p></div>
+      <div class="pic"><div class="mph"><div class="scr">
+          <div class="sb"><span>9:41</span><span>5G</span></div>
+          <div class="ch"><span class="av" style="background:#F4515F">E</span><b style="font-size:10.5px">Emily</b></div>
+          <div class="in">wait what were the Lisbon spots you saved??</div>
+          <div class="out"><div class="t">Lisbon trip</div><div class="sub" style="color:#E4DCFF">6 links · 4 creators</div><div class="row"><div><div class="th" style="background:#F28C28"></div></div><div><div class="th" style="background:#1F9D8A"></div></div><div><div class="th" style="background:#3B4FD8"></div></div></div></div>
+          <div class="seen">Sent</div>
+        </div></div></div>
+      <div class="cp"><div class="lbl">03 · Soft virality</div><h3>Share a Haul</h3><p>Send a friend your Lisbon trip list as reel thumbnails and links, without the creator threads attached. Every share shows someone else what Hauls does.</p></div>
     </article>
 
   </div>
@@ -218,5 +196,17 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 
 <p class="legal">Educational concept. Not affiliated with Meta or Instagram. Handles and people are invented. See the <a href="pitch.html">2-minute pitch</a> for the full case, with sources and metrics.</p>
 </main>
+<script>
+const TOUCH=matchMedia('(hover:none)').matches, IDLE=TOUCH?'Tap to play':'Hover to play';
+document.querySelectorAll('.card').forEach(c=>{
+  const f=c.querySelector('iframe'), b=c.querySelector('.live b'); b.textContent=IDLE;
+  const send=m=>{ try{ f.contentWindow.postMessage({mini:m},'*'); }catch(e){} };
+  if(!TOUCH){ c.addEventListener('mouseenter',()=>send('play')); c.addEventListener('mouseleave',()=>send('finish')); }
+  c.addEventListener('click',()=>{ send('play'); if(TOUCH) send('finish'); });
+});
+addEventListener('message',e=>{ const d=e.data; if(!d||!d.miniState) return;
+  const f=[...document.querySelectorAll('.shot iframe')].find(x=>x.contentWindow===e.source); if(!f) return;
+  const c=f.closest('.card'), on=d.miniState==='playing'; c.classList.toggle('playing',on); c.querySelector('.live b').textContent=on?'Playing':IDLE; });
+</script>
 </body>
 </html>
