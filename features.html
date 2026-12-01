@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Hauls: features</title>
-<meta name="description" content="Feature-by-feature walkthrough of Hauls, a concept for comment-to-DM resources in Instagram DMs.">
+<meta name="description" content="Twelve looping mini-demos of the Hauls concept for comment-to-DM resources in Instagram DMs.">
 <meta name="theme-color" content="#EDEDF0">
 <style>
 :root{
@@ -31,37 +31,49 @@ a{color:var(--acc)}
 
 .wrap{max-width:1180px;margin:0 auto;padding:36px 20px 56px}
 
-.hero{padding:10px 4px 24px;max-width:780px}
+.hero{padding:10px 4px 16px;max-width:820px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
+.hero > div{max-width:620px}
 .kick{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:8px 0 10px;font-weight:800}
 .lede{font-size:17px;color:var(--mute);line-height:1.5}
+.big-cta{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:16px;padding:14px 20px;border-radius:14px;text-decoration:none;white-space:nowrap}
+.big-cta:hover{filter:brightness(1.05)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .shot{position:relative;background:#0A090F;aspect-ratio:9/16;overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-.shot.focus-top img{object-position:top}
-.shot.focus-mid img{object-position:center}
-.shot.focus-bot img{object-position:bottom}
+.shot iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.shot .live{position:absolute;top:8px;left:8px;background:rgba(10,10,20,.6);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center;z-index:2;backdrop-filter:blur(8px)}
+.shot .live i{width:6px;height:6px;border-radius:50%;background:#2FBF71;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
 .num{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--acc)}
 .body h2{font-size:17px;font-weight:700;margin:4px 0 6px;letter-spacing:-.005em}
 .body p{font-size:14px;color:var(--mute);line-height:1.5;flex:1}
-.body a{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;text-decoration:none;color:var(--acc);margin-top:12px}
 
-.lane{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px 26px;margin-top:22px}
-.lane .k{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
-.lane h2{font-size:22px;letter-spacing:-.01em;margin:4px 0 10px;font-weight:800}
-.lane p{font-size:15px;line-height:1.5}
-.lane p+p{margin-top:8px}
-.lane ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:7px}
-.lane li{font-size:15px;padding-left:20px;position:relative;line-height:1.48}
-.lane li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.cta-row{display:flex;justify-content:center;margin-top:28px;margin-bottom:8px}
+.cta-row .big-cta{font-size:18px;padding:16px 26px;border-radius:16px}
 
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-@media (max-width:760px){.two{grid-template-columns:1fr}}
+.dirs{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px 30px}
+.dirs .k{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.dirs h2{font-size:28px;letter-spacing:-.01em;margin:6px 0 8px;font-weight:800}
+.dirs .intro{font-size:16px;color:var(--mute);max-width:680px;line-height:1.5}
+.dirs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+.dir{border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.dir .pic{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.dir .pic svg{width:100%;height:100%;display:block}
+.dir .cp{padding:16px 18px 18px}
+.dir h3{font-size:18px;font-weight:800;margin-bottom:6px;letter-spacing:-.005em}
+.dir p{font-size:14.5px;color:var(--mute);line-height:1.5}
+.dir .lbl{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 
-.legal{font-size:12px;color:var(--mute);text-align:center;margin-top:26px;line-height:1.5}
+.legal{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-height:1.5}
+.legal a{color:var(--mute)}
+
+@media (max-width:700px){
+  .hero{align-items:flex-start}
+  .big-cta{font-size:15px;padding:12px 18px}
+}
 </style>
 </head>
 <body>
@@ -76,67 +88,136 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 <main class="wrap">
 
 <header class="hero">
-  <div class="kick">Features · 12 small demos</div>
-  <h1>Twelve pieces of the Hauls fix.</h1>
-  <p class="lede">Each tile is a real state from the live prototype, cropped to the moment it matters. Tap "See it live" to open the same state on the phone, then try it yourself.</p>
+  <div>
+    <div class="kick">Features · 12 looping demos</div>
+    <h1>What's inside Hauls.</h1>
+    <p class="lede">Each tile is the live prototype running its own mini-demo on repeat — typing, tapping, scrolling. Pick one to play on the full phone, or try them all.</p>
+  </div>
+  <a class="big-cta" href="./">Try out the features →</a>
 </header>
 
 <section class="grid">
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=0" loading="lazy" title="Friends first"></iframe></div><div class="body"><div class="num">01</div><h2>Friends first</h2><p>Automated DMs fold into a single row. Friends stay on top.</p></div></article>
 
-  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-00.png" alt="Friends-first inbox"></div><div class="body"><div class="num">01</div><h2>Friends first</h2><p>Automated DMs fold into a single row. Emily, Jake, Megan and Chris stay on top.</p><a href="./?play">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=1" loading="lazy" title="Resources as reels"></iframe></div><div class="body"><div class="num">02</div><h2>Resources as reels</h2><p>What you commented on, as thumbnails. Recognition over recall.</p></div></article>
 
-  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-01.png" alt="Hauls grid of reel thumbnails"></div><div class="body"><div class="num">02</div><h2>Resources as reels</h2><p>What Nora commented on, as thumbnails. Recognition over recall.</p><a href="./#13">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=2" loading="lazy" title="Link in a button"></iframe></div><div class="body"><div class="num">03</div><h2>Link in a button</h2><p>Resource card: the promise, the link, a way back to the chat.</p></div></article>
 
-  <article class="card"><div class="shot focus-bot"><img src="docs/features/feat-02.png" alt="Resource card with Get the plan button"></div><div class="body"><div class="num">03</div><h2>Link in a button</h2><p>Resource card: what was promised, the link, and a way back to the chat.</p><a href="./#14">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=3" loading="lazy" title="Link in message text"></iframe></div><div class="body"><div class="num">04</div><h2>Link in message text</h2><p>Inline URLs picked up without a button and surfaced on the card.</p></div></article>
 
-  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-03.png" alt="Hauls with a message that pasted the link as text"></div><div class="body"><div class="num">04</div><h2>Link in message text</h2><p>Inline URLs are picked up and surfaced on the card, no button required.</p><a href="./#x16">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=4" loading="lazy" title="Link per bullet"></iframe></div><div class="body"><div class="num">05</div><h2>Link per bullet</h2><p>Multi-link messages (five tools, one link each) stay structured.</p></div></article>
 
-  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-04.png" alt="Hauls resource with shortened link resolved"></div><div class="body"><div class="num">05</div><h2>Shortened links resolved</h2><p>bit.ly and friends are expanded so you see where you're actually going.</p><a href="./">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=5" loading="lazy" title="Open stays open"></iframe></div><div class="body"><div class="num">06</div><h2>Open stays open</h2><p>"Go to chat" opens the original thread and scrolls to the link.</p></div></article>
 
-  <article class="card"><div class="shot focus-mid"><img src="docs/features/feat-05.png" alt="Chat thread scrolled to the highlighted delivered link"></div><div class="body"><div class="num">06</div><h2>Open stays open</h2><p>"Go to chat" opens the original thread and scrolls to the delivered link.</p><a href="./#15">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=6" loading="lazy" title="Tag visible in DM"></iframe></div><div class="body"><div class="num">07</div><h2>Tag visible in DM</h2><p>A chip under the delivered message names the alias or list — a back-route into the organized view.</p></div></article>
 
-  <article class="card"><div class="shot focus-mid"><img src="docs/features/feat-06.png" alt="DM thread with In Hauls chip under the delivered message"></div><div class="body"><div class="num">07</div><h2>Tag visible in the DM</h2><p>A chip under the delivered message names the alias or list — a back-route from the thread to the organized view.</p><a href="./">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=7" loading="lazy" title="Waiting on you"></iframe></div><div class="body"><div class="num">08</div><h2>Waiting on you</h2><p>Follow-first and reply-required items wait together; the creator's buttons stay.</p></div></article>
 
-  <article class="card"><div class="shot focus-mid"><img src="docs/features/feat-07.png" alt="Waiting on you row expanded with gated items"></div><div class="body"><div class="num">08</div><h2>Waiting on you</h2><p>Follow-first and reply-required items wait together. The creator's own buttons stay intact.</p><a href="./">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=8" loading="lazy" title="Aliases"></iframe></div><div class="body"><div class="num">09</div><h2>Rename to what you remember</h2><p>"Glute plan" instead of "4-week glute plan." Private to you.</p></div></article>
 
-  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-08.png" alt="Add alias sheet open"></div><div class="body"><div class="num">09</div><h2>Rename to what you remember</h2><p>"Glute plan" instead of "4-week glute plan." Private to you, shows up in the card and in search.</p><a href="./">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=9" loading="lazy" title="Lists"></iframe></div><div class="body"><div class="num">10</div><h2>Lists across creators</h2><p>Group resources from different creators into one list.</p></div></article>
 
-  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-09.png" alt="Add to list sheet with existing lists"></div><div class="body"><div class="num">10</div><h2>Lists across creators</h2><p>Group resources by purpose — "Prompts to reuse," "Weekend recipes" — with items from any number of creators.</p><a href="./">See it live →</a></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=10" loading="lazy" title="Search by reel"></iframe></div><div class="body"><div class="num">11</div><h2>Search by reel</h2><p>"pasta" finds the pasta reel, even without the sender's handle.</p></div></article>
 
-  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-10.png" alt="Search Hauls for the word pasta"></div><div class="body"><div class="num">11</div><h2>Search by reel</h2><p>"pasta" finds the pasta reel, even when the sender's handle is forgettable.</p><a href="./#16">See it live →</a></div></article>
-
-  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-11.png" alt="Pin a card to keep it on top"></div><div class="body"><div class="num">12</div><h2>Pin to top</h2><p>Double-tap any card to pin it. The three you'll open again stay above the fold.</p><a href="./">See it live →</a></div></article>
-
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=11" loading="lazy" title="Pin"></iframe></div><div class="body"><div class="num">12</div><h2>Pin to top</h2><p>Double-tap any card. Three favorites stay above the fold.</p></div></article>
 </section>
 
-<section class="lane">
-  <div class="k">Not in V1</div>
+<div class="cta-row"><a class="big-cta" href="./">Try out the features →</a></div>
+
+<section class="dirs">
+  <div class="k">Not in V1 · but worth building next</div>
   <h2>Three directions this could go.</h2>
-  <div class="two">
-    <div>
-      <p><b>Smart collections.</b> Meta AI groups resources by topic across creators — "Workouts," "Pasta recipes," "Notion templates" — so the glute plan sits next to Hannah's HIIT plan without manual lists.</p>
-      <p><b>Weekly digest.</b> A Monday summary: "You asked for 4 workouts, 3 recipes, 2 templates. Two links aren't opened yet." A re-engagement nudge grounded in what you actually saved.</p>
-    </div>
-    <div>
-      <p><b>Share a Haul.</b> Send a friend your "Lisbon trip" list. They see the reel thumbnails and links, not the creator thread chrome.</p>
-      <p><b>Creator cover art with Muse Image.</b> User lists get an auto-generated cover from Muse that matches the contents, like a playlist cover.</p>
-    </div>
+  <p class="intro">Hauls V1 organizes what creators already send. V2 could use Meta's AI stack to add structure that the user never has to set up by hand.</p>
+  <div class="dirs-grid">
+
+    <article class="dir">
+      <div class="pic" style="background:linear-gradient(135deg,#6A40F0,#A078FF)">
+        <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(26,32)">
+            <rect x="0" y="0" width="80" height="106" rx="12" fill="#fff" opacity=".92"/>
+            <rect x="12" y="12" width="56" height="60" rx="6" fill="#F4515F"/>
+            <rect x="12" y="78" width="40" height="7" rx="2" fill="#141218"/>
+            <rect x="12" y="90" width="28" height="5" rx="2" fill="#8E8A9C"/>
+
+            <rect x="92" y="18" width="80" height="106" rx="12" fill="#fff" opacity=".92"/>
+            <rect x="104" y="30" width="56" height="60" rx="6" fill="#F28C28"/>
+            <rect x="104" y="96" width="46" height="7" rx="2" fill="#141218"/>
+            <rect x="104" y="108" width="30" height="5" rx="2" fill="#8E8A9C"/>
+
+            <rect x="184" y="6" width="80" height="106" rx="12" fill="#fff" opacity=".92"/>
+            <rect x="196" y="18" width="56" height="60" rx="6" fill="#2F8F5B"/>
+            <rect x="196" y="84" width="48" height="7" rx="2" fill="#141218"/>
+            <rect x="196" y="96" width="26" height="5" rx="2" fill="#8E8A9C"/>
+          </g>
+          <g transform="translate(26,146)">
+            <rect x="0" y="0" width="268" height="36" rx="10" fill="#fff" opacity=".2"/>
+            <circle cx="22" cy="18" r="10" fill="#fff"/>
+            <path d="M18 18l3 3 6-7" stroke="#6A40F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="44" y="23" font-size="13" font-weight="700" fill="#fff" font-family="ui-sans-serif,system-ui">All Workouts · 7 · 3 creators</text>
+          </g>
+        </svg>
+      </div>
+      <div class="cp"><div class="lbl">01 · Meta AI</div><h3>Smart collections</h3><p>Group by what the reel is about, not by who sent it. Every workout plan from any creator lands in "Workouts." Zero setup.</p></div>
+    </article>
+
+    <article class="dir">
+      <div class="pic" style="background:linear-gradient(135deg,#F28C28,#F4515F)">
+        <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(40,26)">
+            <rect x="0" y="0" width="240" height="158" rx="16" fill="#fff"/>
+            <rect x="18" y="20" width="110" height="11" rx="3" fill="#141218"/>
+            <rect x="18" y="38" width="200" height="7" rx="2" fill="#8E8A9C"/>
+            <rect x="18" y="52" width="140" height="7" rx="2" fill="#8E8A9C"/>
+            <g transform="translate(18,74)">
+              <rect x="0" y="0" width="204" height="30" rx="8" fill="#F5F4FA"/>
+              <circle cx="16" cy="15" r="6" fill="#F4515F"/>
+              <text x="30" y="19" font-size="11" font-weight="600" fill="#141218" font-family="ui-sans-serif,system-ui">4-week glute plan · not opened</text>
+            </g>
+            <g transform="translate(18,110)">
+              <rect x="0" y="0" width="204" height="30" rx="8" fill="#F5F4FA"/>
+              <circle cx="16" cy="15" r="6" fill="#F28C28"/>
+              <text x="30" y="19" font-size="11" font-weight="600" fill="#141218" font-family="ui-sans-serif,system-ui">Pasta recipe · not opened</text>
+            </g>
+          </g>
+          <circle cx="280" cy="22" r="14" fill="#fff"/>
+          <circle cx="280" cy="22" r="7" fill="#F4515F"/>
+          <text x="277" y="26" font-size="10" font-weight="800" fill="#fff" font-family="ui-sans-serif,system-ui">2</text>
+        </svg>
+      </div>
+      <div class="cp"><div class="lbl">02 · Re-engagement</div><h3>Weekly digest</h3><p>"You asked for 4 workouts, 3 recipes. Two links aren't opened yet." A Monday nudge grounded in what you actually saved.</p></div>
+    </article>
+
+    <article class="dir">
+      <div class="pic" style="background:linear-gradient(135deg,#1F9D8A,#3B4FD8)">
+        <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,24)">
+            <rect x="0" y="0" width="200" height="162" rx="18" fill="#fff"/>
+            <rect x="16" y="16" width="130" height="10" rx="3" fill="#141218"/>
+            <rect x="16" y="32" width="90" height="7" rx="2" fill="#8E8A9C"/>
+            <g transform="translate(16,54)">
+              <rect x="0" y="0" width="80" height="52" rx="8" fill="#F28C28"/>
+              <rect x="88" y="0" width="80" height="52" rx="8" fill="#3B4FD8"/>
+              <circle cx="40" cy="26" r="10" fill="#fff" opacity=".9"/>
+              <path d="M36 21v10l9-5z" fill="#F28C28"/>
+              <circle cx="128" cy="26" r="10" fill="#fff" opacity=".9"/>
+              <path d="M124 21v10l9-5z" fill="#3B4FD8"/>
+            </g>
+            <g transform="translate(16,116)">
+              <rect x="0" y="0" width="168" height="36" rx="12" fill="#6A40F0"/>
+              <text x="14" y="23" font-size="13" font-weight="700" fill="#fff" font-family="ui-sans-serif,system-ui">Send to Emily</text>
+              <circle cx="152" cy="18" r="10" fill="#fff" opacity=".3"/>
+              <path d="M148 18h8m-3-3l3 3-3 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="cp"><div class="lbl">03 · Soft virality</div><h3>Share a Haul</h3><p>Send a friend your Lisbon trip list — reel thumbnails and links, no creator thread chrome. A quiet growth loop.</p></div>
+    </article>
+
   </div>
 </section>
 
-<section class="lane">
-  <div class="k">Ecosystem</div>
-  <h2>What this touches in the influencer economy.</h2>
-  <p>Comment-to-DM is a documented growth engine. ManyChat (a Meta-approved tool) says creators using DMs for engagement grow seven times faster than those who don't. The flip side is the receiver's inbox, where the mechanic lands.</p>
-  <ul>
-    <li><b>Comment-to-DM participation</b> stays the guardrail metric. If the fix reduces it, we broke the funnel.</li>
-    <li><b>Creator mute rate</b> on heavy-automation accounts likely drops once promo bumps don't crowd a user's main inbox.</li>
-    <li><b>Instagram DM-to-friend time</b> — the most important social metric here — should improve for the top-decile commenters.</li>
-    <li><b>Classifier coverage</b> across tools (ManyChat, Chatfuel, native) is the engineering bet, and the thing live ops needs to monitor weekly.</li>
-  </ul>
-</section>
-
-<p class="legal">Educational concept. Not affiliated with Meta or Instagram. Handles and people are invented. See the <a href="pitch.html">2-minute pitch</a> for the full case.</p>
+<p class="legal">Educational concept. Not affiliated with Meta or Instagram. Handles and people are invented. See the <a href="pitch.html">2-minute pitch</a> for the full case, with sources and metrics.</p>
 </main>
 </body>
 </html>
