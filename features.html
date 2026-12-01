@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hauls: features</title>
+<meta name="description" content="Feature-by-feature walkthrough of Hauls, a concept for comment-to-DM resources in Instagram DMs.">
+<meta name="theme-color" content="#EDEDF0">
+<style>
+:root{
+  --bg:#EDEDF0;--card:#fff;--ink:#141218;--mute:#6B6977;--line:#E2E0E8;
+  --acc:#6A40F0;--acc-ink:#FFFFFF;--acc-soft:#EFEAFE;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121117;--card:#1C1B23;--ink:#F2F1F6;--mute:#A6A3B3;--line:#2C2A36;--acc:#9B7BFF;--acc-ink:#121117;--acc-soft:#251F3D;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--acc)}
+
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.nav .br{font-weight:800;font-size:16px;letter-spacing:-.01em}
+.nav .br span{color:var(--mute);font-weight:500;margin-left:6px;font-size:14px}
+.nav .sp{flex:1}
+.nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:14px;padding:6px 10px;border-radius:8px}
+.nav a.cur{color:var(--ink);background:var(--acc-soft)}
+.nav a:hover{color:var(--ink)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:36px 20px 56px}
+
+.hero{padding:10px 4px 24px;max-width:780px}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:8px 0 10px;font-weight:800}
+.lede{font-size:17px;color:var(--mute);line-height:1.5}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shot{position:relative;background:#0A090F;aspect-ratio:9/16;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.focus-top img{object-position:top}
+.shot.focus-mid img{object-position:center}
+.shot.focus-bot img{object-position:bottom}
+.body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.num{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--acc)}
+.body h2{font-size:17px;font-weight:700;margin:4px 0 6px;letter-spacing:-.005em}
+.body p{font-size:14px;color:var(--mute);line-height:1.5;flex:1}
+.body a{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;text-decoration:none;color:var(--acc);margin-top:12px}
+
+.lane{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px 26px;margin-top:22px}
+.lane .k{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.lane h2{font-size:22px;letter-spacing:-.01em;margin:4px 0 10px;font-weight:800}
+.lane p{font-size:15px;line-height:1.5}
+.lane p+p{margin-top:8px}
+.lane ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.lane li{font-size:15px;padding-left:20px;position:relative;line-height:1.48}
+.lane li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+
+.legal{font-size:12px;color:var(--mute);text-align:center;margin-top:26px;line-height:1.5}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <div class="br">Hauls <span>Instagram DMs concept</span></div>
+  <div class="sp"></div>
+  <a href="pitch.html">Pitch</a>
+  <a href="./">Demo</a>
+  <a href="features.html" class="cur">Features</a>
+</div></nav>
+
+<main class="wrap">
+
+<header class="hero">
+  <div class="kick">Features · 12 small demos</div>
+  <h1>Twelve pieces of the Hauls fix.</h1>
+  <p class="lede">Each tile is a real state from the live prototype, cropped to the moment it matters. Tap "See it live" to open the same state on the phone, then try it yourself.</p>
+</header>
+
+<section class="grid">
+
+  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-00.png" alt="Friends-first inbox"></div><div class="body"><div class="num">01</div><h2>Friends first</h2><p>Automated DMs fold into a single row. Emily, Jake, Megan and Chris stay on top.</p><a href="./?play">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-01.png" alt="Hauls grid of reel thumbnails"></div><div class="body"><div class="num">02</div><h2>Resources as reels</h2><p>What Nora commented on, as thumbnails. Recognition over recall.</p><a href="./#13">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-bot"><img src="docs/features/feat-02.png" alt="Resource card with Get the plan button"></div><div class="body"><div class="num">03</div><h2>Link in a button</h2><p>Resource card: what was promised, the link, and a way back to the chat.</p><a href="./#14">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-03.png" alt="Hauls with a message that pasted the link as text"></div><div class="body"><div class="num">04</div><h2>Link in message text</h2><p>Inline URLs are picked up and surfaced on the card, no button required.</p><a href="./#x16">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-04.png" alt="Hauls resource with shortened link resolved"></div><div class="body"><div class="num">05</div><h2>Shortened links resolved</h2><p>bit.ly and friends are expanded so you see where you're actually going.</p><a href="./">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-mid"><img src="docs/features/feat-05.png" alt="Chat thread scrolled to the highlighted delivered link"></div><div class="body"><div class="num">06</div><h2>Open stays open</h2><p>"Go to chat" opens the original thread and scrolls to the delivered link.</p><a href="./#15">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-mid"><img src="docs/features/feat-06.png" alt="DM thread with In Hauls chip under the delivered message"></div><div class="body"><div class="num">07</div><h2>Tag visible in the DM</h2><p>A chip under the delivered message names the alias or list — a back-route from the thread to the organized view.</p><a href="./">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-mid"><img src="docs/features/feat-07.png" alt="Waiting on you row expanded with gated items"></div><div class="body"><div class="num">08</div><h2>Waiting on you</h2><p>Follow-first and reply-required items wait together. The creator's own buttons stay intact.</p><a href="./">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-08.png" alt="Add alias sheet open"></div><div class="body"><div class="num">09</div><h2>Rename to what you remember</h2><p>"Glute plan" instead of "4-week glute plan." Private to you, shows up in the card and in search.</p><a href="./">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-09.png" alt="Add to list sheet with existing lists"></div><div class="body"><div class="num">10</div><h2>Lists across creators</h2><p>Group resources by purpose — "Prompts to reuse," "Weekend recipes" — with items from any number of creators.</p><a href="./">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-10.png" alt="Search Hauls for the word pasta"></div><div class="body"><div class="num">11</div><h2>Search by reel</h2><p>"pasta" finds the pasta reel, even when the sender's handle is forgettable.</p><a href="./#16">See it live →</a></div></article>
+
+  <article class="card"><div class="shot focus-top"><img src="docs/features/feat-11.png" alt="Pin a card to keep it on top"></div><div class="body"><div class="num">12</div><h2>Pin to top</h2><p>Double-tap any card to pin it. The three you'll open again stay above the fold.</p><a href="./">See it live →</a></div></article>
+
+</section>
+
+<section class="lane">
+  <div class="k">Not in V1</div>
+  <h2>Three directions this could go.</h2>
+  <div class="two">
+    <div>
+      <p><b>Smart collections.</b> Meta AI groups resources by topic across creators — "Workouts," "Pasta recipes," "Notion templates" — so the glute plan sits next to Hannah's HIIT plan without manual lists.</p>
+      <p><b>Weekly digest.</b> A Monday summary: "You asked for 4 workouts, 3 recipes, 2 templates. Two links aren't opened yet." A re-engagement nudge grounded in what you actually saved.</p>
+    </div>
+    <div>
+      <p><b>Share a Haul.</b> Send a friend your "Lisbon trip" list. They see the reel thumbnails and links, not the creator thread chrome.</p>
+      <p><b>Creator cover art with Muse Image.</b> User lists get an auto-generated cover from Muse that matches the contents, like a playlist cover.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lane">
+  <div class="k">Ecosystem</div>
+  <h2>What this touches in the influencer economy.</h2>
+  <p>Comment-to-DM is a documented growth engine. ManyChat (a Meta-approved tool) says creators using DMs for engagement grow seven times faster than those who don't. The flip side is the receiver's inbox, where the mechanic lands.</p>
+  <ul>
+    <li><b>Comment-to-DM participation</b> stays the guardrail metric. If the fix reduces it, we broke the funnel.</li>
+    <li><b>Creator mute rate</b> on heavy-automation accounts likely drops once promo bumps don't crowd a user's main inbox.</li>
+    <li><b>Instagram DM-to-friend time</b> — the most important social metric here — should improve for the top-decile commenters.</li>
+    <li><b>Classifier coverage</b> across tools (ManyChat, Chatfuel, native) is the engineering bet, and the thing live ops needs to monitor weekly.</li>
+  </ul>
+</section>
+
+<p class="legal">Educational concept. Not affiliated with Meta or Instagram. Handles and people are invented. See the <a href="pitch.html">2-minute pitch</a> for the full case.</p>
+</main>
+</body>
+</html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>creatorDM prototype: Drops</title>
-<meta name="description" content="Clickable concept prototype for Drops, a library for the links and resources creators send through comment-to-DM automations. Educational concept, not affiliated with Meta.">
+<title>creatorDM prototype: Hauls</title>
+<meta name="description" content="Clickable concept prototype for Hauls, a library for the links and resources creators send through comment-to-DM automations. Educational concept, not affiliated with Meta.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="creatorDM prototype: Drops">
+<meta property="og:title" content="creatorDM prototype: Hauls">
 <meta property="og:description" content="Clickable concept prototype. Educational, not affiliated with Meta. Handles and people are invented.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#EDEDF0">
@@ -138,6 +138,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .inr .sp{width:28px;flex:none}
 .inr .stk{display:flex;flex-direction:column;align-items:flex-start}
 .nt{font-size:11px;color:var(--tx2);margin:3px 0 0 6px;display:flex;gap:4px;align-items:center}
+.nt.tag{background:var(--bg2);border:0;border-radius:999px;padding:4px 10px;font-weight:600;color:var(--tx);cursor:pointer;margin-top:5px}
+.nt.tag span{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:220px}
 .b{max-width:292px;padding:14px 16px;border-radius:24px;font-size:16px;line-height:20px;background:var(--bub);white-space:pre-wrap}
 .b.hl{box-shadow:0 0 0 2px var(--amber)}
 .b.noise{padding:10px 14px}
@@ -160,7 +162,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .inputbar input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:16px;color:var(--tx)}
 .inputbar input::placeholder{color:var(--tx2)}
 .sheet .src button{color:var(--tx);font-weight:600;margin-left:4px}
-/* Drops */
+/* Hauls */
 .wait{margin:0 16px 4px;width:calc(100% - 32px);height:44px;border-radius:12px;background:var(--bg2);display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600;font-size:15px}
 .wait .c{margin-left:auto;font-weight:400;color:var(--tx2)}
 .lk{margin:8px 16px 0;border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -541,15 +543,19 @@ const findRes=id=>S.data.res.find(r=>r.id===id)||S.data.gated.map(g=>g.res).find
 function toast(m){ S.toast=m; clearTimeout(tm); tm=setTimeout(()=>{S.toast=null;render()},2400); }
 
 /* ---------- DM thread script: real comment-to-DM automation. Wording varies by creator; nothing branches on specific phrases ---------- */
+const T_GATE=()=>({k:'in',t:GATE,b:[{l:'Visit profile',a:'tvisit'},{l:"I'm following",a:'tfollow'}]});
+const T_DELIVERED=()=>({k:'in',t:"Thanks for following! Here's your 4-week glute plan. Tap below to open it.",b:[{l:'Get the plan',a:'open'}],hl:true,rid:'r6'});
 const T0=()=>[{k:'date',t:'OCT 3, 5:52 PM'},{k:'sys'},{k:'in',t:"Hey! Thanks so much for stopping by 😊\n\nTap below and I'll send you access shortly ✨",b:[{l:'Send me the access',a:'access'}]}];
-const T1=()=>T0().concat([{k:'out',t:'Send me the access'}]);
-const T2=()=>T1().concat([{k:'in',t:"Sent ✨ Here's your 4-week glute plan. Tap below to open it.",b:[{l:'Get the plan',a:'open'}],hl:true,rid:'r6'}]);
+const T1=()=>T0().concat([{k:'out',t:'Send me the access'},T_GATE()]);
+const T2=()=>T1().concat([{k:'out',t:"I'm following"},T_DELIVERED()]);
 const T3=()=>T2().concat([{k:'in',t:'Tag me when you finish week 1 💪',noise:true},{k:'date',t:'2 DAYS LATER'},{k:'in',t:'Did you check it out? Reply YES for the next part',noise:true},{k:'date',t:'1 WEEK LATER'},{k:'in',t:'My full program is 30% off this week',noise:true},{k:'date',t:'2 WEEKS LATER'},{k:'in',t:'Last call on 30% off',noise:true}]);
 function reply(m,ms=1000){ const s=S; S.msgs.push({k:'typing'}); render(); setTimeout(()=>{ if(S!==s) return; S.msgs=S.msgs.filter(x=>x.k!=='typing'); S.msgs.push(m); S.busy=false; render(); },ms); }
-const deliver=()=>T2().slice(-1)[0];
+const deliver=()=>T_DELIVERED();
 function threadAction(a){
   if(S.busy) return;
-  if(a==='access'){ S.busy=true; S.msgs.push({k:'out',t:'Send me the access'}); reply(deliver()); }
+  if(a==='access'){ S.busy=true; S.msgs.push({k:'out',t:'Send me the access'}); reply(T_GATE()); }
+  else if(a==='tvisit'){ S.profile='@fitwithtara'; render(); }
+  else if(a==='tfollow'){ S.busy=true; S.following=true; S.msgs.push({k:'out',t:"I'm following"}); reply(T_DELIVERED()); }
   else if(a==='open'){ openLink('r6'); render(); }
 }
 
@@ -610,7 +616,7 @@ const cleanCap=c=>c.replace(/(\s*#\w+)+\s*$/,'').replace(/\s+/g,' ').trim();
 const shortCap=(c,n=110)=>{ const t=cleanCap(c); if(t.length<=n) return t; const cut=t.slice(0,n); return cut.slice(0,cut.lastIndexOf(' '))+'…'; };
 const needMore=c=>shortCap(c)!==c.trim();
 
-/* ---------- helpers for Drops ---------- */
+/* ---------- helpers for Hauls ---------- */
 const itemsFor=name=>{ const r=S.data.res; let a;
   const L=S.lists.find(l=>l.n===name); if(name==='Pinned') a=r.filter(x=>x.pinned); else if(name==='Recent') a=r.filter(x=>x.ago<=14); else if(L) a=r.filter(x=>L.ids.includes(x.id)); else a=r.filter(x=>x.tags.includes(name));
   return a.slice().sort((x,y)=>(name==='Pinned'?0:x.ago-y.ago)); };
@@ -659,7 +665,7 @@ function openLink(v){ const all=[...S.data.res,...S.data.gated.map(g=>g.res),...
   else { r=all.find(x=>x.link===v)||all.find(x=>x.lines&&x.lines.some(l=>l.u===v)); url=v; const ln=r&&r.lines&&r.lines.find(l=>l.u===v); title=ln?ln.t:(r?rt(r):host(v)); }
   S.browser={url,title,color:r?r.color:'indigo',by:r?r.by:''}; }
 const labelSheet=()=>{ const L=S.label,r=findRes(L.id),has=r.alias;
-  return `<div class="scrim l" data-a="lclose"></div><div class="sheet l"><div class="hd"></div><div class="ttl2">Add an alias</div><div class="cp">Original: ${r.title}<br>Only you see this. It shows in Drops and in search.</div><input class="lin" id="lin" placeholder="e.g. glute plan" value="${S.labelDraft.replace(/"/g,'&quot;')}"><div class="tg">${sugg(L.id).map(s=>`<button data-a="lfill" data-v="${s}">${s}</button>`).join('')}</div><div class="act"><button class="btn p" data-a="lsave">Save</button>${has?'<button class="btn s" data-a="lremove">Remove</button>':''}</div></div>`; };
+  return `<div class="scrim l" data-a="lclose"></div><div class="sheet l"><div class="hd"></div><div class="ttl2">Add an alias</div><div class="cp">Original: ${r.title}<br>Only you see this. It shows in Hauls and in search.</div><input class="lin" id="lin" placeholder="e.g. glute plan" value="${S.labelDraft.replace(/"/g,'&quot;')}"><div class="tg">${sugg(L.id).map(s=>`<button data-a="lfill" data-v="${s}">${s}</button>`).join('')}</div><div class="act"><button class="btn p" data-a="lsave">Save</button>${has?'<button class="btn s" data-a="lremove">Remove</button>':''}</div></div>`; };
 
 /* ---------- screens ---------- */
 const status=()=>`<div class="status"><span>9:41</span><span class="r">5G<span class="bat"><i></i></span></span></div>`;
@@ -717,7 +723,7 @@ function inbox(){
   const reqN=before?(S.early?(S.dmIn&&!S.accepted?1:0):3):0;
   const rows=threadsList().map(t=>msgRow(t,t.unread,S.flash===t.id)).join('');
   const week=S.data.res.filter(r=>r.ago<=7).length;
-  const floatBar=before?'':`<button class="float" data-a="go" data-v="stuff"><div class="art"><i style="left:3px;background:${col('coral')};transform:rotate(-10deg)"></i><i style="left:10px;background:${col('orange')}"></i><i style="left:17px;background:${col('indigo')};transform:rotate(10deg)"></i></div><div style="flex:1;min-width:0"><div class="tt">Drops</div><div class="ss">${week} new links this week · @fitwithtara, @aiwithnate…</div></div><span class="badge">${week}</span>${ic('right',18,'var(--tx2)')}</button>`;
+  const floatBar=before?'':`<button class="float" data-a="go" data-v="stuff"><div class="art"><i style="left:3px;background:${col('coral')};transform:rotate(-10deg)"></i><i style="left:10px;background:${col('orange')}"></i><i style="left:17px;background:${col('indigo')};transform:rotate(10deg)"></i></div><div style="flex:1;min-width:0"><div class="tt">Hauls</div><div class="ss">${week} new links this week · @fitwithtara, @aiwithnate…</div></div><span class="badge">${week}</span>${ic('right',18,'var(--tx2)')}</button>`;
   const notes=[['Your note','teal','Share a note'],['Olivia','coral','lost a link again 😭'],['Ethan','indigo','hmu'],['Sophia','purple','']].map(([n,c,t])=>`<div class="note">${t?`<i>${t}</i>`:''}${av(n,c,60)}<span>${n}</span></div>`).join('');
   return `<div class="col">${status()}<div class="hdr"><div style="font-weight:700;font-size:20px;display:flex;align-items:center;gap:4px;flex:1">your_username ${ic('down',16,'var(--tx)')}</div>${ic('compose',24,'var(--tx)')}</div>
   <div class="body" id="body" style="padding-bottom:${before?120:190}px"><button class="search" data-a="msopen">${ic('search',18,'var(--tx2)')}<span>Search</span></button><div class="notes">${notes}</div><div class="mh">Messages<span ${reqN?`class="rq" data-a="${S.early?'requests':'noreq'}"`:''}>Requests${reqN?' ('+reqN+')':''}</span></div>${rows}</div></div>${floatBar}${tabbar('inbox')}`;
@@ -739,7 +745,7 @@ function stuff(){
     return `<div class="col">${status()}<div class="sbar"><div class="search">${ic('search',18,'var(--tx)')}<input id="q" placeholder="Search what you remember" value="${S.query.replace(/"/g,'&quot;')}">${S.query?`<button data-a="qclear">${ic('close',16,'var(--tx2)')}</button>`:''}</div><button data-a="sclose">Cancel</button></div><div class="body" id="body">${inner}</div></div>${tabbar('inbox')}`;
   }
   const topicSecs=S.topics.filter(t=>t.on).map(t=>section(t.n)).join('');
-  return `<div class="col">${status()}<div class="hdr"><button data-a="back">${ic('back')}</button><div class="t">Drops</div><div class="sp"></div></div>
+  return `<div class="col">${status()}<div class="hdr"><button data-a="back">${ic('back')}</button><div class="t">Hauls</div><div class="sp"></div></div>
   <div class="body" id="body"><button class="search" data-a="sopen">${ic('search',18,'var(--tx2)')}<span>Search what you remember</span></button>
   <button class="wait${d.requests.length+d.gated.length+d.pending.length>0?' act':''}" data-a="waiting">${ic('lock',18,'var(--tx)')}Waiting on you<span class="c">${d.requests.length+d.gated.length+d.pending.length}</span></button>${S.waiting?`<div class="rv" data-ov="waiton">${d.requests.map(requestItem).join('')+d.gated.map(lockedItem).join('')+d.pending.map(pendingItem).join('')}</div>`:''}
   <button class="wait" style="margin-top:8px" data-a="waitlink">${ic('clock',18,'var(--tx)')}Waiting for link<span class="c">${d.waiting.length}</span></button>${S.waitLink?`<div class="rv" data-ov="waitlink">${d.waiting.map(waitItem).join('')}</div>`:''}
@@ -774,7 +780,10 @@ function chat(id,reqMode){
     const hlOn=!!((m.hl&&S.hl)||(m.rid&&S.hlId===m.rid));
     const body=m.lines?m.lines.map(l=>l.u?`• ${l.t}: <a class="ulk" data-a="openurl" data-v="${l.u}">${l.u}</a>`:l.t).join('<br>'):(m.lt?m.t.replace(m.lt,`<a class="ulk" data-a="openurl" data-v="${m.lt}">${m.lt}</a>`):m.t);
     const btns=m.b?`<div class="bt">${m.b.map(b=>{ const on=active||(!story&&!reqMode&&b.a==='open'); return `<button class="${on?'':'off'}" ${on?(story?`data-a="cb" data-v="${b.a}"`:`data-a="gb" data-v="${b.a}:${m.gid||b.id||''}"`):''}>${b.l}</button>`; }).join('')}</div>`:'';
-    return `<div class="inr${pop}">${showAv?av(th.name,th.c,28):'<div class="sp"></div>'}<div class="stk"><div class="b ${hlOn?'hl':''} ${m.noise?'noise':''}" ${hlOn?'id="hlmsg"':''}>${body}${btns}</div>${m.noise&&S.mode==='after'?`<div class="nt">${ic('check',11,'var(--tx2)')}Tucked away in Drops</div>`:''}</div></div>`;
+    const r=m.rid?findRes(m.rid):null;
+    const listOf=r?S.lists.find(l=>l.ids.includes(r.id)):null;
+    const inHauls=r&&S.mode==='after'&&(r.alias||listOf||r.pinned)?`<button class="nt tag" data-a="card" data-v="${r.id}">${ic('bookmark',11,'currentColor')}<span>In Hauls${r.alias?' as "'+r.alias+'"':''}${listOf?' · list: '+listOf.n:''}${r.pinned?' · pinned':''}</span></button>`:'';
+    return `<div class="inr${pop}">${showAv?av(th.name,th.c,28):'<div class="sp"></div>'}<div class="stk"><div class="b ${hlOn?'hl':''} ${m.noise?'noise':''}" ${hlOn?'id="hlmsg"':''}>${body}${btns}</div>${m.noise&&S.mode==='after'?`<div class="nt">${ic('check',11,'var(--tx2)')}Tucked away in Hauls</div>`:''}${inHauls}</div></div>`;
   }).join('');
   const fol=follows(id);
   const intro=creator?`<div class="intro">${av(th.name,th.c,84,true)}<b>${th.name}</b><div class="h">${th.name}</div><div class="h">7.5K followers · 53 posts</div><div class="h">${fol?'You follow this account':"You don't follow each other on Instagram"}</div><button class="fbtn ${fol?'on':''}" data-a="follow-t" data-v="@${id}">${fol?'Following':'Follow'}</button></div>`:'';
@@ -797,7 +806,7 @@ function sheet(){
   <div class="act">${isMsg?'':`<button class="btn p" data-a="open" data-v="${r.id}">Open link</button>`}<button class="btn ${isMsg?'p':'s'}" data-a="gochat" data-v="${r.id}">Go to chat</button></div></div>`;
 }
 const topicsSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Your topics</div><div class="cp">Topics come from the reels and posts you comment on. Turn any off to hide its row.</div><div class="tg">${S.topics.map(t=>`<button class="${t.on?'on':''}" data-a="topic" data-v="${t.n}">${t.on?ic('check',14,'currentColor'):''}${t.n}</button>`).join('')}</div><button class="btn p" data-a="close">Done</button></div>`;
-const tuckSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Tucked away</div><div class="cp">Drops tucks away what a creator sends after your link arrives: confirmations, follow-ups and promos. Nothing is deleted. Each message is still in its chat.</div>
+const tuckSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Tucked away</div><div class="cp">Hauls tucks away what a creator sends after your link arrives: confirmations, follow-ups and promos. Nothing is deleted. Each message is still in its chat.</div>
   <div><div class="nzrow"><span>Messages after the link</span><span>${noiseTotal()}</span></div></div>
   <div class="cp">Comments and the replies under them are not touched. Creators rely on comments.</div><button class="btn p" data-a="close">Got it</button></div>`;
 
@@ -924,13 +933,13 @@ const STORY=[
  ['Open Messages: a request waits',()=>reset(Object.assign({},E0,{stack:['inbox'],commented:true,replied:true,dmIn:true,msgs:T0()})),'Before'],
  ['The request opens',()=>reset(Object.assign({},E0,{stack:['inbox','req:fitwithtara'],commented:true,replied:true,dmIn:true,msgs:T0()})),'Before'],
  ['Accept: the thread opens in your inbox',()=>reset(Object.assign({},E0,{stack:['inbox','chat:fitwithtara'],commented:true,replied:true,dmIn:true,accepted:true,openedFit:true,msgs:T0()})),'Before'],
- ['Link delivered',()=>reset(Object.assign({},E0,{stack:['inbox','chat:fitwithtara'],commented:true,replied:true,dmIn:true,accepted:true,openedFit:true,following:true,msgs:T2()})),'Before'],
+ ['Link delivered',()=>reset(Object.assign({},E0,{stack:['inbox','chat:fitwithtara'],commented:true,replied:true,dmIn:true,accepted:true,openedFit:true,following:true,msgs:T2()})),'Before'], /* T2 now includes gate+follow+delivered */
  ['Weeks later: flooded inbox',()=>reset(Object.assign({},L0,{stack:['inbox']})),'Before'],
  ["A friend's message is buried",()=>reset(Object.assign({},L0,{stack:['inbox'],flash:'emily'})),'Before'],
  ['Search finds nothing',()=>reset(Object.assign({},L0,{stack:['inbox'],msearch:true,mq:'pasta'})),'Before'],
  ['Scrolling the thread to find the link',()=>reset(Object.assign({},L0,{stack:['inbox','chat:fitwithtara']})),'Before'],
- ['Friends first, Drops banner',()=>reset(Object.assign({},AFTER,{stack:['inbox']})),'After'],
- ['Drops',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff']})),'After'],
+ ['Friends first, Hauls banner',()=>reset(Object.assign({},AFTER,{stack:['inbox']})),'After'],
+ ['Hauls',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff']})),'After'],
  ['Resource card',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],sheet:'r6'})),'After'],
  ['Go to chat',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff','chat:fitwithtara'],hl:true})),'After'],
  ['Search finds it',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],searchMode:true,query:'that pasta thing'})),'After']
@@ -944,7 +953,7 @@ const EXTRA=[
   ['—','Customize topics',()=>A({stack:['inbox','stuff'],topicsSheet:true})],
   ['—','Tucked away',()=>A({stack:['inbox','stuff'],tuckSheet:true})]],'v1'],
  ['Waiting and edge cases',[
-  ['—','Request opened from Drops, no accept',()=>A({stack:['inbox','stuff','chat:laurenlifts']})],
+  ['—','Request opened from Hauls, no accept',()=>A({stack:['inbox','stuff','chat:laurenlifts']})],
   ['—','Waiting rows, collapsed',()=>A({stack:['inbox','stuff']})],
   ['—',"Waiting on you: Open profile, I'm following",()=>A({stack:['inbox','stuff'],waiting:true})],
   ['—','Gated: checking the follow',()=>{ A({stack:['inbox','stuff'],waiting:true}); S.data.gated[0].state='sent'; }],
@@ -971,16 +980,16 @@ function panel(){
   const p=document.getElementById('panel'); FI=[];
   const reg=fn=>{FI.push(fn);return FI.length-1;};
   const nextI=S.step===null?0:Math.min(S.step+1,STORY.length-1);
-  p.innerHTML=`<button class="pclose" data-mm="close">Close</button><h1>creatorDM</h1><p class="sub">Drops: creator links that stop burying your friends. Starts where a real creator interaction starts, in the feed.</p>
-  <a class="pitchlink" href="pitch.html">Read the 2-minute pitch: the problem, misleading metrics and the proposal →</a>
-  <div class="ptabs"><button class="${PTAB==='watch'?'on':''}" data-pt="watch">Watch it play</button><button class="${PTAB==='explore'?'on':''}" data-pt="explore">Explore screens</button></div>
-  ${PTAB==='watch'?watchTab():`
+  p.innerHTML=`<button class="pclose" data-mm="close">Close</button><h1>creatorDM</h1><p class="sub">Hauls: creator links that stop burying your friends. Starts where a real creator interaction starts, in the feed.</p>
+  <div style="display:flex;gap:6px;margin:0 0 12px"><a class="pitchlink" href="pitch.html" style="flex:1;margin:0;text-align:center">Pitch</a><a class="pitchlink" href="features.html" style="flex:1;margin:0;text-align:center">Features</a></div>
+  <div class="ptabs"><button class="${PTAB==='watch'?'on':''}" data-pt="watch">Watch it play</button><button class="${PTAB==='explore'?'on':''}" data-pt="explore">Explore screens</button><button class="${PTAB==='features'?'on':''}" data-pt="features">Features</button></div>
+  ${PTAB==='watch'?watchTab():PTAB==='features'?featuresTab():`
   <div class="lab">Theme</div><div class="seg"><button class="${THEME==='dark'?'on':''}" data-th="dark">Dark</button><button class="${THEME==='light'?'on':''}" data-th="light">Light</button></div>
-  <div class="lab">Inbox shows</div><div class="seg"><button class="${S.mode==='before'?'on':''}" data-m="before">Before</button><button class="${S.mode==='after'?'on':''}" data-m="after">After (Drops)</button></div>
+  <div class="lab">Inbox shows</div><div class="seg"><button class="${S.mode==='before'?'on':''}" data-m="before">Before</button><button class="${S.mode==='after'?'on':''}" data-m="after">After (Hauls)</button></div>
   <h2>The story</h2><button class="next" data-n="${nextI}">${S.step===null?'Start: open the feed':S.step>=STORY.length-1?'Restart':'Next: '+STORY[nextI][0]}</button>
-  ${[['Before','Before: today\'s flow and pain points'],['After','After: with Drops']].map(([gk,gt])=>`<h2>${gt}</h2><div class="idx">${STORY.map(([n,fn,gg],i)=>gg===gk?`<button class="${S.step===i?'cur':''}" data-s="${i}"><b>${i+1}</b>${n}</button>`:'').join('')}</div>`).join('')}
+  ${[['Before','Before: today\'s flow and pain points'],['After','After: with Hauls']].map(([gk,gt])=>`<h2>${gt}</h2><div class="idx">${STORY.map(([n,fn,gg],i)=>gg===gk?`<button class="${S.step===i?'cur':''}" data-s="${i}"><b>${i+1}</b>${n}</button>`:'').join('')}</div>`).join('')}
   ${EXTRA.map(([g,items])=>`<h2>${g}</h2><div class="idx">${items.map(([k,n,fn])=>`<button data-f="${reg(fn)}"><b>${k}</b>${n}</button>`).join('')}</div>`).join('')}
-  <p class="foot">Tap through the feed, comment sheet, thread buttons, the floating Drops banner, cards, See all, search and sheets. Double-click a card to pin it. The DM thread follows a real comment-to-DM automation, noise included. Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p>`}`;
+  <p class="foot">Tap through the feed, comment sheet, thread buttons, the floating Hauls banner, cards, See all, search and sheets. Double-click a card to pin it. The DM thread follows a real comment-to-DM automation, noise included. Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p>`}`;
   const nx=document.querySelector('#mbar .nx');
   const wt=document.querySelector('#mbar .wt'); if(wt) wt.textContent=TOUR.on?'Pause':TOUR.started&&!TOUR.done?'Resume':'Play';
   const tc=document.getElementById('tcap'); if(tc){ const b=BEATS[Math.min(TOUR.i,BEATS.length-1)]; tc.innerHTML=`<div>${b.ln}</div><div class="a">${TOUR.i+1}/${BEATS.length} · ${b.ch||''} · Tap the phone to take over.</div>`; } if(nx) nx.textContent=S.step===null?'Start the story':S.step>=STORY.length-1?'Restart':'Next: '+STORY[nextI][0];
@@ -1040,13 +1049,14 @@ const BEATS=[
   go:async()=>{ await tap('#post-p1 [data-a=comments]'); S.step=1; await tsleep(900);
     await typeInto('draft','GUIDE'); await tsleep(400); await tap('[data-a=post]'); S.step=2; await tsleep(3200); S.dmIn=true; render(); await tsleep(400); }},
  // 2
- {ch:'The DM',ln:'It arrives as a request, not a message. Three steps before she sees the link.',
+ {ch:'The DM',ln:'It arrives as a request. Three steps plus a follow gate before she sees the link.',
   aim:()=>qs('.tabbar [data-v=inbox]'),
   set:()=>{ STORY[3][1](); S.step=3; },
   go:async()=>{ await tap('.tabbar [data-v=inbox]'); S.step=4; await tsleep(1300);
     await tap('[data-a=requests]'); S.step=5; await tsleep(1400);
     await tap('[data-a=accept]'); S.step=6; await tsleep(1300);
-    await tap('[data-a=cb][data-v=access]'); await tsleep(2800); S.step=7; }},
+    await tap('[data-a=cb][data-v=access]'); await tsleep(2600);
+    await tap('[data-a=cb][data-v=tfollow]'); await tsleep(3200); S.step=7; }},
  // 3
  {ch:'Three weeks on',ln:"Emily's chat is 18th, under 14 creator threads Nora can't place. Discovery surfaced strangers; the inbox absorbed the cost.",
   us:"As Nora: friends on top, not strangers I don't recognize.",
@@ -1066,7 +1076,7 @@ const BEATS=[
     const m=[...document.querySelectorAll('#screen .b')].find(x=>/glute plan/i.test(x.textContent));
     if(m) await glide(posIn(m)-90,2000); await tsleep(3000); }},
  // 6
- {ch:'With Drops',ln:'Automated DMs fold into one row. Nothing is deleted. Emily moves from 18th to 4th.',
+ {ch:'With Hauls',ln:'Automated DMs fold into one row. Nothing is deleted. Emily moves from 18th to 4th.',
   aim:()=>qs('[data-id=emily]')||qs('.float'),
   set:()=>{ AT({stack:['inbox']}); S.step=12; },
   go:async()=>{ S.flash='emily'; render(); await tsleep(3000); S.flash=null; render(); await tsleep(600); }},
@@ -1093,18 +1103,37 @@ const BEATS=[
   set:()=>{ AT({stack:['inbox','stuff'],sheet:'r6'}); S.step=14; },
   go:async()=>{ await tap('[data-a=gochat]'); S.step=15; await tsleep(3200); }},
  // 11
- {ch:'Search by reel',ln:'Same word, different index. Drops searches what the reel was about, not the sender.',
+ {ch:'Search by reel',ln:'Same word, different index. Hauls searches what the reel was about, not the sender.',
   aim:()=>qs('[data-a=sopen]')||qs('.search'),
   set:()=>{ AT({stack:['inbox','stuff']}); S.step=13; },
   go:async()=>{ if(cur().startsWith('chat:')) await tap('[data-a=back]'); await tsleep(500);
     await tap('[data-a=sopen]'); await typeInto('query','pasta'); S.step=16; await tsleep(3400); }},
  // 12
- {ch:'Your turn',ln:"That's Drops. Tap anything on the phone, or pick a screen from Explore.",
+ {ch:'Your turn',ln:"That's Hauls. Tap anything on the phone, or pick a screen from Explore.",
   aim:()=>qs('.tabbar'),
   set:()=>{ AT({stack:['inbox','stuff']}); S.step=13; },
   go:async()=>{ await tsleep(1000); }}
 ];
 
+const FEATURE_INDEX=[
+ ['Friends first','Automated DMs fold into one row. Nothing deleted.',()=>A({stack:['inbox']})],
+ ['Resources as reels','The reels you commented on, not threads to dig through.',()=>A({stack:['inbox','stuff']})],
+ ['Link in a button','Resource card with one-tap open.',()=>A({stack:['inbox','stuff'],sheet:'r6'})],
+ ['Link in message text','Inline URL picked up without a button.',()=>A({stack:['inbox','stuff'],sheet:'r7'})],
+ ['Shortened link resolved','bit.ly expanded to the real destination.',()=>A({stack:['inbox','stuff'],sheet:'r16'})],
+ ['Open stays open','Original thread intact. Scrolls to the delivered link.',()=>A({stack:['inbox','stuff','chat:fitwithtara'],hl:true,hlId:'r6',msgs:T3()})],
+ ['Tag visible in the DM','Chip under delivered messages that are aliased or in a list.',()=>{ A({stack:['inbox','stuff','chat:fitwithtara'],msgs:T3()}); S.data.res.find(r=>r.id==='r6').alias='Glute plan'; }],
+ ['Waiting on you','Follow-first items wait in one place; creator buttons stay.',()=>A({stack:['inbox','stuff'],waiting:true})],
+ ['Aliases','Rename a resource to what you remember.',()=>A({stack:['inbox','stuff'],sheet:'r6',label:{kind:'res',id:'r6'},labelDraft:''})],
+ ['Lists across creators','Group resources from different creators into one list.',()=>A({stack:['inbox','stuff'],sheet:'r16',lists:LISTS(),listSheet:{id:'r16'},listDraft:''})],
+ ['Search by reel','"pasta" finds the pasta reel.',()=>A({stack:['inbox','stuff'],searchMode:true,query:'pasta'})],
+ ['Pin to top','Double-tap any card to pin it.',()=>{ A({stack:['inbox','stuff']}); S.data.res.find(r=>r.id==='r3').pinned=true; }]
+];
+let FTI=[];
+function featuresTab(){ FTI=[]; const reg=fn=>{FTI.push(fn);return FTI.length-1;};
+  return `<div class="tw"><p class="lead">Each feature jumps to its exact state on the phone. For cropped stills and commentary, <a href="features.html" style="color:#6A40F0;font-weight:700">open the Features page</a>.</p>
+  <div class="tlist">${FEATURE_INDEX.map(([n,d,fn],i)=>`<button data-ft="${reg(fn)}"><b>${String(i+1).padStart(2,'0')}</b><div style="text-align:left"><div style="font-weight:700;font-size:13px;color:#262626">${n}</div><div style="font-size:12px;color:#737373;line-height:16px">${d}</div></div></button>`).join('')}</div>
+  <p class="foot">Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p></div>`; }
 function watchTab(){ const i=Math.min(TOUR.i,BEATS.length-1), pct=Math.round((TOUR.done?1:i/BEATS.length)*100);
   const label=TOUR.on?'Pause':TOUR.done?'Play again':TOUR.started?'Resume':'Play the tour';
   const status=TOUR.on?'Playing. Narration sits next to the action.':!TOUR.started?'90 seconds, with narration. Tap the phone any time to explore.':TOUR.done?'Finished. Tap the phone to explore.':'Paused. Resume or take over.';
@@ -1138,6 +1167,7 @@ scr.addEventListener('pointerdown',e=>{ if(TOUR.on&&e.isTrusted) pauseTour("Paus
 document.getElementById('panel').addEventListener('click',e=>{
   const pt=e.target.closest('[data-pt]'); if(pt){ PTAB=pt.dataset.pt; panel(); return; }
   const t=e.target.closest('[data-tour]'); if(t){ const v=t.dataset.tour; if(v==='toggle') toggleTour(); else runTour(+v); return; }
+  const ft=e.target.closest('[data-ft]'); if(ft){ FTI[+ft.dataset.ft](); S.step=null; render(false); return; }
   if(TOUR.on&&e.target.closest('[data-s],[data-n],[data-f],[data-m],[data-th]')) pauseTour();
 },true);
 document.getElementById('mbar').addEventListener('click',e=>{ const b=e.target.closest('[data-mm]'); if(!b) return; if(b.dataset.mm==='watch') toggleTour(); else if(TOUR.on&&b.dataset.mm==='next') pauseTour(); },true);
@@ -1157,6 +1187,7 @@ addEventListener('resize',fit); fit(); render();
   if(/play/.test(location.search)&&!/shot|board/.test(location.search)) setTimeout(()=>runTour(0),900); } // #0..#16 story step, #x0.. extras, ?light, ?play
 
 /* ---------- shot mode (?shot=N): one bare screen at 402x874, for PDF and Figma captures ---------- */
+{ const mf=location.search.match(/ft=(\d+)/); if(mf){ const fn=FEATURE_INDEX[+mf[1]]; if(fn){ fn[2](); document.body.classList.add('shot'); const w=document.createElement('div'); w.className='screen'; w.dataset.t=/light/.test(location.search)?'light':'dark'; w.style.borderRadius='0'; if(S.autotype){S.draft=S.autotype;S.autotype=null;} w.innerHTML=markup(); document.body.appendChild(w); const b=w.querySelector('.body'); if(b&&(cur().startsWith('chat:')||cur().startsWith('req:'))&&!S.hl) b.scrollTop=b.scrollHeight; const fl=w.querySelector('#hlmsg'); if(fl&&S.hl) fl.scrollIntoView({block:'center'}); const sc=location.search.match(/scroll=(\d+)/); if(sc&&b) b.scrollTop=+sc[1]; } } }
 { const m=location.search.match(/shot=(\d+)/); if(m){ const CAPS=STORY.map(([n,fn])=>[n,fn]).concat(EXTRA.flatMap(([g,items])=>items.map(([k,n,fn])=>[g+': '+n,fn])));
   const cap=CAPS[+m[1]]; if(cap){ cap[1](); document.body.classList.add('shot'); const w=document.createElement('div'); w.className='screen'; w.dataset.t=/light/.test(location.search)?'light':'dark'; w.style.borderRadius='0'; if(S.autotype){S.draft=S.autotype;S.autotype=null;} w.innerHTML=markup(); document.body.appendChild(w);
     const b=w.querySelector('.body'); if(b&&(cur().startsWith('chat:')||cur().startsWith('req:'))&&!S.hl) b.scrollTop=b.scrollHeight; { const fp=S.focusPost&&w.querySelector('#post-'+S.focusPost); if(fp&&b) b.scrollTop=fp.offsetTop-12; } const fl=w.querySelector('#hlmsg'); if(fl&&S.hl) fl.scrollIntoView({block:'center'});

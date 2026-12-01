@@ -16,9 +16,9 @@ Commits made after this file was generated are listed the next time it is regene
 - `c156479` docs(changelog): add the v4 PDF commit (2026-10-04)
 - `046eab6` fix(prototype): make reel and post treatment consistent (2026-10-04)
 - `346349c` docs(changelog): add the reel and post consistency fix (2026-10-04)
-- `d6c111c` feat(prototype): rename to Drops, message requests, in-app browser, per-post summaries, lists and aliases (2026-10-07)
-- `0d68b7a` docs: add Drops concept deck v5 and the PRD (2026-10-07)
-- `344e337` docs(changelog): add the Drops rename, v5 deck and PRD commits (2026-10-07)
+- `d6c111c` feat(prototype): rename to Hauls, message requests, in-app browser, per-post summaries, lists and aliases (2026-10-07)
+- `0d68b7a` docs: add Hauls concept deck v5 and the PRD (2026-10-07)
+- `344e337` docs(changelog): add the Hauls rename, v5 deck and PRD commits (2026-10-07)
 - `b500b14` docs(prd): rebuild the backlog as initiatives, workflow epics, stories, tasks and sub-tasks (2026-10-07)
 
 ## What changed in each commit
@@ -28,25 +28,25 @@ Commits made after this file was generated are listed the next time it is regene
 
 - modified `docs/PRD.md`
 
-### `344e337` docs(changelog): add the Drops rename, v5 deck and PRD commits
+### `344e337` docs(changelog): add the Hauls rename, v5 deck and PRD commits
 2026-10-07. 1 file changed, 34 insertions(+), 1 deletion(-)
 
 - modified `CHANGELOG.md`
 
-### `0d68b7a` docs: add Drops concept deck v5 and the PRD
+### `0d68b7a` docs: add Hauls concept deck v5 and the PRD
 2026-10-07. 3 files changed, 340 insertions(+), 4 deletions(-)
 
 - modified `README.md`
 - added `docs/PRD.md`
 - added `docs/drops-concept-v5.pdf`
 
-### `d6c111c` feat(prototype): rename to Drops, message requests, in-app browser, per-post summaries, lists and aliases
+### `d6c111c` feat(prototype): rename to Hauls, message requests, in-app browser, per-post summaries, lists and aliases
 2026-10-07. 1 file changed, 230 insertions(+), 103 deletions(-)
 
 - modified `index.html`
 
 ```text
-- rename DM to Link to Drops across the prototype
+- rename DM to Link to Hauls across the prototype
 - requests skip Accept in After and land in Waiting on you; one follow check
 - iPhone 17 frame with home indicator, mixed crowded inbox, message pop-in
 - in-app browser mock on every link action; one-line summary replaces Details

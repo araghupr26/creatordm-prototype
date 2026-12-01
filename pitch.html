@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Drops: Instagram DMs concept</title>
+<title>Hauls: Instagram DMs concept</title>
 <meta name="description" content="A concept teardown by Archana Raghu Prasad: reframe comment-to-DM resources as a save surface in Instagram DMs.">
 <meta name="theme-color" content="#EDEDF0">
 <style>
@@ -15,21 +15,28 @@
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){
-  :root{
-    --bg:#121117;--card:#1C1B23;--ink:#F2F1F6;--mute:#A6A3B3;--line:#2C2A36;
-    --acc:#9B7BFF;--acc-ink:#121117;--acc-soft:#251F3D;
-    --warm:#332A14;--warm-ink:#F3D58A;
-  }
+  :root{--bg:#121117;--card:#1C1B23;--ink:#F2F1F6;--mute:#A6A3B3;--line:#2C2A36;--acc:#9B7BFF;--acc-ink:#121117;--acc-soft:#251F3D;--warm:#332A14;--warm-ink:#F3D58A;}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:var(--acc)}
-.wrap{max-width:820px;margin:0 auto;padding:28px 16px 48px}
 
-.hero{padding:14px 6px 24px}
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.nav .br{font-weight:800;font-size:16px;letter-spacing:-.01em}
+.nav .br span{color:var(--mute);font-weight:500;margin-left:6px;font-size:14px}
+.nav .sp{flex:1}
+.nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:14px;padding:6px 10px;border-radius:8px}
+.nav a.cur{color:var(--ink);background:var(--acc-soft)}
+.nav a:hover{color:var(--ink)}
+
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+@media (min-width:1100px){.wrap{max-width:980px}}
+
+.hero{padding:10px 6px 24px}
 .kick{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-h1{font-size:clamp(34px,6.5vw,52px);line-height:1.02;letter-spacing:-.02em;margin:8px 0 14px;font-weight:800}
-.lede{font-size:18px;color:var(--mute);max-width:640px;line-height:1.5}
+h1{font-size:clamp(34px,6.2vw,52px);line-height:1.02;letter-spacing:-.02em;margin:8px 0 14px;font-weight:800}
+.lede{font-size:18px;color:var(--mute);max-width:700px;line-height:1.5}
 .lede b{color:var(--ink);font-weight:700}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .cta a{text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -40,13 +47,13 @@ h1{font-size:clamp(34px,6.5vw,52px);line-height:1.02;letter-spacing:-.02em;margi
 .slide h2{font-size:26px;line-height:1.18;letter-spacing:-.01em;margin:6px 0 10px;font-weight:800}
 .slide p{font-size:16px}
 .slide p+p{margin-top:10px}
+.slide p b{font-weight:700}
 
 .stat{background:var(--acc);color:var(--acc-ink);padding:30px 26px;border-color:var(--acc)}
 .stat .n{color:var(--acc-ink);opacity:.8}
 .bignum{font-size:clamp(110px,22vw,170px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin-top:6px}
 .bignum sup{font-size:.35em;vertical-align:top;margin-left:4px;font-weight:700;opacity:.85}
 .bigp{font-size:19px;line-height:1.4;margin-top:10px;max-width:580px;font-weight:500}
-.bigp b{font-weight:700}
 
 ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:8px}
 li{font-size:16px;padding-left:20px;position:relative;line-height:1.5}
@@ -86,6 +93,19 @@ li b{font-weight:700}
 .k p{font-size:13.5px;color:var(--mute);line-height:1.45}
 .k .t{color:var(--acc);font-weight:700;font-size:13px;margin-top:4px}
 
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.sg{background:var(--acc-soft);border-radius:14px;padding:14px 16px}
+.sg .n2{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--acc)}
+.sg .lb{font-size:13px;color:var(--ink);margin-top:4px;line-height:1.4;font-weight:600}
+.sg .sr{font-size:11.5px;color:var(--mute);margin-top:6px}
+.sg .sr a{color:var(--mute);text-decoration:underline}
+
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ln{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ln h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.ln p{font-size:14.5px;color:var(--mute);line-height:1.5}
+.ln p b{color:var(--ink);font-weight:700}
+
 .small{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.5}
 .note{background:var(--warm);color:var(--warm-ink);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px;line-height:1.45}
 .note b{font-weight:700}
@@ -97,26 +117,50 @@ li b{font-weight:700}
 .me a{color:inherit;font-weight:700}
 
 .legal{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-height:1.5}
+.legal a{color:var(--mute)}
 
-@media (max-width:560px){
-  .mt,.features,.scope,.kpi{grid-template-columns:1fr}
+@media (max-width:620px){
+  .mt,.features,.scope,.kpi,.lanes{grid-template-columns:1fr}
   .slide{padding:22px 20px}
   .stat{padding:26px 20px}
+  .nav .in{padding:12px 16px;gap:8px}
+  .nav a{padding:6px 8px}
 }
 </style>
 </head>
 <body>
+<nav class="nav"><div class="in">
+  <div class="br">Hauls <span>Instagram DMs concept</span></div>
+  <div class="sp"></div>
+  <a href="pitch.html" class="cur">Pitch</a>
+  <a href="./">Demo</a>
+  <a href="features.html">Features</a>
+</div></nav>
+
 <main class="wrap">
 
 <header class="hero">
   <div class="kick">Instagram DMs · Concept teardown</div>
   <h1>Creator links that stop burying your friends.</h1>
-  <p class="lede"><b>Comment-to-DM reshaped the inbox.</b> It turned the comment field into a lead gen, and DMs into an unsorted dropbox. Here's what's happening to receivers, how I'd restructure the measurement, and a product fix that doesn't break the creator funnel.</p>
+  <p class="lede"><b>Comment-to-DM reshaped the inbox.</b> It turned the comment field into lead gen and DMs into an unsorted dropbox. Here's what's happening to receivers, how I'd restructure the measurement, and a product fix that doesn't break the creator funnel.</p>
   <div class="cta">
     <a class="p" href="./?play">Watch the demo (90s)</a>
     <a href="./">Try it yourself</a>
+    <a href="features.html">Discover features</a>
   </div>
 </header>
+
+<section class="slide">
+  <div class="n">Signal</div>
+  <h2>Where the ecosystem already points.</h2>
+  <div class="sig">
+    <div class="sg"><div class="n2">3B</div><div class="lb">Daily Instagram users.</div><div class="sr"><a href="https://heise.de/-10670080">Reported Oct 2026</a></div></div>
+    <div class="sg"><div class="n2">7×</div><div class="lb">Creator growth multiplier reported for accounts using DMs.</div><div class="sr"><a href="https://manychat.com/blog/creators-using-dms-grow-7x-faster-study/">ManyChat study</a></div></div>
+    <div class="sg"><div class="n2">↓</div><div class="lb">Instagram engagement declining in 2025, with the inbox absorbing more traffic.</div><div class="sr"><a href="https://www.emarketer.com/content/instagram-engagement-declines-social-media-fragments">eMarketer</a></div></div>
+    <div class="sg"><div class="n2">Muse</div><div class="lb">Meta's generative model, launched July 2026, already in Stories and WhatsApp.</div><div class="sr"><a href="https://about.fb.com/news/2026/07/introducing-muse-image-met">Meta Newsroom</a></div></div>
+  </div>
+  <p class="small">Public figures, read directionally. Vendor studies are marketing with numbers attached.</p>
+</section>
 
 <section class="slide stat">
   <div class="n">The gap</div>
@@ -134,7 +178,7 @@ li b{font-weight:700}
 <section class="slide">
   <div class="n">The user</div>
   <h2>Nora, 28.</h2>
-  <p>Comments GUIDE on a workout reel. Gets the plan. Three weeks later can't find the plan or her friend.</p>
+  <p>Comments GUIDE on a workout reel. Gets the plan after a follow gate and four taps. Three weeks later can't find the plan or her friend.</p>
   <div class="us"><b>As Nora:</b> friends on top; the link findable by the reel, not the sender.</div>
 </section>
 
@@ -143,8 +187,8 @@ li b{font-weight:700}
   <ul>
     <li><b>Friends sink.</b> Automation cadence (reply, follow-up, promo bump) keeps creator threads on top.</li>
     <li><b>Inbox search indexes handles.</b> Nora remembers reels. "pasta" returns nothing.</li>
-    <li><b>The link hides.</b> Above confirmations and last-call bumps that outnumber the delivery message several to one.</li>
-    <li><b>Gates stall.</b> "Follow me first" items get forgotten. Nothing holds them.</li>
+    <li><b>Delivery has friction.</b> The first DM typically lands in Requests, needs an accept, then a button tap, then a follow gate, then a confirmation tap. Four actions and the link is gone from view in weeks.</li>
+    <li><b>Gates stall silently.</b> If Nora closes the thread before following, the resource is forgotten with no nudge.</li>
   </ul>
 </section>
 
@@ -163,7 +207,7 @@ li b{font-weight:700}
 
 <section class="slide">
   <div class="n">Proposal</div>
-  <h2>Drops: reframe comment-to-DM as a save surface.</h2>
+  <h2>Hauls: reframe comment-to-DM as a save surface.</h2>
   <p>Keep the DM. Add a parallel index organized around what Nora actually remembers (the reel). Nothing is deleted, moved out of its thread, or hidden from the creator.</p>
 </section>
 
@@ -173,8 +217,9 @@ li b{font-weight:700}
   <article class="f"><div class="fn">03</div><h3>Links the system finds</h3><p>Buttons, inline URLs and shortened links all picked up.</p></article>
   <article class="f"><div class="fn">04</div><h3>Follow-first in one place</h3><p>Gated items wait with the creator's own buttons. Flow still runs.</p></article>
   <article class="f"><div class="fn">05</div><h3>Search by what you remember</h3><p>"pasta" finds the pasta reel, even without the sender's handle.</p></article>
-  <article class="f"><div class="fn">06</div><h3>Open stays open</h3><p>Original threads are a tap away. Nothing is moved or hidden for good.</p></article>
+  <article class="f"><div class="fn">06</div><h3>Back-route in the DM</h3><p>Delivered messages show a chip pointing to their Hauls entry — a path from thread back to the organized view.</p></article>
 </div>
+<p class="small" style="padding:0 6px">For cropped stills of each feature with a "see it live" link, see the <a href="features.html">Features page</a>.</p>
 
 <section class="slide">
   <div class="n">Scope</div>
@@ -186,14 +231,26 @@ li b{font-weight:700}
       <li>Link extraction (button + text + short)</li>
       <li>Waiting state for gated items</li>
       <li>Request classifier from Messaging API signals</li>
+      <li>Alias and list management (local)</li>
     </ul></div>
-    <div class="sc"><h3>V2 (needs data)</h3><ul>
+    <div class="sc"><h3>V2 (needs data or ML)</h3><ul>
       <li>Search by reel content (ranking tuned on real queries)</li>
-      <li>Auto-aliases from the reel subject</li>
-      <li>Lists and sharing to a friend</li>
+      <li>Smart collections grouped by topic across creators</li>
+      <li>Weekly digest nudges for unopened links</li>
       <li>Creator-side read: requests vs. conversations split</li>
+      <li>Shareable Hauls lists</li>
     </ul></div>
   </div>
+</section>
+
+<section class="slide">
+  <div class="n">AI scope — where Meta AI and Muse fit</div>
+  <h2>Thin AI where it earns its keep.</h2>
+  <div class="lanes">
+    <div class="ln"><h3>Meta AI (text + reel understanding)</h3><p><b>Classifier</b> for request vs. conversation. <b>Reel summaries</b> from caption, audio and on-screen text. <b>Natural-language search</b> ranking. <b>Smart collections</b> that group across creators (V2).</p></div>
+    <div class="ln"><h3>Muse Image (visual)</h3><p><b>Covers for user-created lists</b> (like a playlist cover) generated from the list's contents. <b>Thumbnail synthesis</b> for resources where the reel art isn't recognizable. Lightweight, skinnable; opt-in per list.</p></div>
+  </div>
+  <p class="small">Muse is image generation today. The classifier and search ranking sit with Meta AI's broader text and multimodal stack. I'd split product ownership along those lines.</p>
 </section>
 
 <section class="slide">
@@ -201,16 +258,26 @@ li b{font-weight:700}
   <div class="risk"><h3>Lowers promo visibility.</h3><p>Tucking follow-ups reduces 30%-off impressions. <b>Mitigation:</b> every message stays in the chat, one tap away. The receipt isn't deleted, just demoted.</p></div>
   <div class="risk"><h3>Hides the gate's conversion surface.</h3><p>Follow-first flows depend on the DM being visible. <b>Mitigation:</b> Waiting-on-you preserves the creator's own buttons, and the follow check still runs.</p></div>
   <div class="risk"><h3>Classification errors.</h3><p>A false positive tucks a real friend's thread. <b>Mitigation:</b> only classify messages identified as sent via the Messaging API from business accounts. Everything else stays untouched.</p></div>
-  <div class="risk"><h3>Reads as a Gmail filter.</h3><p>Users won't curate. <b>Mitigation:</b> Drops auto-organizes with zero taxonomy; no tagging, no folders, no setup.</p></div>
+  <div class="risk"><h3>Reads as a Gmail filter.</h3><p>Users won't curate. <b>Mitigation:</b> Hauls auto-organizes with zero taxonomy; no tagging, no folders, no setup.</p></div>
 </section>
 
 <section class="slide">
-  <div class="n">How we'd know it works</div>
+  <div class="n">Launch metrics</div>
+  <h2>How we'd know V1 is working.</h2>
   <div class="kpi">
     <div class="k"><h3>Time to open a friend's chat</h3><p>For users in the top decile of creator comments.</p><p class="t">Target: -50% median</p></div>
     <div class="k"><h3>7-day revisit on delivered links</h3><p>Did the link ever get opened again?</p><p class="t">Target: 2x baseline</p></div>
     <div class="k"><h3>Comment-to-DM participation</h3><p>Guardrail against reducing creator funnel.</p><p class="t">Target: flat or up</p></div>
-    <div class="k"><h3>% of resource opens from Drops</h3><p>Preference signal for the new surface.</p><p class="t">Target: &gt;60% at week 4</p></div>
+    <div class="k"><h3>% of resource opens from Hauls</h3><p>Preference signal for the new surface.</p><p class="t">Target: &gt;60% at week 4</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="n">Live ops and growth</div>
+  <h2>What I'd track weekly and what I'd ship to grow it.</h2>
+  <div class="lanes">
+    <div class="ln"><h3>Live-ops dashboards</h3><p><b>Classifier accuracy</b> by automation tool (ManyChat, Chatfuel, native) with weekly drift alerts. <b>Link extraction coverage</b> across button, text and short-link forms. <b>Request delivery success</b>, with a watch on "accepted-but-not-delivered." <b>False-positive tuck rate</b> on friend threads, capped under 0.1%.</p></div>
+    <div class="ln"><h3>Growth loops</h3><p><b>Weekly digest</b> re-engagement: "You asked for 4 workouts, 3 recipes. Two links aren't opened yet." <b>Shareable list</b> as a soft viral loop. <b>Creator-side opt-in</b> for formatted Hauls cards on their reels, which boosts the creator's own CTR and drives awareness of the surface. <b>Discovery back-link:</b> a Hauls card in Explore for users whose friends share lists.</p></div>
   </div>
 </section>
 
@@ -239,7 +306,7 @@ li b{font-weight:700}
   <p style="margin-top:10px"><a href="https://github.com/araghupr26/creatordm-prototype">Build on GitHub</a></p>
 </footer>
 
-<p class="legal">Educational concept. Not affiliated with Meta or Instagram. Handles and people are invented. Filter and folder details from <a href="https://routenote.com/blog/?p=105888">public reporting</a>.</p>
+<p class="legal">Educational concept. Not affiliated with Meta or Instagram. Handles and people are invented. Figures cited above are directional, from <a href="https://buffer.com/library/instagram-statistics">public reporting</a>.</p>
 </main>
 </body>
 </html>

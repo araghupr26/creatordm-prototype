@@ -1,6 +1,6 @@
-# creatorDM prototype: Drops
+# creatorDM prototype: Hauls
 
-A clickable concept prototype for Drops, a library for the links and resources that creators send through comment-to-DM automations. It starts in a feed, follows a real comment-to-DM flow, shows the flooded inbox that results, and then shows the Drops fix.
+A clickable concept prototype for Hauls, a library for the links and resources that creators send through comment-to-DM automations. It starts in a feed, follows a real comment-to-DM flow, shows the flooded inbox that results, and then shows the Hauls fix.
 
 **Live site: https://araghupr26.github.io/creatordm-prototype/**
 

@@ -1,4 +1,4 @@
-# Drops: product requirements document
+# Hauls: product requirements document
 
 Author: Archana Raghu Prasad. Status: draft for review, October 2026. Educational concept, not affiliated with Meta. Handles and people are invented.
 
@@ -12,7 +12,7 @@ How this document is organised. It follows Jira terminology: one **Initiative** 
 
 Creators run comment-to-DM automations. A person comments a keyword on a reel, and a bot sends a DM with a link. Those DMs land in the same inbox as friends. Over weeks the inbox floods with confirmations, follow-ups and promos. Friends' messages get buried, the link is hard to find, and Messages search cannot find "that pasta recipe" because it only matches names.
 
-**Drops** is a library inside Messages for the links and resources creators send. Nothing is deleted and nothing leaves the chat. Automated DMs leave the main list and open into Drops, which is organised around what you asked for and what is waiting on you.
+**Hauls** is a library inside Messages for the links and resources creators send. Nothing is deleted and nothing leaves the chat. Automated DMs leave the main list and open into Hauls, which is organised around what you asked for and what is waiting on you.
 
 The name follows Meta's format naming (Reels, Stories, Posts, Notes): one plain word for the thing itself. A creator "drops" a link in your DMs.
 
@@ -37,7 +37,7 @@ The name follows Meta's format naming (Reels, Stories, Posts, Notes): one plain 
 **Non-goals**
 - Detecting links in non-automated conversations.
 - Moderating or rating creators.
-- A general bookmarking product. Drops only holds what arrived through comment-to-DM.
+- A general bookmarking product. Hauls only holds what arrived through comment-to-DM.
 - Expanding shortened links or reading files behind a login.
 - Renaming or labelling creators. Their names are theirs.
 - Audio or video transcription for summaries.
@@ -55,7 +55,7 @@ Proposals only. There is no data behind these yet.
 | Metric | Direction | How measured |
 | --- | --- | --- |
 | Taps to open a friend's chat, heavy commenters | Down | Before vs. after cohort |
-| 7-day revisit rate on delivered resources | Up | Drops open events per resource |
+| 7-day revisit rate on delivered resources | Up | Hauls open events per resource |
 | Comment-to-DM participation per user, 90 days | Not down (guardrail) | Holdout comparison |
 | Share of resources opened after day 7 | Up | Open events with age |
 | Time to find a resource by search | Down | Search to open sequence |
@@ -64,7 +64,7 @@ Proposals only. There is no data behind these yet.
 
 ## 6. Scope
 
-**V1:** friends-first inbox with the floating Drops banner, Drops home (Waiting on you, Waiting for link, Pinned, Recent), requests that land in Waiting on you with no Accept, one follow check, the resource sheet with a one-line summary and a Pin icon, the in-app browser on Open link, delivery rules, noise tucked away.
+**V1:** friends-first inbox with the floating Hauls banner, Hauls home (Waiting on you, Waiting for link, Pinned, Recent), requests that land in Waiting on you with no Accept, one follow check, the resource sheet with a one-line summary and a Pin icon, the in-app browser on Open link, delivery rules, noise tucked away.
 
 **V2 (called Later in the deck):** double-tap pin gesture, search by memory with recent searches, topic rows with See all and Customize topics, aliases, flat user lists, Creators you engaged with and creator pages, Recent grouped by creator.
 
@@ -102,7 +102,7 @@ Summary generation, recorded because it reverses an earlier cut: a one-line summ
 - How encrypted chats and data exports treat these messages.
 - That DM search matches names and accounts only.
 - Whether Instagram would fire the creator's "I'm following" tap for you.
-- Whether a request can be shown in Drops without accepting it, given spam and safety rules for non-followers.
+- Whether a request can be shown in Hauls without accepting it, given spam and safety rules for non-followers.
 - Feasibility: Instagram can build this. A third-party app only sees messages for creator accounts that connect it.
 
 ## 9. Risks
@@ -200,17 +200,17 @@ Detail for the items above:
 
 #### Epic DROP-4: W2 Open Messages: friends first (V1, parent DROP-1)
 
-Workflow: I open Messages and see my friends, not creator threads. A banner tells me Drops has something.
+Workflow: I open Messages and see my friends, not creator threads. A banner tells me Hauls has something.
 
 | Key | Type | Summary | Priority | Points | Status |
 | --- | --- | --- | --- | --- | --- |
 | DROP-32 | Story | Move automated DMs out of the main list | P0 | 5 | To Do |
-| DROP-33 | Story | Floating banner above the tab bar opens Drops and stays while I scroll | P0 | 3 | To Do |
+| DROP-33 | Story | Floating banner above the tab bar opens Hauls and stays while I scroll | P0 | 3 | To Do |
 | DROP-34 | Story | DM tab badge counts friends' unread messages only | P0 | 3 | To Do |
 | DROP-35 | Story | Keep read and unread friends and ordinary chats in their normal order | P1 | 2 | To Do |
 | DROP-36 | Story | Banner copy "N new links this week" with the creator names | P2 | 1 | To Do |
 | DROP-37 | Task | Keep the banner clear of the home indicator and tab bar at 402 x 874 | P2 | 1 | To Do |
-| DROP-38 | Story | Setting: Turn off Drops to restore my old inbox | P1 | 3 | To Do |
+| DROP-38 | Story | Setting: Turn off Hauls to restore my old inbox | P1 | 3 | To Do |
 | DROP-39 | Task | Server-side kill switch for the whole feature | P0 | 2 | To Do |
 | DROP-40 | Story | Messages search still finds creator chats by name | P1 | 2 | To Do |
 
@@ -223,7 +223,7 @@ Detail for the items above:
     - A friend who sends a link manually stays in the main list.
   - DROP-32.1 (Sub-task) List filter on the automation signal
   - DROP-32.2 (Sub-task) Friend safety guard
-  - DROP-32.3 (Sub-task) Restore path from Drops to the chat
+  - DROP-32.3 (Sub-task) Restore path from Hauls to the chat
 - **DROP-34** DM tab badge counts friends' unread messages only
   - Acceptance criteria:
     - Given 2 unread creator DMs and 1 unread friend DM, then the badge shows 1.
@@ -320,7 +320,7 @@ Detail for the items above:
 
 #### Epic DROP-8: W6 Know what needs me (V1, parent DROP-1)
 
-Workflow: I open Drops and see at once what needs me and what is waiting on a creator.
+Workflow: I open Hauls and see at once what needs me and what is waiting on a creator.
 
 | Key | Type | Summary | Priority | Points | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -344,12 +344,12 @@ Detail for the items above:
 
 #### Epic DROP-9: W7 Trust and control (V1, parent DROP-1)
 
-Workflow: I can see what Drops does, turn it off, and fix what it gets wrong.
+Workflow: I can see what Hauls does, turn it off, and fix what it gets wrong.
 
 | Key | Type | Summary | Priority | Points | Status |
 | --- | --- | --- | --- | --- | --- |
-| DROP-79 | Story | Opt a creator out of Drops so their DMs stay in the main list | P1 | 3 | To Do |
-| DROP-80 | Story | Delete a resource from Drops without deleting the chat | P1 | 3 | To Do |
+| DROP-79 | Story | Opt a creator out of Hauls so their DMs stay in the main list | P1 | 3 | To Do |
+| DROP-80 | Story | Delete a resource from Hauls without deleting the chat | P1 | 3 | To Do |
 | DROP-81 | Story | Report a wrong summary and fix it with an alias | P1 | 3 | To Do |
 | DROP-82 | Task | Privacy review: what is stored, retention and deletion | P0 | 3 | To Do |
 | DROP-83 | Story | Accessibility: 44px hit areas, VoiceOver labels, dynamic type | P0 | 5 | To Do |
@@ -366,7 +366,7 @@ Detail for the items above:
 
 #### Epic DROP-10: W8 Measure and roll out (V1, parent DROP-1)
 
-Workflow: We learn whether Drops helps without hurting creators.
+Workflow: We learn whether Hauls helps without hurting creators.
 
 | Key | Type | Summary | Priority | Points | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -375,7 +375,7 @@ Workflow: We learn whether Drops helps without hurting creators.
 | DROP-89 | Task | Staged rollout: creators who connect an app first, then all users | P1 | 3 | To Do |
 | DROP-90 | Task | Rollback runbook using the kill switch | P0 | 2 | To Do |
 | DROP-91 | Task | Dashboard for guardrail metrics | P1 | 3 | To Do |
-| DROP-92 | Story | In-app survey after 7 days: did Drops help you find a link? | P2 | 2 | To Do |
+| DROP-92 | Story | In-app survey after 7 days: did Hauls help you find a link? | P2 | 2 | To Do |
 | DROP-93 | Spike | Check whether data exports keep button URLs | P2 | 2 | To Do |
 
 #### Epic DROP-11: W9 Find it again (V2, parent DROP-2)
@@ -418,7 +418,7 @@ Detail for the items above:
 
 - **DROP-102** Add an alias from a greyed prompt beside the title
   - Acceptance criteria:
-    - The alias shows in Drops and in search.
+    - The alias shows in Hauls and in search.
   - DROP-102.1 (Sub-task) Alias shows in brackets, never replaces the title
   - DROP-102.2 (Sub-task) One-tap suggestions
   - DROP-102.3 (Sub-task) Only I see it
@@ -471,7 +471,7 @@ Workflow: The clickable prototype and the work around it. Cross-cutting, already
 | DROP-126 | Story | In-app browser mock on every link action | P1 | 5 | Done |
 | DROP-127 | Story | One-line summary replaces Details | P1 | 3 | Done |
 | DROP-128 | Story | Aliases, flat lists and the Add to list sheet | P2 | 5 | Done |
-| DROP-129 | Task | Rename from "DM to Link" to "Drops" in the prototype, README and docs | P1 | 2 | Done |
+| DROP-129 | Task | Rename from "DM to Link" to "Hauls" in the prototype, README and docs | P1 | 2 | Done |
 | DROP-130 | Task | Concept deck v5 (13 pages) and this PRD | P1 | 3 | Done |
 | DROP-131 | Bug | Delivered link buttons in non-story creator chats were inactive (active check allowed only the story chat) | P0 | 1 | Done |
 | DROP-132 | Bug | The story chat link button toasted but did not re-render (handler returned before render) | P1 | 1 | Done |
