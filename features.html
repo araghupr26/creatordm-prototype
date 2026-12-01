@@ -31,7 +31,7 @@ a{color:var(--acc)}
 
 .wrap{max-width:1180px;margin:0 auto;padding:36px 20px 56px}
 
-.hero{padding:10px 4px 16px;max-width:820px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
+.hero{padding:10px 4px 16px;max-width:820px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
 .hero > div{max-width:620px}
 .kick{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:8px 0 10px;font-weight:800}
@@ -42,7 +42,7 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:22px;max-width:1140px;margin-left:auto;margin-right:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .shot{position:relative;background:#0A090F;aspect-ratio:9/16;overflow:hidden}
-.shot iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.shot iframe{width:100%;height:100%;border:0;display:block;background:#000;pointer-events:none}
 .shot .live{position:absolute;top:8px;left:8px;background:rgba(10,10,20,.6);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center;z-index:2;backdrop-filter:blur(8px)}
 .shot .live i{width:6px;height:6px;border-radius:50%;background:#2FBF71;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
@@ -97,29 +97,29 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 </header>
 
 <section class="grid" id="grid">
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=0" loading="lazy" title="Friends first"></iframe></div><div class="body"><div class="num">01</div><h2>Friends first</h2><p>Automated DMs fold into a single row. Friends stay on top.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=0" loading="lazy" scrolling="no" title="Friends first"></iframe></div><div class="body"><div class="num">01</div><h2>Friends first</h2><p>Automated DMs fold into a single row. Friends stay on top.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=1" loading="lazy" title="Resources as reels"></iframe></div><div class="body"><div class="num">02</div><h2>Resources as reels</h2><p>What you commented on, as thumbnails. Recognition over recall.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=1" loading="lazy" scrolling="no" title="Resources as reels"></iframe></div><div class="body"><div class="num">02</div><h2>Resources as reels</h2><p>What you commented on, as thumbnails. Recognition over recall.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=2" loading="lazy" title="Link in a button"></iframe></div><div class="body"><div class="num">03</div><h2>Link in a button</h2><p>Resource card: the promise, the link, a way back to the chat.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=2" loading="lazy" scrolling="no" title="Link in a button"></iframe></div><div class="body"><div class="num">03</div><h2>Link in a button</h2><p>Resource card: the promise, the link, a way back to the chat.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=3" loading="lazy" title="Link in message text"></iframe></div><div class="body"><div class="num">04</div><h2>Link in message text</h2><p>Inline URLs picked up without a button and surfaced on the card.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=3" loading="lazy" scrolling="no" title="Link in message text"></iframe></div><div class="body"><div class="num">04</div><h2>Link in message text</h2><p>Inline URLs picked up without a button and surfaced on the card.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=4" loading="lazy" title="Link per bullet"></iframe></div><div class="body"><div class="num">05</div><h2>Link per bullet</h2><p>Multi-link messages (five tools, one link each) stay structured.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=4" loading="lazy" scrolling="no" title="Link per bullet"></iframe></div><div class="body"><div class="num">05</div><h2>Link per bullet</h2><p>Multi-link messages (five tools, one link each) stay structured.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=5" loading="lazy" title="Open stays open"></iframe></div><div class="body"><div class="num">06</div><h2>Open stays open</h2><p>"Go to chat" opens the original thread and scrolls to the link.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=5" loading="lazy" scrolling="no" title="Open stays open"></iframe></div><div class="body"><div class="num">06</div><h2>Open stays open</h2><p>"Go to chat" opens the original thread and scrolls to the link.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=6" loading="lazy" title="Tag visible in DM"></iframe></div><div class="body"><div class="num">07</div><h2>Tag visible in DM</h2><p>A chip under the delivered message names the alias or list — a back-route into the organized view.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=6" loading="lazy" scrolling="no" title="Tag visible in DM"></iframe></div><div class="body"><div class="num">07</div><h2>Tag visible in DM</h2><p>A chip under the delivered message names the alias or list — a back-route into the organized view.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=7" loading="lazy" title="Waiting on you"></iframe></div><div class="body"><div class="num">08</div><h2>Waiting on you</h2><p>Follow-first and reply-required items wait together; the creator's buttons stay.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=7" loading="lazy" scrolling="no" title="Waiting on you"></iframe></div><div class="body"><div class="num">08</div><h2>Waiting on you</h2><p>Follow-first and reply-required items wait together; the creator's buttons stay.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=8" loading="lazy" title="Aliases"></iframe></div><div class="body"><div class="num">09</div><h2>Rename to what you remember</h2><p>"Ferment kit" instead of "Fermentation starter kit." Private to you.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=8" loading="lazy" scrolling="no" title="Aliases"></iframe></div><div class="body"><div class="num">09</div><h2>Rename to what you remember</h2><p>"Ferment kit" instead of "Fermentation starter kit." Private to you.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=9" loading="lazy" title="Lists"></iframe></div><div class="body"><div class="num">10</div><h2>Lists across creators</h2><p>Group resources from different creators into one list.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=9" loading="lazy" scrolling="no" title="Lists"></iframe></div><div class="body"><div class="num">10</div><h2>Lists across creators</h2><p>Group resources from different creators into one list.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=10" loading="lazy" title="Search by reel"></iframe></div><div class="body"><div class="num">11</div><h2>Search by reel</h2><p>"pasta" finds the pasta reel, even without the sender's handle.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=10" loading="lazy" scrolling="no" title="Search by reel"></iframe></div><div class="body"><div class="num">11</div><h2>Search by reel</h2><p>"pasta" finds the pasta reel, even without the sender's handle.</p></div></article>
 
-  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=11" loading="lazy" title="Pin"></iframe></div><div class="body"><div class="num">12</div><h2>Pin to top</h2><p>Double-tap any card. Three favorites stay above the fold.</p></div></article>
+  <article class="card"><div class="shot"><span class="live"><i></i>Live</span><iframe src="./index.html?mini=11" loading="lazy" scrolling="no" title="Pin"></iframe></div><div class="body"><div class="num">12</div><h2>Pin to top</h2><p>Double-tap any card. Three favorites stay above the fold.</p></div></article>
 </section>
 
 <div class="cta-row"><a class="big-cta" href="./">Feature Walkthrough →</a></div>
