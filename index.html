@@ -694,7 +694,7 @@ const noiseTotal=()=>S.data.res.reduce((a,r)=>a+r.noise.after,0);
 
 /* ---------- labels, creators, grouped Recent ---------- */
 const dn=by=>by;
-const rt=r=>r.alias||r.title;
+const rt=r=>r.alias?r.title+' ('+r.alias+')':r.title;
 const agoTxt=n=>n===0?'today':n===1?'yesterday':n<14?`${n} days ago`:`${Math.round(n/7)} weeks ago`;
 function creatorsList(){ const m={}; S.data.res.forEach(r=>{ (m[r.by]=m[r.by]||{by:r.by,items:[],c:r.color}).items.push(r); });
   return Object.values(m).map(g=>{ g.items.sort((a,b)=>a.ago-b.ago); g.last=g.items[0].ago; g.tags=[...new Set(g.items.flatMap(r=>r.tags))]; return g; }).sort((a,b)=>a.last-b.last); }
@@ -868,7 +868,7 @@ function chat(id,reqMode){
     const r=m.rid?findRes(m.rid):null;
     const listOf=r?S.lists.find(l=>l.ids.includes(r.id)):null;
     const inLists=r?S.lists.filter(l=>l.ids.includes(r.id)):[];
-    const inHauls=r&&S.mode==='after'&&(r.alias||inLists.length||r.pinned)?`<div class="chips">${r.alias?`<button class="nt tag al" data-a="card" data-v="${r.id}"><span>Your name: "${r.alias}"</span></button>`:''}${inLists.map(l=>`<button class="nt tag ls" data-a="card" data-v="${r.id}">${ic('bookmark',11,'currentColor')}<span>In list: ${l.n}</span></button>`).join('')}${r.pinned?`<button class="nt tag pn" data-a="card" data-v="${r.id}">${ic('pin',11,'currentColor')}<span>Pinned</span></button>`:''}</div>`:'';
+    const inHauls=r&&S.mode==='after'&&inLists.length?`<div class="chips">${inLists.map(l=>`<button class="nt tag ls" data-a="seeall" data-v="${l.n}">${ic('bookmark',11,'currentColor')}<span>In list: ${l.n}</span></button>`).join('')}</div>`:'';
     return `<div class="inr${pop}">${showAv?av(th.name,th.c,28):'<div class="sp"></div>'}<div class="stk"><div class="b ${hlOn?'hl':''} ${m.noise?'noise':''}" ${hlOn?'id="hlmsg"':''}>${body}${btns}</div>${m.noise&&S.mode==='after'?`<div class="nt">${ic('check',11,'var(--tx2)')}Tucked away in Hauls</div>`:''}${inHauls}</div></div>`;
   }).join('');
   const fol=follows(id);
@@ -1359,15 +1359,15 @@ const MINI=[
    spotOff(); { const h=document.getElementById('hlmsg'), b=bodyEl(); if(h&&b) await miniGlide(posIn(h)-b.clientHeight*.3,1200); }
    await beat('Hauls scrolls straight back to the message with the link.','#hlmsg');
  }},
- // 07 Shows up in the chat
+ // 07 Shows up in the chat: one chip, the list
  {name:'Shows up in the chat',run:async()=>{
-   AT({stack:['inbox','stuff','chat:fitwithtara'],msgs:T3(),lists:[{n:'Weekend projects',ids:['r6']}]});
+   AT({stack:['inbox','stuff','chat:fitwithtara'],msgs:T3(),lists:[{n:'Weekend projects',ids:['r6','r7']}]});
    const r=S.data.res.find(x=>x.id==='r6'); if(r) r.alias='ferment kit';
    render(); { const c=qs('.chips'), b=bodyEl(); if(c&&b) b.scrollTop=posIn(c)-b.clientHeight*.45; }
-   await beat('Under the link, a chip shows the name you gave it.','.chips .tag.al');
-   await beat('A separate chip shows the list it is in.','.chips .tag.ls');
-   await tapOn('.chips .tag.al');
-   await beat('Tap either chip to open the card in Hauls.','[data-a=open][data-v=r6]');
+   await beat('Under the link, a chip shows the list you saved it to.','.chips .tag.ls');
+   await tapOn('.chips .tag.ls');
+   await beat('Tap it and that list opens, with this link inside.','#body [data-a=card][data-v=r6]');
+   await beat('Your own name for it shows in brackets.','#body [data-a=card][data-v=r6] .n');
  }},
  // 08 Waiting on you
  {name:'Waiting on you',run:async()=>{
@@ -1385,7 +1385,7 @@ const MINI=[
    await tapOn('[data-a=label][data-v="res:r16"]');
    await beat("Type what you'll remember. Only you see it.",'#lin',()=>miniType('labelDraft','client email prompts',90));
    spotOff(); { const r=S.data.res.find(x=>x.id==='r16'); if(r) r.alias='client email prompts'; } S.label=null; render(); await msleep(350);
-   await beat('Now it goes by that name. A name is for one link; lists group many.','.sheet .tt');
+   await beat('Your name now shows in brackets, and search finds it by that name.','.sheet .tt');
  }},
  // 10 Lists across creators: make one, then reuse it
  {name:'Lists across creators',run:async()=>{
