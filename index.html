@@ -1160,8 +1160,8 @@ const BEATS=[
 
 function featuresTab(){
   const cur=MINI_RUN.on?MINI_RUN.id:-1;
-  return `<div class="tw"><p class="lead">Tap a feature. The phone plays its mini-demo — typing, tapping and all. Tap the phone to take over.</p>
-  <div class="tlist">${MINI.map((f,i)=>`<button data-mi="${i}" class="${cur===i?'cur':''}"><b>${String(i+1).padStart(2,'0')}</b><div style="font-weight:700;font-size:13px;color:#262626">${f.name}</div></button>`).join('')}</div>
+  return `<div class="tw"><p class="lead">Tap a feature and the phone plays its demo. Tap the phone to take over.</p>
+  <div class="tlist">${MINI.map((f,i)=>`<button data-mi="${i}" class="${cur===i?'cur':''}"><b>${String(i+1).padStart(2,'0')}</b><div style="font-weight:700;font-size:13px">${f.name}</div></button>`).join('')}</div>
   <a href="features.html" style="display:block;text-align:center;margin-top:14px;padding:11px;background:#6A40F0;color:#fff;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none">Open the Features page →</a>
   <p class="foot">Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p></div>`; }
 async function runMiniOnce(i){ MINI_RUN.on=true; MINI_RUN.id=i; const run=MINI[i]?.run; if(!run) return; panel(); try{ await run(); }catch(e){} MINI_RUN.on=false; panel(); }
