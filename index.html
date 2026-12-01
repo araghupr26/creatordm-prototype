@@ -471,6 +471,18 @@ body.dk .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 20px 60px rgba(0,0,
 .nt.tag.al{background:#251F3D;color:#D7CBFF}
 .screen[data-t=light] .nt.tag.al{background:#EFEAFE;color:#4B2BB8}
 .sh .shs{font-size:11px;font-weight:600;color:var(--tx2);margin-left:8px;padding:1px 7px;border:1px solid var(--bd);border-radius:99px}
+.lt{width:150px;flex:none;text-align:left;display:flex;flex-direction:column;gap:3px}
+.lt .mos{display:grid;gap:2px;aspect-ratio:1;border-radius:14px;overflow:hidden;margin-bottom:4px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.lt .mos.c1{grid-template-columns:1fr;grid-template-rows:1fr}
+.lt .mos.c2{grid-template-rows:1fr}
+.lt .mos.c3 i:first-child{grid-row:span 2}
+.lt .mos i{display:grid;place-items:center}
+.lt .mos i.em{background:var(--bg2)}
+.lt .n{font-weight:700;font-size:14px;line-height:18px}
+.lt .m{font-size:12px;color:var(--tx2)}
+.sh .shs.auto{border:0;background:#251F3D;color:#B9A4FF}
+.screen[data-t=light] .sh .shs.auto{background:#EFEAFE;color:#5A33D6}
+.tdiv{display:flex;align-items:center;gap:8px;margin:22px 16px 0;padding-top:16px;border-top:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--tx2)}
 </style>
 </head>
 <body class="dk">
@@ -504,6 +516,8 @@ const P={
  sticker:'<path d="M20 12a8 8 0 1 1-8-8h4a4 4 0 0 1 4 4z"/><path d="M9 10v.01M15 10v.01M9 14c1 1.3 2.2 2 3 2"/>',
  comment:'<path d="M21 12a8.5 8.5 0 0 1-12.2 7.6L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/>',
  bookmark:'<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+ lists:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+ spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/>',
  pin:'<path d="M12 17v5M8.5 3h7l-1 6.5 3.5 3.5H6l3.5-3.5z"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  more:'<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>',
@@ -820,7 +834,7 @@ function lockedItem(g){ const sent=g.state==='sent';
 function requestItem(q){ return `<div class="lk"><div class="h">${ic('send',22,'var(--tx2)')}<div><div class="a">New request from ${q.by}</div><div class="d">${q.detail}</div></div></div><button class="btn p" data-a="qchat" data-v="${q.id}">Open chat</button></div>`; }
 function pendingItem(p){ return `<div class="lk"><div class="h">${ic('compose',22,'var(--tx2)')}<div><div class="a">Reply needed for ${p.by}</div><div class="d">${p.detail}</div></div></div><button class="btn p" data-a="pchat" data-v="${p.id}">Reply in chat</button></div>`; }
 function waitItem(w){ return `<div class="lk"><div class="h">${ic('clock',22,'var(--tx2)')}<div><div class="a">Waiting for ${w.by} to send the link</div><div class="d">You commented on “${w.cap}” ${w.since}. Nothing has arrived yet.</div></div></div><button class="btn s" data-a="pchat2" data-v="${w.by}">Go to chat</button></div>`; }
-const section=(name,icon,sub)=>{ const a=itemsFor(name); if(!a.length) return ''; return `<div class="sh"><b>${icon?ic(icon,16,'var(--tx)'):''}${name}${sub?`<span class="shs">${sub}</span>`:''}</b><button data-a="seeall" data-v="${name}">See all</button></div><div class="hs">${(name==='Recent'?groupedRecent(a):a.map(x=>card(x,name==='Pinned'))).join('')}</div>`; };
+const section=(name,icon,sub,subCls='')=>{ const a=itemsFor(name); if(!a.length) return ''; return `<div class="sh"><b>${icon?ic(icon,16,'var(--tx)'):''}${name}${sub?`<span class="shs ${subCls}">${sub}</span>`:''}</b><button data-a="seeall" data-v="${name}">See all</button></div><div class="hs">${(name==='Recent'?groupedRecent(a):a.map(x=>card(x,name==='Pinned'))).join('')}</div>`; };
 function stuff(){
   const d=S.data;
   if(S.searchMode){
@@ -829,12 +843,17 @@ function stuff(){
     else { const hits=d.res.filter(r=>matches(r,q)); const cm=creatorsList().filter(g=>cmatch(g,q)); inner=cm.map(creatorRow).join('')+(hits.length||cm.length?hits.map(r=>`<button class="res" data-a="card" data-v="${r.id}"><div class="tb" style="background:${col(r.color)}"></div><div><div class="n">${rt(r)}</div><div class="m">${r.type==='reel'?'Reel':'Post'} · ${dn(r.by)}, ${r.date}</div>${viaMuse(r,q)?`<div class="mm"><span class="mt">✦ Muse</span>${INS[r.id]}</div>`:''}</div></button>`).join(''):`<div class="empty">Nothing matches "${q}".</div>`); }
     return `<div class="col">${status()}<div class="sbar"><div class="search">${ic('search',18,'var(--tx)')}<input id="q" placeholder="Search what you remember" value="${S.query.replace(/"/g,'&quot;')}">${S.query?`<button data-a="qclear">${ic('close',16,'var(--tx2)')}</button>`:''}</div><button data-a="sclose">Cancel</button></div><div class="body" id="body">${inner}</div></div>${tabbar('inbox')}`;
   }
-  const topicSecs=S.topics.filter(t=>t.on).map(t=>section(t.n)).join('');
+  const topicSecs=S.topics.filter(t=>t.on).map(t=>section(t.n,'spark','Auto','auto')).join('');
+  const listTile=l=>{ const items=l.ids.map(findRes).filter(Boolean); const cr=new Set(items.map(r=>r.by)).size;
+    const k=Math.min(4,items.length), cells=items.slice(0,4).map(r=>`<i style="background:${col(r.color)}">${ic(r.type==='reel'?'play':'image',13,'rgba(255,255,255,.85)',r.type==='reel')}</i>`).join('')||'<i class="em"></i>';
+    return `<button class="lt" data-a="seeall" data-v="${l.n}"><div class="mos c${k||1}">${cells}</div><div class="n">${l.n}</div><div class="m">${items.length} link${items.length===1?'':'s'} · ${cr} creator${cr===1?'':'s'}</div></button>`; };
+  const listsRow=S.lists.length?`<div class="sh"><b>${ic('lists',16,'var(--tx)')}Your lists<span class="shs">Made by you</span></b></div><div class="hs">${S.lists.slice().reverse().map(listTile).join('')}</div>`:'';
+  const topicHead=topicSecs?`<div class="tdiv">${ic('spark',14,'#B9A4FF')}<span>Topics, sorted by Muse from what's in each reel</span></div>`:'';
   return `<div class="col">${status()}<div class="hdr"><button data-a="back">${ic('back')}</button><div class="t">Hauls</div><div class="sp"></div></div>
   <div class="body" id="body"><button class="search" data-a="sopen">${ic('search',18,'var(--tx2)')}<span>Search what you remember</span></button>
   <button class="wait${d.requests.length+d.gated.length+d.pending.length>0?' act':''}" data-a="waiting">${ic('lock',18,'var(--tx)')}Waiting on you<span class="c">${d.requests.length+d.gated.length+d.pending.length}</span></button>${S.waiting?`<div class="rv" data-ov="waiton">${d.requests.map(requestItem).join('')+d.gated.map(lockedItem).join('')+d.pending.map(pendingItem).join('')}</div>`:''}
   <button class="wait" style="margin-top:8px" data-a="waitlink">${ic('clock',18,'var(--tx)')}Waiting for link<span class="c">${d.waiting.length}</span></button>${S.waitLink?`<div class="rv" data-ov="waitlink">${d.waiting.map(waitItem).join('')}</div>`:''}
-  ${section('Pinned','pin')}${S.lists.map(l=>section(l.n,'bookmark','Your list')).join('')}${section('Recent','clock')}${creatorsSection()}${topicSecs}
+  ${section('Pinned','pin')}${listsRow}${section('Recent','clock')}${creatorsSection()}${topicHead}${topicSecs}
   <button class="custom" data-a="topics">Customize topics</button>
   <button class="tuck" data-a="tuck">${ic('check',16,'var(--tx2)')}<span><b>${noiseTotal()} messages after links</b> tucked away. Still in each chat.</span>${ic('right',16,'var(--tx2)')}</button></div></div>${tabbar('inbox')}`;
 }
@@ -868,7 +887,7 @@ function chat(id,reqMode){
     const r=m.rid?findRes(m.rid):null;
     const listOf=r?S.lists.find(l=>l.ids.includes(r.id)):null;
     const inLists=r?S.lists.filter(l=>l.ids.includes(r.id)):[];
-    const inHauls=r&&S.mode==='after'&&inLists.length?`<div class="chips">${inLists.map(l=>`<button class="nt tag ls" data-a="seeall" data-v="${l.n}">${ic('bookmark',11,'currentColor')}<span>In list: ${l.n}</span></button>`).join('')}</div>`:'';
+    const inHauls=r&&S.mode==='after'&&inLists.length?`<div class="chips">${inLists.map(l=>`<button class="nt tag ls" data-a="seeall" data-v="${l.n}">${ic('lists',11,'currentColor')}<span>In list: ${l.n}</span></button>`).join('')}</div>`:'';
     return `<div class="inr${pop}">${showAv?av(th.name,th.c,28):'<div class="sp"></div>'}<div class="stk"><div class="b ${hlOn?'hl':''} ${m.noise?'noise':''}" ${hlOn?'id="hlmsg"':''}>${body}${btns}</div>${m.noise&&S.mode==='after'?`<div class="nt">${ic('check',11,'var(--tx2)')}Tucked away in Hauls</div>`:''}${inHauls}</div></div>`;
   }).join('');
   const fol=follows(id);
@@ -884,7 +903,7 @@ function museBlock(r){ const o=OPENS[r.id], i=INS[r.id]; if(!o&&!i) return '';
   return `<div class="muse"><div class="mh">What's inside<span class="mt">✦ Muse</span></div>${i?`<div class="mr"><span>In the ${r.type==='reel'?'reel':'post'}</span><b>${i}</b></div>`:''}${o?`<div class="mr"><span>Link opens</span><b class="op ${o[1]}"><i></i>${o[0]}</b></div>`:''}</div>`; }
 function sheet(){
   const r=findRes(S.sheet); if(!r) return ''; const isMsg=r.src==='msg'; const nz=r.noise.after; const kind=r.type==='reel'?'Reel':'Post'; const mine=S.lists.filter(l=>l.ids.includes(r.id));
-  const listUI=!S.lists.length?`<button class="addl" data-a="addlist" data-v="${r.id}">${ic('plus',20,'var(--tx)')}<div><b>Add to list</b><span>Group links your own way</span></div></button>`:`<div class="lr">${mine.map(l=>`<button class="lc" data-a="addlist" data-v="${r.id}">${ic('bookmark',13,'currentColor')}${l.n}</button>`).join('')}<button class="lp" data-a="addlist" data-v="${r.id}" aria-label="Add to list">${ic('plus',13,'var(--tx2)')}${mine.length?'':'List'}</button></div>`;
+  const listUI=!S.lists.length?`<button class="addl" data-a="addlist" data-v="${r.id}">${ic('plus',20,'var(--tx)')}<div><b>Add to list</b><span>Group links your own way</span></div></button>`:`<div class="lr">${mine.map(l=>`<button class="lc" data-a="addlist" data-v="${r.id}">${ic('lists',13,'currentColor')}${l.n}</button>`).join('')}<button class="lp" data-a="addlist" data-v="${r.id}" aria-label="Add to list">${ic('plus',13,'var(--tx2)')}${mine.length?'':'List'}</button></div>`;
   const quote=isMsg?`<div class="quote">${r.lines.map(l=>l.u?`<div>• ${l.t}: <a class="ulk" data-a="openurl" data-v="${l.u}">${l.u}</a></div>`:`<div style="margin-bottom:6px">${l.t}</div>`).join('')}</div>`:r.src==='text'?`<div class="quote"><div style="font-size:12px;color:var(--tx2);margin-bottom:4px">Link found in message text:</div><div>${linkify(r,r.said)}</div></div>`:'';
   const sum=`<div class="sum">${SUM[r.id]||''}<small>You commented <b>${KW[r.id]||'here'}</b> on their ${kind.toLowerCase()}</small></div>`;
   return `<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="big" style="background:${col(r.color)}"><span class="tp">${ic(r.type==='reel'?'reels':'image',13,'#fff')}${kind}</span><button class="pinb ${r.pinned?'on':''}" data-a="pin" data-v="${r.id}" aria-label="${r.pinned?'Unpin':'Pin'}">${ic('pin',18,r.pinned?'#262626':'#fff')}</button><span class="gl">${ic(r.type==='reel'?'play':'image',44,'#fff',r.type==='reel')}</span></div>
@@ -1399,7 +1418,7 @@ const MINI=[
    await beat("On another creator's link, your new list is now an option.",'[data-a=lstoggle][data-v="Cooking this month"]');
    await tapOn('[data-a=lstoggle][data-v="Cooking this month"]');
    spotOff(); S.listSheet=null; S.sheet=null; render(); top0(); await msleep(400);
-   await beat('One list, two creators: @15minkitchen and @breadbyben.',()=>{ const h=qsa('#body .sh').find(x=>x.textContent.includes('Cooking this month')); return h?[h,h.nextElementSibling]:[]; });
+   await beat('One list, two creators: @15minkitchen and @breadbyben.','#body .lt[data-v="Cooking this month"]');
  }},
  // 11 Search by reel
  {name:'Search by reel',run:async()=>{
