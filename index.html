@@ -986,7 +986,7 @@ function panel(){
   const reg=fn=>{FI.push(fn);return FI.length-1;};
   const nextI=S.step===null?0:Math.min(S.step+1,STORY.length-1);
   p.innerHTML=`<button class="pclose" data-mm="close">Close</button><h1>creatorDM</h1><p class="sub">Hauls: creator links that stop burying your friends. Starts where a real creator interaction starts, in the feed.</p>
-  <div style="display:flex;gap:6px;margin:0 0 12px"><a class="pitchlink" href="pitch.html" style="flex:1;margin:0;text-align:center">Pitch</a><a class="pitchlink" href="features.html" style="flex:1;margin:0;text-align:center">Features</a></div>
+  <div style="margin:0 0 12px"><a class="pitchlink" href="pitch.html" style="display:block;margin:0;text-align:center">Pitch</a></div>
   <div class="ptabs"><button class="${PTAB==='watch'?'on':''}" data-pt="watch">Watch it play</button><button class="${PTAB==='explore'?'on':''}" data-pt="explore">Explore screens</button><button class="${PTAB==='features'?'on':''}" data-pt="features">Features</button></div>
   ${PTAB==='watch'?watchTab():PTAB==='features'?featuresTab():`
   <div class="lab">Theme</div><div class="seg"><button class="${THEME==='dark'?'on':''}" data-th="dark">Dark</button><button class="${THEME==='light'?'on':''}" data-th="light">Light</button></div>
