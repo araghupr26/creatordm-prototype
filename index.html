@@ -1235,7 +1235,7 @@ function featuresTab(){
   <div class="tlist">${MINI.map((f,i)=>`<button data-mi="${i}" class="${cur===i?'cur':''}"><b>${String(i+1).padStart(2,'0')}</b><div style="font-weight:700;font-size:13px">${f.name}</div></button>`).join('')}</div>
   <a href="features.html" style="display:block;text-align:center;margin-top:14px;padding:11px;background:#6A40F0;color:#fff;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none">Open the Features page →</a>
   <p class="foot">Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p></div>`; }
-async function runMiniOnce(i){ MINI_RUN.on=true; MINI_RUN.id=i; const run=MINI[i]?.run; if(!run) return; panel(); try{ await run(); }catch(e){} MINI_RUN.on=false; panel(); }
+async function runMiniOnce(i){ MGEN++; spotOff(); tapDot().classList.remove('on'); MINI_RUN.on=true; MINI_RUN.id=i; const run=MINI[i]&&MINI[i].run; if(!run) return; BEAT.k=0; BEAT.n=MINI[i].n; panel(); const g=MGEN; try{ await run(); await msleep(1500); }catch(e){} if(g!==MGEN) return; spotOff(); MINI_RUN.on=false; panel(); }
 function watchTab(){ const i=Math.min(TOUR.i,BEATS.length-1), pct=Math.round((TOUR.done?1:i/BEATS.length)*100);
   const label=TOUR.on?'Pause':TOUR.done?'Play again':TOUR.started?'Resume':'Play the tour';
   const status=TOUR.on?'Playing. Narration sits next to the action.':!TOUR.started?'90 seconds, with narration. Tap the phone any time to explore.':TOUR.done?'Finished. Tap the phone to explore.':'Paused. Resume or take over.';
@@ -1464,7 +1464,7 @@ async function runMiniLoop(i){
    finish lets the current cycle end, then returns to the first frame. */
 const HOV={i:0,playing:false,finish:false};
 function miniTell(st){ try{ parent.postMessage({miniState:st,i:HOV.i},'*'); }catch(e){} }
-function miniPoster(i){ MGEN++; tapDot().classList.remove('on'); BEAT.k=0; BEAT.n=MINI[i].n; MINI[i].run().catch(()=>{}); MGEN++; spotOff(); HOV.playing=false; miniTell('idle'); }
+function miniPoster(i){ if(!MINI[i]) return; MGEN++; tapDot().classList.remove('on'); BEAT.k=0; BEAT.n=MINI[i].n; MINI[i].run().catch(()=>{}); MGEN++; spotOff(); HOV.playing=false; miniTell('idle'); }
 function miniStop(i){ if(!HOV.playing) return; miniPoster(i); }
 async function miniPlay(i){ if(HOV.playing){ HOV.finish=false; return; }
   HOV.playing=true; HOV.finish=false; MGEN++; miniTell('playing');
