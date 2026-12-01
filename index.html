@@ -466,6 +466,11 @@ body.dk .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 20px 60px rgba(0,0,
 .muse .op.paid i{background:#F5A623}.muse .op.dead i{background:#FF3040}.muse .op.dead{color:#FF6B78!important}
 .res .mm{font-size:12px;color:var(--tx2);margin-top:4px;line-height:16px;display:flex;gap:6px;align-items:flex-start}
 .res .mm .mt{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chips .nt.tag{margin:0}
+.nt.tag.al{background:#251F3D;color:#D7CBFF}
+.screen[data-t=light] .nt.tag.al{background:#EFEAFE;color:#4B2BB8}
+.sh .shs{font-size:11px;font-weight:600;color:var(--tx2);margin-left:8px;padding:1px 7px;border:1px solid var(--bd);border-radius:99px}
 </style>
 </head>
 <body class="dk">
@@ -772,8 +777,9 @@ function organicSheet(id){ const p=POSTS.find(x=>x.id===id)||POSTS[0]; const min
   return `<div class="scrim" data-a="close"></div><div class="sheet cm"><div class="hd"></div><div class="ttl">Comments</div>
   <div class="list"><div class="cmt">${av(p.by,p.c,36,p.creator)}<div><div class="u"><b>${p.by}</b>${p.time.replace(' ago','').replace(' hours','h').replace(' day','d').replace(' days','d')}</div><div class="t">${p.cap}</div></div></div>
   ${mine.map(t=>`<div class="cmt">${av('you','teal',36)}<div><div class="u"><b>you</b>now</div><div class="t">${t.replace(/</g,'&lt;')}</div></div></div>`).join('')}
+  ${id==='p3'&&S.pastaReplied?`<div class="cmt rep">${av('15minkitchen','orange',26,true)}<div><div class="u"><b>15minkitchen</b><span class="au">Creator</span> now</div><div class="t">Sent! Check your DMs 🍝</div></div></div>`:''}
   ${(ORGANIC[id]||[]).map(([u,c,t])=>`<div class="cmt">${av(u,c,36)}<div><div class="u"><b>${u}</b>1h</div><div class="t">${t}</div></div><span class="lk2">${ic('heart',16,'var(--tx2)')}</span></div>`).join('')}</div>
-  <div class="emo">${['❤️','🙌','🔥','👏','😍','😂'].map(e=>`<button class="e" data-a="emoji" data-v="${e}" aria-label="Add ${e}">${e}</button>`).join('')}</div>
+  <div class="emo">${id==='p3'?'<button class="g" data-a="fill" data-v="PASTA">PASTA</button>':''}${['❤️','🙌','🔥','👏','😍','😂'].map(e=>`<button class="e" data-a="emoji" data-v="${e}" aria-label="Add ${e}">${e}</button>`).join('')}</div>
   <div class="inp">${av('you','teal',36)}<input id="cin" placeholder="Add a comment for ${p.by}..." value="${S.draft.replace(/"/g,'&quot;')}"><button class="post ${ok?'':'off'}" data-a="post">Post</button></div></div>`; }
 function commentsSheet(){ if(S.cpost&&S.cpost!=='p1') return organicSheet(S.cpost);
   const mine=S.commented?`<div class="cmt">${av('you','teal',36)}<div><div class="u"><b>you</b>now</div><div class="t">${S.postedText}</div></div></div>${S.replied?`<div class="cmt rep">${av('fitwithtara','coral',26,true)}<div><div class="u"><b>fitwithtara</b><span class="au">Creator</span> now</div><div class="t">${VAR.reply[1]}</div></div></div>`:''}`:'';
@@ -814,7 +820,7 @@ function lockedItem(g){ const sent=g.state==='sent';
 function requestItem(q){ return `<div class="lk"><div class="h">${ic('send',22,'var(--tx2)')}<div><div class="a">New request from ${q.by}</div><div class="d">${q.detail}</div></div></div><button class="btn p" data-a="qchat" data-v="${q.id}">Open chat</button></div>`; }
 function pendingItem(p){ return `<div class="lk"><div class="h">${ic('compose',22,'var(--tx2)')}<div><div class="a">Reply needed for ${p.by}</div><div class="d">${p.detail}</div></div></div><button class="btn p" data-a="pchat" data-v="${p.id}">Reply in chat</button></div>`; }
 function waitItem(w){ return `<div class="lk"><div class="h">${ic('clock',22,'var(--tx2)')}<div><div class="a">Waiting for ${w.by} to send the link</div><div class="d">You commented on “${w.cap}” ${w.since}. Nothing has arrived yet.</div></div></div><button class="btn s" data-a="pchat2" data-v="${w.by}">Go to chat</button></div>`; }
-const section=(name,icon)=>{ const a=itemsFor(name); if(!a.length) return ''; return `<div class="sh"><b>${icon?ic(icon,16,'var(--tx)'):''}${name}</b><button data-a="seeall" data-v="${name}">See all</button></div><div class="hs">${(name==='Recent'?groupedRecent(a):a.map(x=>card(x,name==='Pinned'))).join('')}</div>`; };
+const section=(name,icon,sub)=>{ const a=itemsFor(name); if(!a.length) return ''; return `<div class="sh"><b>${icon?ic(icon,16,'var(--tx)'):''}${name}${sub?`<span class="shs">${sub}</span>`:''}</b><button data-a="seeall" data-v="${name}">See all</button></div><div class="hs">${(name==='Recent'?groupedRecent(a):a.map(x=>card(x,name==='Pinned'))).join('')}</div>`; };
 function stuff(){
   const d=S.data;
   if(S.searchMode){
@@ -828,7 +834,7 @@ function stuff(){
   <div class="body" id="body"><button class="search" data-a="sopen">${ic('search',18,'var(--tx2)')}<span>Search what you remember</span></button>
   <button class="wait${d.requests.length+d.gated.length+d.pending.length>0?' act':''}" data-a="waiting">${ic('lock',18,'var(--tx)')}Waiting on you<span class="c">${d.requests.length+d.gated.length+d.pending.length}</span></button>${S.waiting?`<div class="rv" data-ov="waiton">${d.requests.map(requestItem).join('')+d.gated.map(lockedItem).join('')+d.pending.map(pendingItem).join('')}</div>`:''}
   <button class="wait" style="margin-top:8px" data-a="waitlink">${ic('clock',18,'var(--tx)')}Waiting for link<span class="c">${d.waiting.length}</span></button>${S.waitLink?`<div class="rv" data-ov="waitlink">${d.waiting.map(waitItem).join('')}</div>`:''}
-  ${section('Pinned','pin')}${S.lists.map(l=>section(l.n,'bookmark')).join('')}${section('Recent','clock')}${creatorsSection()}${topicSecs}
+  ${section('Pinned','pin')}${S.lists.map(l=>section(l.n,'bookmark','Your list')).join('')}${section('Recent','clock')}${creatorsSection()}${topicSecs}
   <button class="custom" data-a="topics">Customize topics</button>
   <button class="tuck" data-a="tuck">${ic('check',16,'var(--tx2)')}<span><b>${noiseTotal()} messages after links</b> tucked away. Still in each chat.</span>${ic('right',16,'var(--tx2)')}</button></div></div>${tabbar('inbox')}`;
 }
@@ -861,7 +867,8 @@ function chat(id,reqMode){
     const btns=m.b?`<div class="bt">${m.b.map(b=>{ const on=active||(!story&&!reqMode&&b.a==='open'); return `<button class="${on?'':'off'}" ${on?(story?`data-a="cb" data-v="${b.a}"`:`data-a="gb" data-v="${b.a}:${m.gid||b.id||''}"`):''}>${b.l}</button>`; }).join('')}</div>`:'';
     const r=m.rid?findRes(m.rid):null;
     const listOf=r?S.lists.find(l=>l.ids.includes(r.id)):null;
-    const inHauls=r&&S.mode==='after'&&(r.alias||listOf||r.pinned)?`<button class="nt tag" data-a="card" data-v="${r.id}">${ic('bookmark',11,'currentColor')}<span>In Hauls${r.alias?' as "'+r.alias+'"':''}${listOf?' · list: '+listOf.n:''}${r.pinned?' · pinned':''}</span></button>`:'';
+    const inLists=r?S.lists.filter(l=>l.ids.includes(r.id)):[];
+    const inHauls=r&&S.mode==='after'&&(r.alias||inLists.length||r.pinned)?`<div class="chips">${r.alias?`<button class="nt tag al" data-a="card" data-v="${r.id}"><span>Your name: "${r.alias}"</span></button>`:''}${inLists.map(l=>`<button class="nt tag ls" data-a="card" data-v="${r.id}">${ic('bookmark',11,'currentColor')}<span>In list: ${l.n}</span></button>`).join('')}${r.pinned?`<button class="nt tag pn" data-a="card" data-v="${r.id}">${ic('pin',11,'currentColor')}<span>Pinned</span></button>`:''}</div>`:'';
     return `<div class="inr${pop}">${showAv?av(th.name,th.c,28):'<div class="sp"></div>'}<div class="stk"><div class="b ${hlOn?'hl':''} ${m.noise?'noise':''}" ${hlOn?'id="hlmsg"':''}>${body}${btns}</div>${m.noise&&S.mode==='after'?`<div class="nt">${ic('check',11,'var(--tx2)')}Tucked away in Hauls</div>`:''}${inHauls}</div></div>`;
   }).join('');
   const fol=follows(id);
@@ -933,7 +940,11 @@ scr.addEventListener('click',e=>{
   else if(a==='comments'){ S.comments=true; S.cpost=v||'p1'; S.notif=null; }
   else if(a==='emoji'){ S.draft+=v; render(false); const i=document.getElementById('cin'); if(i){i.focus();i.setSelectionRange(S.draft.length,S.draft.length);} return; }
   else if(a==='fill'){ S.draft=v; render(false); const i=document.getElementById('cin'); if(i){i.focus();i.setSelectionRange(v.length,v.length);} return; }
-  else if(a==='post'&&S.cpost&&S.cpost!=='p1'){ if(!S.draft.trim()) return; S.myc=S.myc||{}; (S.myc[S.cpost]=S.myc[S.cpost]||[]).push(S.draft.trim()); S.draft=''; }
+  else if(a==='post'&&S.cpost&&S.cpost!=='p1'){ if(!S.draft.trim()) return; const txt=S.draft.trim(); S.myc=S.myc||{}; (S.myc[S.cpost]=S.myc[S.cpost]||[]).push(txt); S.draft='';
+    if(S.cpost==='p3'&&/pasta/i.test(txt)&&!S.pastaHit){ S.pastaHit=true; later(()=>{S.pastaReplied=true;render();},900);
+      later(()=>{ const c=S.data.creators.find(x=>x.id==='15minkitchen'); if(c){ c.pv='Sent ✨ Garlic pasta in 15 minutes, the recipe is below.'; c.t='now'; c.unread=1; c.ord=0; }
+        const r=S.data.res.find(x=>x.id==='r5'); if(r&&S.mode==='after'){ r.ago=0; r.date='Today'; S.landed='r5'; }
+        toast(S.mode==='after'?'15minkitchen sent the recipe. It landed in Hauls.':'15minkitchen sent you a DM'); render(); },2400); } }
   else if(a==='post'){ if(!S.draft.trim()) return; S.postedText=S.draft.trim(); const hit=/guide/i.test(S.postedText); S.commented=true; S.draft='';
     if(hit){ S.msgs=T0(); later(()=>{S.replied=true;render();},900); later(()=>{S.notif='reply';render();},1800); later(()=>{S.dmIn=true;render();},3400); } else toast('Posted'); }
   else if(a==='opennotif'){ S.notif=null; S.comments=true; S.cpost='p1'; }
@@ -1028,7 +1039,7 @@ const STORY=[
  ['Search finds it',()=>reset(Object.assign({},AFTER,{stack:['inbox','stuff'],searchMode:true,query:'that pasta thing',lists:LISTS()})),'After']
 ];
 const A=o=>{ if(!o.lists) o.lists=LISTS(); return reset(Object.assign({},AFTER,o)); };
-const LISTS=()=>[{n:'Created list',ids:['r3','r1']},{n:'Notion and tools',ids:['r15','r19']}];
+const LISTS=()=>[{n:'Prompts to reuse',ids:['r3','r1']},{n:'Notion and tools',ids:['r15','r19']}];
 const EXTRA=[
  ['Search and browse',[
   ['—','Recent searches (delete one)',()=>A({stack:['inbox','stuff'],searchMode:true})],
@@ -1286,10 +1297,11 @@ function spotOff(){ SPOT.sel=null; cancelAnimationFrame(SPOT.raf); const w=docum
 /* one step of a demo: caption + spotlight, held long enough to read it and look. Same rule for every demo. */
 const HOLD=t=>1200+300*t.trim().split(/\s+/).length;
 const BEAT={k:0,n:0};
-async function beat(text,sel){ const g=MGEN; BEAT.k++; try{ parent.postMessage({miniCap:text,k:BEAT.k,n:BEAT.n,i:HOV.i},'*'); }catch(e){}
+async function beat(text,sel,during){ const g=MGEN; BEAT.k++; try{ parent.postMessage({miniCap:text,k:BEAT.k,n:BEAT.n,i:HOV.i},'*'); }catch(e){}
   const el=spotEls(sel)[0]; if(el&&!el.closest('.sheet')) await miniReveal(el,900);
   if(g!==MGEN) throw 'stale';
-  spotOn(sel); await msleep(HOLD(text)); }
+  spotOn(sel); const t0=performance.now(); if(during) await during();
+  const left=HOLD(text)-(performance.now()-t0); if(left>0) await msleep(left); }
 const top0=()=>{ const b=bodyEl(); if(b) b.scrollTop=0; };
 const qsa=s=>[...document.querySelectorAll(s)];
 async function tapOn(sel){ spotOff(); await miniTap(sel); await msleep(450); }
@@ -1316,10 +1328,10 @@ const MINI=[
  // 03 Link in a button
  {name:'Link in a button',run:async()=>{
    AT({stack:['inbox','stuff']}); render(); top0();
-   await beat('Tap the reel you commented GUIDE on.','[data-a=card][data-v=r6]');
-   await tapOn('[data-a=card][data-v=r6]');
+   await beat('Tap the reel you commented GLAM on.','[data-a=card][data-v=r13]');
+   await tapOn('[data-a=card][data-v=r13]');
    await beat('The card says what the creator promised you.','.sheet .sum');
-   await beat('The link from the DM button is one tap away.','[data-a=open][data-v=r6]');
+   await beat('The link from her "Get the routine" button is one tap away.','[data-a=open][data-v=r13]');
  }},
  // 04 Link in message text
  {name:'Link in message text',run:async()=>{
@@ -1347,14 +1359,15 @@ const MINI=[
    spotOff(); { const h=document.getElementById('hlmsg'), b=bodyEl(); if(h&&b) await miniGlide(posIn(h)-b.clientHeight*.3,1200); }
    await beat('Hauls scrolls straight back to the message with the link.','#hlmsg');
  }},
- // 07 Tag visible in DM
- {name:'Tag visible in DM',run:async()=>{
-   AT({stack:['inbox','stuff','chat:fitwithtara'],msgs:T3()});
-   const r=S.data.res.find(x=>x.id==='r6'); if(r) r.alias='Ferment kit';
-   render(); top0();
-   await beat('In the chat, a chip shows the name you gave it in Hauls.','button.nt.tag');
-   await tapOn('button.nt.tag');
-   await beat('Tap it and the Hauls card opens, link and all.','[data-a=open][data-v=r6]');
+ // 07 Shows up in the chat
+ {name:'Shows up in the chat',run:async()=>{
+   AT({stack:['inbox','stuff','chat:fitwithtara'],msgs:T3(),lists:[{n:'Weekend projects',ids:['r6']}]});
+   const r=S.data.res.find(x=>x.id==='r6'); if(r) r.alias='ferment kit';
+   render(); { const c=qs('.chips'), b=bodyEl(); if(c&&b) b.scrollTop=posIn(c)-b.clientHeight*.45; }
+   await beat('Under the link, a chip shows the name you gave it.','.chips .tag.al');
+   await beat('A separate chip shows the list it is in.','.chips .tag.ls');
+   await tapOn('.chips .tag.al');
+   await beat('Tap either chip to open the card in Hauls.','[data-a=open][data-v=r6]');
  }},
  // 08 Waiting on you
  {name:'Waiting on you',run:async()=>{
@@ -1364,25 +1377,29 @@ const MINI=[
    await beat("Each one waits here, with the creator's own buttons.",()=>qsa('#body .lk')[1]);
    await beat('Reply-needed ones too, so none sit unseen in requests.',()=>qsa('#body .lk')[3]);
  }},
- // 09 Aliases
+ // 09 Aliases: a private name for one link
  {name:'Aliases',run:async()=>{
-   AT({stack:['inbox','stuff'],sheet:'r6'}); render();
-   await beat("Creator titles are long and hard to remember.",'.sheet .tt');
-   await beat('Tap add alias to rename it your way.','[data-a=label][data-v="res:r6"]');
-   await tapOn('[data-a=label][data-v="res:r6"]');
-   spotOn('#lin'); await miniType('labelDraft','ferment kit',120);
-   await beat("Type what you'll remember. Only you see it.",'#lin');
-   spotOff(); { const r=S.data.res.find(x=>x.id==='r6'); if(r) r.alias='ferment kit'; } S.label=null; render(); await msleep(350);
-   await beat('Now it shows up as "ferment kit", and search finds it that way.','.sheet .tt');
+   AT({stack:['inbox','stuff'],sheet:'r16'}); render();
+   await beat('Creator titles are long and hard to remember.','.sheet .tt');
+   await beat('Tap add alias to give this one link your own name.','[data-a=label][data-v="res:r16"]');
+   await tapOn('[data-a=label][data-v="res:r16"]');
+   await beat("Type what you'll remember. Only you see it.",'#lin',()=>miniType('labelDraft','client email prompts',90));
+   spotOff(); { const r=S.data.res.find(x=>x.id==='r16'); if(r) r.alias='client email prompts'; } S.label=null; render(); await msleep(350);
+   await beat('Now it goes by that name. A name is for one link; lists group many.','.sheet .tt');
  }},
- // 10 Lists across creators
+ // 10 Lists across creators: make one, then reuse it
  {name:'Lists across creators',run:async()=>{
-   AT({stack:['inbox','stuff'],sheet:'r16',lists:[{n:'Created list',ids:['r3','r1']}]}); render();
-   await beat('Add any resource to a list you make.','[data-a=addlist][data-v=r16]');
-   await tapOn('[data-a=addlist][data-v=r16]');
-   await beat('This list already has links from @pmwithjay.','[data-a=lstoggle][data-v="Created list"]');
-   await tapOn('[data-a=lstoggle][data-v="Created list"]');
-   await beat("Added. One list now mixes two creators' links.",'[data-a=lstoggle][data-v="Created list"]');
+   AT({stack:['inbox','stuff'],sheet:'r5',lists:LISTS()}); render();
+   await beat('Save the garlic pasta reel to a list. Tap List.','[data-a=addlist][data-v=r5]');
+   await tapOn('[data-a=addlist][data-v=r5]');
+   await beat('None of your lists fit, so name a new one.',()=>[qs('.sheet.l .tg'),qs('#lsin')],()=>miniType('listDraft','Cooking this month',85));
+   await beat('Create it. The pasta reel is its first link.','[data-a=lscreate]');
+   await tapOn('[data-a=lscreate]');
+   spotOff(); S.sheet='r7'; S.listSheet={id:'r7'}; S.listDraft=''; render(); await msleep(400);
+   await beat("On another creator's link, your new list is now an option.",'[data-a=lstoggle][data-v="Cooking this month"]');
+   await tapOn('[data-a=lstoggle][data-v="Cooking this month"]');
+   spotOff(); S.listSheet=null; S.sheet=null; render(); top0(); await msleep(400);
+   await beat('One list, two creators: @15minkitchen and @breadbyben.',()=>{ const h=qsa('#body .sh').find(x=>x.textContent.includes('Cooking this month')); return h?[h,h.nextElementSibling]:[]; });
  }},
  // 11 Search by reel
  {name:'Search by reel',run:async()=>{
