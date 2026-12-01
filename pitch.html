@@ -118,6 +118,23 @@ li b{font-weight:700}
 .ln p{font-size:14.5px;color:var(--mute);line-height:1.5}
 .ln p b{color:var(--ink);font-weight:700}
 
+/* Snapshot evidence cards */
+.snaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.snap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.snap-head{padding:10px 14px 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.snap-head .ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+.snap-head .src{font-size:12px;font-weight:700;flex:1}
+.snap-head .typ{font-size:10px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.snap-body{padding:12px 14px 14px}
+.snap-body .qt{font-size:14.5px;line-height:1.5;font-style:italic;color:var(--ink)}
+.snap-body .qt::before{content:open-quote;font-size:22px;line-height:0;vertical-align:-.3em;color:var(--acc);margin-right:2px}
+.snap-body .qt::after{content:close-quote;font-size:22px;line-height:0;vertical-align:-.3em;color:var(--acc);margin-left:1px}
+.snap-body .ctx{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.4}
+.snap-body .ctx b{color:var(--ink);font-weight:600}
+.snap-link{display:block;padding:8px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--acc);text-decoration:none;font-weight:600}
+.snap-link:hover{background:var(--acc-soft)}
+@media (max-width:620px){.snaps{grid-template-columns:1fr}}
+
 /* Small / notes / footer */
 .small{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.5}
 .note{background:var(--warm);color:var(--warm-ink);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px;line-height:1.45}
@@ -192,13 +209,84 @@ li b{font-weight:700}
 <section class="slide">
   <div class="n">Frustration</div>
   <h2>People are already complaining about this.</h2>
-  <ul>
-    <li><b>T-Pain (2021):</b> "I was today years old when I found out about the request folder." He'd missed DMs from Fergie, Viola Davis, and Diplo for years. Ashanti, Meghan Trainor: "SAME." <span class="small">(<a href="https://www.inverse.com/input/culture/t-pain-missed-out-on-iconic-celeb-collabs-because-instagrams-ux-sucks">Inverse</a>)</span></li>
-    <li><b>Adam Mosseri (Nov 2024):</b> Called the requests inbox "really overwhelming" when announcing DM filters for creators. The fix was creator-side filters, not receiver-side organization. <span class="small">(<a href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/">TechCrunch</a>)</span></li>
-    <li><b>InboxJoy (Product Hunt):</b> Built specifically because "all those links and resources people have sent over" get buried in DMs. A third-party tool filling the gap Instagram leaves open. <span class="small">(<a href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms">Product Hunt</a>)</span></li>
-    <li><b>ManyChat community:</b> Multiple threads from automation users reporting recipients can't find or see DM links, buttons not displaying on desktop, messages landing in requests. One user: "how many sales may have been lost." <span class="small">(<a href="https://community.manychat.com/general-q-a-43/problem-with-people-not-able-to-see-instagram-dm-automation-or-open-link-via-button-188">ManyChat</a>)</span></li>
-  </ul>
-  <p class="small">These are independent signals across celebrities, Instagram's own head, builders, and automation users. The pattern is the same: things land in DMs and disappear.</p>
+
+  <div class="snaps">
+
+    <div class="snap">
+      <div class="snap-head"><div class="ico" style="background:#1DA1F2;color:#fff">T</div><div class="src">T-Pain</div><div class="typ">Celebrity</div></div>
+      <div class="snap-body">
+        <div class="qt">I was today years old when I found out about the request folder.</div>
+        <div class="ctx">Missed DMs from Fergie, Viola Davis, and Diplo for years. Ashanti and Meghan Trainor replied: <b>"SAME."</b></div>
+      </div>
+      <a class="snap-link" href="https://www.inverse.com/input/culture/t-pain-missed-out-on-iconic-celeb-collabs-because-instagrams-ux-sucks" target="_blank">Inverse, 2021 →</a>
+    </div>
+
+    <div class="snap">
+      <div class="snap-head"><div class="ico" style="background:#E1306C;color:#fff">IG</div><div class="src">Adam Mosseri</div><div class="typ">Instagram CEO</div></div>
+      <div class="snap-body">
+        <div class="qt">When you go to the requests inbox, sometimes it can be really overwhelming.</div>
+        <div class="ctx">Announced creator-side DM filters. The fix was for creators to sort inbound. <b>Nothing changed for receivers.</b></div>
+      </div>
+      <a class="snap-link" href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/" target="_blank">TechCrunch, Nov 2024 →</a>
+    </div>
+
+    <div class="snap">
+      <div class="snap-head"><div class="ico" style="background:#FF6154;color:#fff">PH</div><div class="src">Lemon8 user thread</div><div class="typ">Regular users</div></div>
+      <div class="snap-body">
+        <div class="qt">I save so many posts, but I can count on one hand how many times I've actually gone back to look at them.</div>
+        <div class="ctx">Another user: <b>"I did this and I still can't find them."</b> Others reported saved recipes vanishing within minutes.</div>
+      </div>
+      <a class="snap-link" href="https://www.lemon8-app.com/@eva_hapi/7449941845846639146?region=us" target="_blank">Lemon8 thread →</a>
+    </div>
+
+    <div class="snap">
+      <div class="snap-head"><div class="ico" style="background:#FF8C00;color:#fff">S</div><div class="src">Substack blog post</div><div class="typ">Regular user</div></div>
+      <div class="snap-body">
+        <div class="qt">My IG saves were a graveyard. I never opened any of them again.</div>
+        <div class="ctx">The author had organized saves into folders but never went back: <b>"keeping them organized used to be a nightmare!"</b> Key details trapped in captions and audio.</div>
+      </div>
+      <a class="snap-link" href="https://farrisgreen.substack.com/p/instagram-saves-claude" target="_blank">Substack →</a>
+    </div>
+
+    <div class="snap">
+      <div class="snap-head"><div class="ico" style="background:#5865F2;color:#fff">PH</div><div class="src">JustDM (Product Hunt)</div><div class="typ">Builder</div></div>
+      <div class="snap-body">
+        <div class="qt">Instagram saves = endless scrolling. No search. No organization. Lost ideas.</div>
+        <div class="ctx">A startup built specifically to tag and search saved Reels sent via DM. <b>Filling a gap Instagram leaves open.</b></div>
+      </div>
+      <a class="snap-link" href="https://www.producthunt.com/products/justdm/launches" target="_blank">Product Hunt →</a>
+    </div>
+
+    <div class="snap">
+      <div class="snap-head"><div class="ico" style="background:#6A40F0;color:#fff">PA</div><div class="src">PhoneArena / User request</div><div class="typ">Regular user</div></div>
+      <div class="snap-body">
+        <div class="qt">There's no way to search DM messages by keyword on Instagram.</div>
+        <div class="ctx">A user asked Mosseri directly for keyword search in the requests inbox. The article's author, with a small art account: <b>"I get a lot of spam, and I imagine this is much worse for bigger accounts."</b></div>
+      </div>
+      <a class="snap-link" href="https://www.phonearena.com/news/instagrams-request-inbox-may-get-a-keyword-search-feature-in-the-future_id166225" target="_blank">PhoneArena →</a>
+    </div>
+
+    <div class="snap">
+      <div class="snap-head"><div class="ico" style="background:#FF6154;color:#fff">IJ</div><div class="src">InboxJoy (Product Hunt)</div><div class="typ">Builder</div></div>
+      <div class="snap-body">
+        <div class="qt">All those links and resources people have sent over get buried in DMs.</div>
+        <div class="ctx">Third-party tool purpose-built to surface links from Instagram DMs. <b>The inbox is a dropbox with no filing system.</b></div>
+      </div>
+      <a class="snap-link" href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms" target="_blank">Product Hunt →</a>
+    </div>
+
+    <div class="snap">
+      <div class="snap-head"><div class="ico" style="background:#2F80ED;color:#fff">MC</div><div class="src">ManyChat community</div><div class="typ">Automation users</div></div>
+      <div class="snap-body">
+        <div class="qt">How many sales may have been lost.</div>
+        <div class="ctx">Multiple threads: recipients can't find DM links, buttons don't display on desktop, messages land in requests. <b>The creator sent it. The receiver never saw it.</b></div>
+      </div>
+      <a class="snap-link" href="https://community.manychat.com/general-q-a-43/problem-with-people-not-able-to-see-instagram-dm-automation-or-open-link-via-button-188" target="_blank">ManyChat community →</a>
+    </div>
+
+  </div>
+
+  <p class="small">Eight independent signals: celebrities, Instagram's CEO, regular users, Substack bloggers, startup builders, forum threads. The pattern is the same: things land in DMs and disappear.</p>
 </section>
 
 <section class="slide">
