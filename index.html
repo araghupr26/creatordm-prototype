@@ -450,6 +450,10 @@ body.touring .tcap{background:#FFF3D6;color:#3D2A00}
 .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 20px 60px rgba(0,0,0,.5)}
 body.dk .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 20px 60px rgba(0,0,0,.6)}
 }
+#spotw{position:absolute;overflow:hidden;pointer-events:none;z-index:250}
+#spotw .spot{position:absolute;border:4px solid #FFE7A3;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.52),0 0 24px rgba(255,231,163,.6);opacity:0;transition:opacity .25s,left .35s ease,top .35s ease,width .35s ease,height .35s ease}
+#spotw .spot.on{opacity:1}
+.phone{position:relative}
 </style>
 </head>
 <body class="dk">
@@ -1228,92 +1232,142 @@ async function miniTap(sel){ let el=qs(sel); if(!el) throw 'missing '+sel; await
   d.classList.remove('press'); void d.offsetWidth; d.classList.add('press'); el.click(); await msleep(320); d.classList.remove('on'); }
 async function miniType(key,txt,per=150){ S[key]=''; render(); for(const ch of txt){ await msleep(per); S[key]+=ch; render(); } }
 const MINI_RUN={on:false,id:0};
+/* spotlight: a cream ring on what to look at, the rest of the screen dimmed. Lives on .phone so render() never wipes it. */
+const SPOT={sel:null,raf:0};
+function spotEls(sel){ if(!sel) return []; const r=typeof sel==='function'?sel():sel; const a=Array.isArray(r)?r:[r];
+  return a.flatMap(x=>typeof x==='string'?[document.querySelector(x)]:[x]).filter(Boolean); }
+function spotNode(){ let w=document.getElementById('spotw'); if(!w){ w=document.createElement('div'); w.id='spotw'; w.innerHTML='<div class="spot"></div>'; document.querySelector('.phone').appendChild(w); } return w; }
+function spotOn(sel){ SPOT.sel=sel; const w=spotNode(), sp=w.firstChild; cancelAnimationFrame(SPOT.raf);
+  const tick=()=>{ if(SPOT.sel!==sel) return; const scr=document.getElementById('screen');
+    w.style.left=scr.offsetLeft+'px'; w.style.top=scr.offsetTop+'px'; w.style.width=scr.offsetWidth+'px'; w.style.height=scr.offsetHeight+'px'; w.style.borderRadius=getComputedStyle(scr).borderRadius;
+    const els=spotEls(sel); if(!els.length){ sp.classList.remove('on'); SPOT.raf=requestAnimationFrame(tick); return; }
+    const wr=w.getBoundingClientRect(), k=wr.width/(w.offsetWidth||1); let t=1e9,l=1e9,b=-1e9,r=-1e9;
+    els.forEach(e=>{ const q=e.getBoundingClientRect(); t=Math.min(t,q.top); l=Math.min(l,q.left); b=Math.max(b,q.bottom); r=Math.max(r,q.right); });
+    const pad=7; sp.style.left=((l-wr.left)/k-pad)+'px'; sp.style.top=((t-wr.top)/k-pad)+'px'; sp.style.width=((r-l)/k+pad*2)+'px'; sp.style.height=((b-t)/k+pad*2)+'px';
+    sp.classList.add('on'); SPOT.raf=requestAnimationFrame(tick); };
+  tick(); }
+function spotOff(){ SPOT.sel=null; cancelAnimationFrame(SPOT.raf); const w=document.getElementById('spotw'); if(w) w.firstChild.classList.remove('on'); }
+/* one step of a demo: caption + spotlight, held long enough to read it and look. Same rule for every demo. */
+const HOLD=t=>1200+300*t.trim().split(/\s+/).length;
+const BEAT={k:0,n:0};
+async function beat(text,sel){ const g=MGEN; BEAT.k++; try{ parent.postMessage({miniCap:text,k:BEAT.k,n:BEAT.n,i:HOV.i},'*'); }catch(e){}
+  const el=spotEls(sel)[0]; if(el&&!el.closest('.sheet')) await miniReveal(el,900);
+  if(g!==MGEN) throw 'stale';
+  spotOn(sel); await msleep(HOLD(text)); }
+const top0=()=>{ const b=bodyEl(); if(b) b.scrollTop=0; };
+const qsa=s=>[...document.querySelectorAll(s)];
+async function tapOn(sel){ spotOff(); await miniTap(sel); await msleep(450); }
+async function doubleTap(sel){ spotOff(); const el=qs(sel); if(!el) throw 'missing '+sel; const r=el.getBoundingClientRect(), d=tapDot();
+  d.style.left=(r.left+r.width/2)+'px'; d.style.top=(r.top+r.height/2)+'px'; d.classList.add('on'); await msleep(600);
+  for(let n=0;n<2;n++){ d.classList.remove('press'); void d.offsetWidth; d.classList.add('press'); await msleep(230); } d.classList.remove('on'); }
 const MINI=[
- // 01 Friends first — flash Emily in before vs after
+ // 01 Friends first
  {name:'Friends first',run:async()=>{
-   S.mode='before';S.stack=['inbox'];S.flash='emily';render();await msleep(3000);
-   S.flash=null;render();await msleep(400);
-   S.mode='after';S.stack=['inbox'];S.flash='emily';render();await msleep(3000);
-   S.flash=null;render();await msleep(600);
+   reset(Object.assign({},L0,{stack:['inbox']})); render(); top0();
+   await beat('Today: comment-to-DM threads from creators pile up in your inbox.',()=>[qs('[data-a=chat][data-v=fitwithtara]'),qs('[data-a=chat][data-v="15minkitchen"]')]);
+   await beat('Your friend Emily has slid down to 18th.','[data-id=emily]');
+   spotOff(); AT({stack:['inbox']}); render(); top0(); await msleep(300);
+   await beat('With Hauls, those creator threads fold into this one row.','[data-a=go][data-v=stuff]');
+   await beat('Emily is back up to 4th, with your other friends.','[data-id=emily]');
  }},
- // 02 Resources as reels — scroll the grid
+ // 02 Resources as reels
  {name:'Resources as reels',run:async()=>{
-   AT({stack:['inbox','stuff']});render();await msleep(1400);
-   await miniGlide(99999,3500);await msleep(800);
-   await miniGlide(0,2000);await msleep(500);
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await beat('Each link shows up as the reel you commented on.','[data-a=card][data-v=r6]');
+   await beat('Several links from one creator stack into one tile.','[data-a=creator][data-v="@aiwithnate"]');
+   await beat('They are also sorted by topic, taken from the reel itself.',()=>{ const h=qsa('#body .sh').find(x=>/Cooking/.test(x.textContent)); return h?[h,h.nextElementSibling]:[]; });
  }},
- // 03 Link in a button — pulse the resource card
+ // 03 Link in a button
  {name:'Link in a button',run:async()=>{
-   AT({stack:['inbox','stuff']});render();await msleep(1200);
-   await miniTap('[data-a="card"][data-v="r6"]');await msleep(3800);
-   S.sheet=null;render();await msleep(500);
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await beat('Tap the reel you commented GUIDE on.','[data-a=card][data-v=r6]');
+   await tapOn('[data-a=card][data-v=r6]');
+   await beat('The card says what the creator promised you.','.sheet .sum');
+   await beat('The link from the DM button is one tap away.','[data-a=open][data-v=r6]');
  }},
- // 04 Link in message text — show r7 card
+ // 04 Link in message text
  {name:'Link in message text',run:async()=>{
-   AT({stack:['inbox','stuff']});render();await msleep(1200);
-   await miniTap('[data-a="card"][data-v="r7"]');await msleep(3800);
-   S.sheet=null;render();await msleep(500);
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await beat('This creator pasted the link as text, with no button.','[data-a=card][data-v=r7]');
+   await tapOn('[data-a=card][data-v=r7]');
+   await beat('Hauls finds the URL inside the message.','.sheet .quote');
+   await beat('Then gives it the same Open link button.','[data-a=open][data-v=r7]');
  }},
- // 05 Message with link per bullet — r19
+ // 05 Link per bullet
  {name:'Link per bullet',run:async()=>{
-   AT({stack:['inbox','stuff']});render();await msleep(1200);
-   await miniTap('[data-a="card"][data-v="r19"]');await msleep(3800);
-   S.sheet=null;render();await msleep(500);
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await beat('One reel, five tools, all five links in one message.','[data-a=card][data-v=r19]');
+   await tapOn('[data-a=card][data-v=r19]');
+   await beat('Each bullet keeps its own link.','.sheet .quote');
+   await beat('Tap one to open just that tool.','.sheet .quote a.ulk');
  }},
- // 06 Jump to the message: Go to chat opens the thread and scrolls to the link
+ // 06 Jump to the message
  {name:'Jump to the message',run:async()=>{
-   AT({stack:['inbox','stuff'],sheet:'r6'});render();await msleep(1500);
-   await miniTap('[data-a="gochat"][data-v="r6"]');
-   { const b=bodyEl(); if(b) b.scrollTop=b.scrollHeight; } await msleep(700);
-   { const h=document.getElementById('hlmsg'), b=bodyEl(); if(h&&b) await miniGlide(posIn(h)-b.clientHeight*.3,1400); }
-   await msleep(3200);
+   AT({stack:['inbox','stuff'],sheet:'r6'}); render();
+   await beat('Want the context around a link? Tap Go to chat.','[data-a=gochat][data-v=r6]');
+   await tapOn('[data-a=gochat][data-v=r6]');
+   { const b=bodyEl(); if(b) b.scrollTop=b.scrollHeight; }
+   await beat('The thread kept going after the link was sent.',()=>qsa('#body .inr').pop());
+   spotOff(); { const h=document.getElementById('hlmsg'), b=bodyEl(); if(h&&b) await miniGlide(posIn(h)-b.clientHeight*.3,1200); }
+   await beat('Hauls scrolls straight back to the message with the link.','#hlmsg');
  }},
- // 07 Tag in DM — show the chip, then tap through to card
+ // 07 Tag visible in DM
  {name:'Tag visible in DM',run:async()=>{
    AT({stack:['inbox','stuff','chat:fitwithtara'],msgs:T3()});
    const r=S.data.res.find(x=>x.id==='r6'); if(r) r.alias='Ferment kit';
-   render();await msleep(3200);
-   S.sheet='r6';render();await msleep(2200);
-   S.sheet=null;render();await msleep(400);
+   render(); top0();
+   await beat('In the chat, a chip shows the name you gave it in Hauls.','button.nt.tag');
+   await tapOn('button.nt.tag');
+   await beat('Tap it and the Hauls card opens, link and all.','[data-a=open][data-v=r6]');
  }},
- // 08 Waiting on you — expand and collapse
+ // 08 Waiting on you
  {name:'Waiting on you',run:async()=>{
-   AT({stack:['inbox','stuff']});render();await msleep(1400);
-   S.waiting=true;render();await msleep(2800);
-   S.waiting=false;render();await msleep(1400);
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await beat('Some creators want a follow or a reply before sending the link.','[data-a=waiting]');
+   await tapOn('[data-a=waiting]');
+   await beat("Each one waits here, with the creator's own buttons.",()=>qsa('#body .lk')[1]);
+   await beat('Reply-needed ones too, so none sit unseen in requests.',()=>qsa('#body .lk')[3]);
  }},
- // 09 Aliases — type in the label sheet
+ // 09 Aliases
  {name:'Aliases',run:async()=>{
-   AT({stack:['inbox','stuff'],sheet:'r6'});render();await msleep(1100);
-   S.label={kind:'res',id:'r6'};S.labelDraft='';render();await msleep(900);
-   await miniType('labelDraft','ferment kit',130);
-   await msleep(1600);
-   const r=S.data.res.find(x=>x.id==='r6'); if(r) r.alias='ferment kit';
-   S.label=null;render();await msleep(1400);
+   AT({stack:['inbox','stuff'],sheet:'r6'}); render();
+   await beat("Creator titles are long and hard to remember.",'.sheet .tt');
+   await beat('Tap add alias to rename it your way.','[data-a=label][data-v="res:r6"]');
+   await tapOn('[data-a=label][data-v="res:r6"]');
+   spotOn('#lin'); await miniType('labelDraft','ferment kit',120);
+   await beat("Type what you'll remember. Only you see it.",'#lin');
+   spotOff(); { const r=S.data.res.find(x=>x.id==='r6'); if(r) r.alias='ferment kit'; } S.label=null; render(); await msleep(350);
+   await beat('Now it shows up as "ferment kit", and search finds it that way.','.sheet .tt');
  }},
- // 10 Lists — add to list
+ // 10 Lists across creators
  {name:'Lists across creators',run:async()=>{
-   AT({stack:['inbox','stuff'],sheet:'r16',lists:[{n:'Created list',ids:['r3','r1']}]});render();await msleep(1400);
-   S.listSheet={id:'r16'};S.listDraft='';render();await msleep(2600);
-   S.lists[0].ids.push('r16');render();await msleep(1400);
-   S.listSheet=null;render();await msleep(500);
+   AT({stack:['inbox','stuff'],sheet:'r16',lists:[{n:'Created list',ids:['r3','r1']}]}); render();
+   await beat('Add any resource to a list you make.','[data-a=addlist][data-v=r16]');
+   await tapOn('[data-a=addlist][data-v=r16]');
+   await beat('This list already has links from @pmwithjay.','[data-a=lstoggle][data-v="Created list"]');
+   await tapOn('[data-a=lstoggle][data-v="Created list"]');
+   await beat("Added. One list now mixes two creators' links.",'[data-a=lstoggle][data-v="Created list"]');
  }},
- // 11 Search by reel — type pasta
+ // 11 Search by reel
  {name:'Search by reel',run:async()=>{
-   AT({stack:['inbox','stuff']});render();await msleep(900);
-   S.searchMode=true;S.query='';render();await msleep(700);
-   await miniType('query','pasta',150);
-   await msleep(2600);
-   S.searchMode=false;S.query='';render();await msleep(500);
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await beat('Search by what you remember about the reel.','[data-a=sopen]');
+   await tapOn('[data-a=sopen]');
+   if(!S.searchMode){ S.searchMode=true; render(); }
+   spotOn('.sbar .search'); await miniType('query','pasta',150);
+   await beat('You remember pasta, not who sent it.','.sbar .search');
+   await beat('It finds the garlic pasta reel from @15minkitchen.','#body [data-a=card][data-v=r5]');
  }},
- // 12 Pin to top — pin a card
+ // 12 Pin to top
  {name:'Pin to top',run:async()=>{
-   AT({stack:['inbox','stuff']});render();await msleep(1200);
-   const r=S.data.res.find(x=>x.id==='r3'); if(r) r.pinned=true;
-   render();await msleep(3400);
-   if(r) r.pinned=false;
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await beat('Double-tap any card to pin it.','[data-a=card][data-v=r6]');
+   await doubleTap('[data-a=card][data-v=r6]');
+   { const r=S.data.res.find(x=>x.id==='r6'); if(r) r.pinned=true; } render(); top0(); await msleep(300);
+   await beat('Pinned cards stay at the top of Hauls.',()=>qs('#body .hs [data-a=card][data-v=r6]'));
  }},
 ];
+MINI.forEach(m=>{ m.n=(m.run.toString().match(/await beat\(/g)||[]).length; });
 async function runMiniLoop(i){
   MINI_RUN.on=true; MINI_RUN.id=i;
   const run=MINI[i]?.run; if(!run) return;
@@ -1326,13 +1380,14 @@ async function runMiniLoop(i){
    finish lets the current cycle end, then returns to the first frame. */
 const HOV={i:0,playing:false,finish:false};
 function miniTell(st){ try{ parent.postMessage({miniState:st,i:HOV.i},'*'); }catch(e){} }
-function miniPoster(i){ MGEN++; tapDot().classList.remove('on'); MINI[i].run().catch(()=>{}); MGEN++; HOV.playing=false; miniTell('idle'); }
+function miniPoster(i){ MGEN++; tapDot().classList.remove('on'); BEAT.k=0; BEAT.n=MINI[i].n; MINI[i].run().catch(()=>{}); MGEN++; spotOff(); HOV.playing=false; miniTell('idle'); }
+function miniStop(i){ if(!HOV.playing) return; miniPoster(i); }
 async function miniPlay(i){ if(HOV.playing){ HOV.finish=false; return; }
   HOV.playing=true; HOV.finish=false; MGEN++; miniTell('playing');
-  while(true){ try{ await MINI[i].run(); await msleep(900); }catch(e){ return; } if(HOV.finish){ miniPoster(i); return; } } }
+  while(true){ try{ BEAT.k=0; BEAT.n=MINI[i].n; await MINI[i].run(); spotOff(); await msleep(900); }catch(e){ return; } if(HOV.finish){ miniPoster(i); return; } } }
 { const mm=location.search.match(/mini=(\d+)/); if(mm){ const i=+mm[1]; document.body.classList.add('autoplay'); fit();
   if(/hover/.test(location.search)){ HOV.i=i; setTimeout(()=>miniPoster(i),200);
-    addEventListener('message',e=>{ const m=e.data&&e.data.mini; if(m==='play') miniPlay(i); else if(m==='finish'){ if(HOV.playing) HOV.finish=true; } }); }
+    addEventListener('message',e=>{ const m=e.data&&e.data.mini; if(m==='play') miniPlay(i); else if(m==='stop') miniStop(i); else if(m==='finish'){ if(HOV.playing) HOV.finish=true; } }); }
   else setTimeout(()=>runMiniLoop(i),300); } }
 
 /* ---------- shot mode (?shot=N): one bare screen at 402x874, for PDF and Figma captures ---------- */
