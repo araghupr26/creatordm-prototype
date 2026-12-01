@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Hauls: features</title>
-<meta name="description" content="Twelve looping mini-demos of the Hauls concept for comment-to-DM resources in Instagram DMs.">
+<meta name="description" content="Thirteen hover-to-play demos of the Hauls concept for comment-to-DM resources in Instagram DMs.">
 <meta name="theme-color" content="#121117">
 <style>
 :root{
@@ -49,6 +49,15 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 .body p.cap{color:var(--ink)}
 .body p .stp{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;color:#FFE7A3;letter-spacing:.06em;margin-bottom:3px}
 .body p{min-height:66px}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .shot{width:260px;flex:none}
+.card.wide .body{padding:34px 36px;justify-content:center}
+.card.wide .body h2{font-size:26px;letter-spacing:-.01em}
+.card.wide .body p{font-size:16px;flex:none;max-width:560px}
+.card.wide .lv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;max-width:560px}
+.card.wide .lv div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--mute);line-height:1.45}
+.card.wide .lv b{color:var(--ink)}
+@media (max-width:700px){.card.wide{flex-direction:column}.card.wide .shot{width:auto}.card.wide .lv{grid-template-columns:1fr}.card.wide .body{padding:16px 18px}}
 .card.playing .shot .live i{background:#2FBF71;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
@@ -120,7 +129,7 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 
 <header class="hero">
   <div>
-    <div class="kick">Features · 12 demos</div>
+    <div class="kick">Features · 13 demos</div>
     <h1>What's inside Hauls.</h1>
     <p class="lede">Each tile is the real prototype, not a recording. Hover over a phone to play its demo. The highlight shows what to look at, and the caption below explains each step.</p>
   </div>
@@ -151,6 +160,7 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
   <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=10&hover" loading="lazy" scrolling="no" title="Search by reel"></iframe></div><div class="body"><div class="num">11</div><h2>Search by reel</h2><p>"pasta" finds the pasta reel, even without the sender's handle.</p></div></article>
 
   <article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=11&hover" loading="lazy" scrolling="no" title="Pin"></iframe></div><div class="body"><div class="num">12</div><h2>Pin to top</h2><p>Double-tap any card. Three favorites stay above the fold.</p></div></article>
+  <article class="card wide"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe src="./index.html?mini=12&hover" loading="lazy" scrolling="no" title="Knows what the link is"></iframe></div><div class="body"><div class="num">13 · Muse</div><h2>Knows what the link is</h2><p>Muse watches the reel and checks where the link goes, so the card says "free 9-page PDF" or "link no longer works" before you tap. Search reads the reel too: "olive oil" finds the pasta reel.</p><div class="lv"><div><b>Shared, cheap.</b> Reels and links are public, so each one is read once and every commenter reuses it.</div><div><b>Private, opt-in.</b> Reading your own creator DMs for codes and deadlines comes later, and only if you turn it on.</div></div></div></article>
 </section>
 
 <div class="cta-row"><a class="big-cta" href="./">Feature Walkthrough →</a></div>
@@ -158,7 +168,7 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
 <section class="dirs">
   <div class="k">Not in V1 · but worth building next</div>
   <h2>Three directions this could go.</h2>
-  <p class="intro">Hauls V1 organizes what creators already send. V2 could use Meta's AI stack to add structure that the user never has to set up by hand.</p>
+  <p class="intro">Hauls V1 organizes what creators already send. All three of these build on demo 13: Muse reads each reel and link once, and that understanding gets reused everywhere.</p>
   <div class="dirs-grid">
 
     <article class="dir">
@@ -170,7 +180,7 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
           <div class="sec"><span>Recipes <span class="sub">· 5 from 2 creators</span></span><span class="chip">Auto</span></div>
           <div class="row"><div><div class="th" style="background:#3B4FD8"></div></div><div><div class="th" style="background:#A0522D"></div></div><div><div class="th" style="background:#7C4DEB"></div></div></div>
         </div></div></div>
-      <div class="cp"><div class="lbl">01 · Meta AI</div><h3>Smart collections</h3><p>Group by what the reel is about, not by who sent it. Every workout plan from any creator lands in "Workouts." Zero setup.</p></div>
+      <div class="cp"><div class="lbl">01 · Muse reads the reel</div><h3>Smart collections</h3><p>Group by what the reel is about, not by who sent it. Muse already knows each reel is a workout, so every workout plan from any creator lands in "Workouts." Zero setup.</p></div>
     </article>
 
     <article class="dir">
@@ -180,7 +190,7 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
           <div class="li"><i style="background:#F4515F"></i><div><b>Fermentation starter kit</b><span class="sub">Not opened · @fitwithtara</span></div></div>
           <div class="li"><i style="background:#F28C28"></i><div><b>Weeknight pasta</b><span class="sub">Not opened · @mealprepmandy</span></div></div>
         </div></div></div>
-      <div class="cp"><div class="lbl">02 · Re-engagement</div><h3>Weekly digest</h3><p>"You asked for 4 workouts, 3 recipes. Two links aren't opened yet." A Monday nudge grounded in what you actually saved.</p></div>
+      <div class="cp"><div class="lbl">02 · Muse knows the link</div><h3>Weekly digest</h3><p>"You asked for 4 workouts, 3 recipes. Two links aren't opened yet." Because Muse knows what each link is, the nudge can say "a 9-page PDF" instead of "a link."</p></div>
     </article>
 
     <article class="dir">
@@ -191,7 +201,7 @@ h1{font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:
           <div class="out"><div class="t">Lisbon trip</div><div class="sub" style="color:#E4DCFF">6 links · 4 creators</div><div class="row"><div><div class="th" style="background:#F28C28"></div></div><div><div class="th" style="background:#1F9D8A"></div></div><div><div class="th" style="background:#3B4FD8"></div></div></div></div>
           <div class="seen">Sent</div>
         </div></div></div>
-      <div class="cp"><div class="lbl">03 · Soft virality</div><h3>Share a Haul</h3><p>Send a friend your Lisbon trip list as reel thumbnails and links, without the creator threads attached. Every share shows someone else what Hauls does.</p></div>
+      <div class="cp"><div class="lbl">03 · Soft virality</div><h3>Share a Haul</h3><p>Send a friend your Lisbon trip list as reel thumbnails and links, without the creator threads attached. Each tile carries its Muse summary, so they know what they're getting before they tap.</p></div>
     </article>
 
   </div>

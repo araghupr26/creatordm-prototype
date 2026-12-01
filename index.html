@@ -454,6 +454,18 @@ body.dk .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 20px 60px rgba(0,0,
 #spotw .spot{position:absolute;border:4px solid #FFE7A3;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.52),0 0 24px rgba(255,231,163,.6);opacity:0;transition:opacity .25s,left .35s ease,top .35s ease,width .35s ease,height .35s ease}
 #spotw .spot.on{opacity:1}
 .phone{position:relative}
+.muse{border:1px solid var(--bd);border-radius:12px;padding:9px 12px;margin-top:10px;font-size:13px}
+.muse .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.mt{display:inline-flex;align-items:center;background:#251F3D;color:#B9A4FF;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:0;text-transform:none}
+.screen[data-t=light] .mt{background:#EFEAFE;color:#5A33D6}
+.muse .mr{display:flex;gap:10px;line-height:17px;padding:2px 0}
+.muse .mr span{flex:none;width:74px;color:var(--tx2);font-size:12px}
+.muse .mr b{font-weight:500;color:var(--tx)}
+.muse .op{display:flex;align-items:center;gap:6px;font-weight:600!important}
+.muse .op i{width:7px;height:7px;border-radius:50%;background:#2FBF71;flex:none}
+.muse .op.paid i{background:#F5A623}.muse .op.dead i{background:#FF3040}.muse .op.dead{color:#FF6B78!important}
+.res .mm{font-size:12px;color:var(--tx2);margin-top:4px;line-height:16px;display:flex;gap:6px;align-items:flex-start}
+.res .mm .mt{flex:none}
 </style>
 </head>
 <body class="dk">
@@ -500,6 +512,10 @@ const ic=(n,s=24,c='currentColor',fill=false)=>`<svg width="${s}" height="${s}" 
 /* ---------- seed data (all handles and people are invented) ---------- */
 const KW={r6:'GUIDE',r13:'GLAM',r1:'PRD',r15:'NOTION',r3:'PROMPTS',r14:'GLOW',r4:'FALL',r17:'ONEPAN',r2:'RESUME',r16:'FREELANCE',r7:'BREAD',r5:'PASTA',r8:'BUDGET',r10:'READ',r19:'TOOLS',r11:'CRM',r12:'BAKE',r20:'MEALS',r21:'CAL'};
 const SUM={r6:'A fermentation starter kit with equipment list, recipes and a day-by-day schedule.',r13:'A five-minute soft glam routine with the product list.',r1:'A PRD template to duplicate into Notion.',r15:'Six Notion AI workflows for notes, tasks and weekly reviews.',r3:'Fifty prompts for roadmaps, PRDs and stakeholder updates.',r14:'A four-step dewy skin routine with budget swaps.',r4:'A 20-piece fall capsule wardrobe with outfit combinations.',r17:'Five one-pan chicken dinners with a shopping list.',r2:'A PM resume template built on the bullet formula.',r16:'A prompt pack for proposals, invoices and client emails.',r7:'A seven-day sourdough starter schedule.',r5:'A garlic pasta recipe that takes 15 minutes.',r8:'A monthly budget sheet.',r10:'Twelve summer books, grouped by mood.',r19:'Five AI tools from the reel, one link each.',r11:'A Notion CRM for freelancers you can set up in about 10 minutes.',r12:'A weekly bread baking plan.',r20:'A weekly meal prep plan, about 30 minutes of cooking.',r21:'A four-week home workout calendar.'};
+/* Muse Spark reads the public reel and the page the link opens. Run once per reel/URL and shared, not per user. */
+const INS={r6:'Two-jar setup on camera: cabbage, salt, a weight. Day 1 to day 7.',r13:'Five products, one brush, done in under five minutes. Warm tones.',r1:'Walks through each section of a PRD on a Notion page.',r15:'Screen recording of six Notion AI prompts on a task board.',r3:'Carousel of prompt examples for roadmaps and stakeholder updates.',r14:'Four steps on bare skin: toner, serum, moisturizer, highlighter.',r4:'Try-on of 20 neutral pieces mixed into 30 outfits.',r17:'Five dinners, each cooked on one sheet pan.',r2:'Before and after of one resume bullet using her formula.',r16:'Prompt examples for proposals, invoices and client follow-ups.',r7:'Feeding a starter with flour and water, day by day.',r5:'Garlic, olive oil, chili flakes and pasta water. One pot.',r8:'Monthly budget sheet with categories and a savings tab.',r10:'Twelve book covers, sorted by mood.',r19:'Quick demo of five AI tools, one per task.',r11:'Builds a freelance client CRM in Notion in ten minutes.',r12:'One loaf a week, with a weekly schedule.',r20:'Five days of meal prep in thirty minutes.',r21:'Four-week home workout plan, no equipment.'};
+const OPENS={r6:['Free PDF · 9 pages','ok'],r13:['Product list · 5 affiliate links','paid'],r1:['Notion template · duplicate to use','ok'],r15:['Notion page · 6 workflows','ok'],r3:['Google Doc · 50 prompts','ok'],r14:['Blog post · budget swaps','ok'],r4:['Shop page · 20 items with prices','paid'],r17:['Recipe page · shopping list','ok'],r2:['Google Doc · 1-page template','ok'],r16:['Paid pack · $12 after a 5-prompt preview','paid'],r7:['Blog post · 7-day schedule','ok'],r5:['Recipe page','ok'],r8:['Google Sheet · copy to use','ok'],r10:["Link no longer works",'dead'],r19:['5 sign-up pages, one per tool','ok'],r11:['Notion template','ok'],r12:['PDF · 4 pages','ok'],r20:['PDF · weekly plan','ok'],r21:['Calendar file · 28 days','ok']};
+const museBlob=r=>((INS[r.id]||'')+' '+((OPENS[r.id]||[''])[0])).toLowerCase();
 const R=(id,title,thumb,by,date,ago,color,type,tags,src,link,said,o={})=>Object.assign({id,title,thumb,by,date,ago,color,type,tags,src,link,said,cap:thumb.charAt(0).toUpperCase()+thumb.slice(1)+'. Comment '+KW[id]+" and I'll DM it to you.",pinned:false,pat:'direct',noise:{after:2}},o);
 const SEED={
  friends:[
@@ -667,7 +683,8 @@ const itemsFor=name=>{ const r=S.data.res; let a;
   const L=S.lists.find(l=>l.n===name); if(name==='Pinned') a=r.filter(x=>x.pinned); else if(name==='Recent') a=r.filter(x=>x.ago<=14); else if(L) a=r.filter(x=>L.ids.includes(x.id)); else a=r.filter(x=>x.tags.includes(name));
   return a.slice().sort((x,y)=>(name==='Pinned'?0:x.ago-y.ago)); };
 const STOP=['that','thing','the','a','an','of','i','for','my'];
-const matches=(r,q)=>{ const blob=(r.title+' '+r.thumb+' '+r.by+' '+r.tags.join(' ')+' '+(r.alias||'')+' '+S.lists.filter(l=>l.ids.includes(r.id)).map(l=>l.n).join(' ')+' '+(r.said||'')+' '+(r.cap||'')).toLowerCase(); const toks=q.toLowerCase().split(/\s+/).filter(t=>t&&!STOP.includes(t)); return toks.length&&toks.every(t=>blob.includes(t)); };
+const viaMuse=(r,q)=>{ const plain=(r.title+' '+r.thumb+' '+r.by+' '+r.tags.join(' ')+' '+(r.alias||'')).toLowerCase(); const toks=q.toLowerCase().split(/\s+/).filter(t=>t&&!STOP.includes(t)); return toks.some(t=>!plain.includes(t)&&museBlob(r).includes(t)); };
+const matches=(r,q)=>{ const blob=(r.title+' '+r.thumb+' '+r.by+' '+r.tags.join(' ')+' '+(r.alias||'')+' '+S.lists.filter(l=>l.ids.includes(r.id)).map(l=>l.n).join(' ')+' '+(r.said||'')+' '+(r.cap||'')+' '+museBlob(r)).toLowerCase(); const toks=q.toLowerCase().split(/\s+/).filter(t=>t&&!STOP.includes(t)); return toks.length&&toks.every(t=>blob.includes(t)); };
 const noiseTotal=()=>S.data.res.reduce((a,r)=>a+r.noise.after,0);
 
 /* ---------- labels, creators, grouped Recent ---------- */
@@ -803,7 +820,7 @@ function stuff(){
   if(S.searchMode){
     const q=S.query.trim(); let inner='';
     if(!q){ inner=S.recents.length?`<div class="rh">Recent searches<button data-a="rclear">Clear all</button></div>${S.recents.map((t,i)=>`<div class="rr"><button style="display:flex;align-items:center;gap:12px;flex:1;min-width:0" data-a="rpick" data-v="${i}">${ic('clock',20,'var(--tx2)')}<span style="font-size:15px">${t}</span></button><button class="x" data-a="rdel" data-v="${i}" aria-label="Delete">${ic('close',18,'var(--tx2)')}</button></div>`).join('')}`:`<div class="empty">No recent searches.<br>Search by what the reel or post was about, who sent it, or a topic.</div>`; }
-    else { const hits=d.res.filter(r=>matches(r,q)); const cm=creatorsList().filter(g=>cmatch(g,q)); inner=cm.map(creatorRow).join('')+(hits.length||cm.length?hits.map(r=>`<button class="res" data-a="card" data-v="${r.id}"><div class="tb" style="background:${col(r.color)}"></div><div><div class="n">${rt(r)}</div><div class="m">${r.type==='reel'?'Reel':'Post'} · ${dn(r.by)}, ${r.date}</div></div></button>`).join(''):`<div class="empty">Nothing matches "${q}".</div>`); }
+    else { const hits=d.res.filter(r=>matches(r,q)); const cm=creatorsList().filter(g=>cmatch(g,q)); inner=cm.map(creatorRow).join('')+(hits.length||cm.length?hits.map(r=>`<button class="res" data-a="card" data-v="${r.id}"><div class="tb" style="background:${col(r.color)}"></div><div><div class="n">${rt(r)}</div><div class="m">${r.type==='reel'?'Reel':'Post'} · ${dn(r.by)}, ${r.date}</div>${viaMuse(r,q)?`<div class="mm"><span class="mt">✦ Muse</span>${INS[r.id]}</div>`:''}</div></button>`).join(''):`<div class="empty">Nothing matches "${q}".</div>`); }
     return `<div class="col">${status()}<div class="sbar"><div class="search">${ic('search',18,'var(--tx)')}<input id="q" placeholder="Search what you remember" value="${S.query.replace(/"/g,'&quot;')}">${S.query?`<button data-a="qclear">${ic('close',16,'var(--tx2)')}</button>`:''}</div><button data-a="sclose">Cancel</button></div><div class="body" id="body">${inner}</div></div>${tabbar('inbox')}`;
   }
   const topicSecs=S.topics.filter(t=>t.on).map(t=>section(t.n)).join('');
@@ -856,6 +873,8 @@ function chat(id,reqMode){
 }
 const host=u=>u.split('/')[0];
 const linkify=(r,txt)=>r.src==='text'?txt.replace(r.link,`<a class="ulk" data-a="openurl" data-v="${r.link}">${r.link}</a>`):txt;
+function museBlock(r){ const o=OPENS[r.id], i=INS[r.id]; if(!o&&!i) return '';
+  return `<div class="muse"><div class="mh">What's inside<span class="mt">✦ Muse</span></div>${i?`<div class="mr"><span>In the ${r.type==='reel'?'reel':'post'}</span><b>${i}</b></div>`:''}${o?`<div class="mr"><span>Link opens</span><b class="op ${o[1]}"><i></i>${o[0]}</b></div>`:''}</div>`; }
 function sheet(){
   const r=findRes(S.sheet); if(!r) return ''; const isMsg=r.src==='msg'; const nz=r.noise.after; const kind=r.type==='reel'?'Reel':'Post'; const mine=S.lists.filter(l=>l.ids.includes(r.id));
   const listUI=!S.lists.length?`<button class="addl" data-a="addlist" data-v="${r.id}">${ic('plus',20,'var(--tx)')}<div><b>Add to list</b><span>Group links your own way</span></div></button>`:`<div class="lr">${mine.map(l=>`<button class="lc" data-a="addlist" data-v="${r.id}">${ic('bookmark',13,'currentColor')}${l.n}</button>`).join('')}<button class="lp" data-a="addlist" data-v="${r.id}" aria-label="Add to list">${ic('plus',13,'var(--tx2)')}${mine.length?'':'List'}</button></div>`;
@@ -863,11 +882,11 @@ function sheet(){
   const sum=`<div class="sum">${SUM[r.id]||''}<small>You commented <b>${KW[r.id]||'here'}</b> on their ${kind.toLowerCase()}</small></div>`;
   return `<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="big" style="background:${col(r.color)}"><span class="tp">${ic(r.type==='reel'?'reels':'image',13,'#fff')}${kind}</span><button class="pinb ${r.pinned?'on':''}" data-a="pin" data-v="${r.id}" aria-label="${r.pinned?'Unpin':'Pin'}">${ic('pin',18,r.pinned?'#262626':'#fff')}</button><span class="gl">${ic(r.type==='reel'?'play':'image',44,'#fff',r.type==='reel')}</span></div>
   <div><div class="tt">${r.title}<button class="al" data-a="label" data-v="res:${r.id}">${r.alias?'('+r.alias+')':'(add alias)'}</button></div><div class="meta"><button class="cr" data-a="creator" data-v="${r.by}">${dn(r.by)}</button><span class="mc">${r.date}${r.tags.length?' · '+r.tags.join(', '):''}</span></div></div>
-  ${sum}${listUI}${quote}
+  ${sum}${museBlock(r)}${listUI}${quote}
   ${nz?`<div class="nz">${ic('check',14,'var(--tx2)')}<span>${nz} messages after the link are tucked away.</span></div>`:''}
-  <div class="act">${isMsg?'':`<button class="btn p" data-a="open" data-v="${r.id}">Open link</button>`}<button class="btn ${isMsg?'p':'s'}" data-a="gochat" data-v="${r.id}">Go to chat</button></div></div>`;
+  <div class="act">${OPENS[r.id]&&OPENS[r.id][1]==='dead'?`<button class="btn p" data-a="gochat" data-v="${r.id}">Ask for it again in chat</button>`:`${isMsg?'':`<button class="btn p" data-a="open" data-v="${r.id}">Open link</button>`}<button class="btn ${isMsg?'p':'s'}" data-a="gochat" data-v="${r.id}">Go to chat</button>`}</div></div>`;
 }
-const topicsSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Your topics</div><div class="cp">Topics come from the tags and metadata of the reels you comment on. Comment on more posts and new topics show up here automatically. Turn any off to hide its row.</div><div class="tg">${S.topics.map(t=>`<button class="${t.on?'on':''}" data-a="topic" data-v="${t.n}">${t.on?ic('check',14,'currentColor'):''}${t.n}</button>`).join('')}</div><button class="btn p" data-a="close">Done</button></div>`;
+const topicsSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Your topics</div><div class="cp">Topics come from what's actually in the reels you comment on. Muse reads the video, on-screen text and audio. Comment on more posts and new topics show up here automatically. Turn any off to hide its row.</div><div class="tg">${S.topics.map(t=>`<button class="${t.on?'on':''}" data-a="topic" data-v="${t.n}">${t.on?ic('check',14,'currentColor'):''}${t.n}</button>`).join('')}</div><button class="btn p" data-a="close">Done</button></div>`;
 const tuckSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet"><div class="hd"></div><div class="ttl2">Tucked away</div><div class="cp">Hauls tucks away what a creator sends after your link arrives: confirmations, follow-ups and promos. Nothing is deleted. Each message is still in its chat.</div>
   <div><div class="nzrow"><span>Messages after the link</span><span>${noiseTotal()}</span></div></div>
   <div class="cp">Comments and the replies under them are not touched. Creators rely on comments.</div><button class="btn p" data-a="close">Got it</button></div>`;
@@ -1382,6 +1401,17 @@ const MINI=[
    await doubleTap('[data-a=card][data-v=r6]');
    { const r=S.data.res.find(x=>x.id==='r6'); if(r) r.pinned=true; } render(); top0(); await msleep(300);
    await beat('Pinned cards stay at the top of Hauls.',()=>qs('#body .hs [data-a=card][data-v=r6]'));
+ }},
+  // 13 Knows what the link is (Muse)
+ {name:'Knows what the link is',run:async()=>{
+   AT({stack:['inbox','stuff'],sheet:'r6'}); render(); await msleep(300);
+   await beat('Muse watches the reel itself, not just the caption.',()=>qsa('.sheet .muse .mr')[0]);
+   await beat('It also checks where the link goes: a free 9-page PDF.',()=>qsa('.sheet .muse .mr')[1]);
+   spotOff(); S.sheet='r10'; render(); await msleep(400);
+   await beat('Old links get checked too. This one no longer works.',()=>qsa('.sheet .muse .mr')[1]);
+   spotOff(); S.sheet=null; S.searchMode=true; S.query=''; render(); await msleep(300);
+   spotOn('.sbar .search'); await miniType('query','olive oil',120);
+   await beat("Search reads the reel too: \"olive oil\" finds the pasta reel.",'#body [data-a=card][data-v=r5]');
  }},
 ];
 MINI.forEach(m=>{ m.n=(m.run.toString().match(/await beat\(/g)||[]).length; });

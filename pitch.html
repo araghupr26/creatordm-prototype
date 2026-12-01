@@ -115,6 +115,8 @@ li b{font-weight:700}
 .ln h3{font-size:15px;font-weight:700;margin-bottom:6px}
 .ln p{font-size:14.5px;color:var(--mute);line-height:1.5}
 .ln p b{color:var(--ink);font-weight:700}
+.lanes.three{grid-template-columns:repeat(3,1fr)}
+.ln .lv{font-family:var(--mono,ui-monospace,monospace);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
 
 /* Snapshot evidence cards */
 .snaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -148,7 +150,7 @@ li b{font-weight:700}
 .legal a{color:var(--mute)}
 
 @media (max-width:620px){
-  .mt,.features,.scope,.kpi,.lanes{grid-template-columns:1fr}
+  .mt,.features,.scope,.kpi,.lanes,.lanes.three{grid-template-columns:1fr}
   .slide{padding:22px 20px}
   .stat{padding:26px 20px}
   .nav .in{padding:12px 16px;gap:8px}
@@ -191,7 +193,7 @@ li b{font-weight:700}
     <div class="sg"><div class="n2">3B</div><div class="lb">Daily Instagram users.</div><div class="sr"><a href="https://heise.de/-10670080">Reported Oct 2026</a></div></div>
     <div class="sg"><div class="n2">7×</div><div class="lb">Creator growth for accounts using DMs.</div><div class="sr"><a href="https://manychat.com/blog/creators-using-dms-grow-7x-faster-study/">ManyChat study</a></div></div>
     <div class="sg"><div class="n2">↓</div><div class="lb">Instagram engagement declining in 2025, inbox absorbing more traffic.</div><div class="sr"><a href="https://www.emarketer.com/content/instagram-engagement-declines-social-media-fragments">eMarketer</a></div></div>
-    <div class="sg"><div class="n2">Muse</div><div class="lb">Meta's generative model, launched July 2026. Already in Stories and WhatsApp.</div><div class="sr"><a href="https://about.fb.com/news/2026/07/introducing-muse-image-met">Meta Newsroom</a></div></div>
+    <div class="sg"><div class="n2">Muse</div><div class="lb">Meta's model family. Spark runs Meta AI and captions video; Image is in Stories.</div><div class="sr"><a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Meta AI blog</a></div></div>
   </div>
   <p class="small">Public figures, read directionally. The ManyChat study is marketing with numbers attached.</p>
 </section>
@@ -341,12 +343,14 @@ li b{font-weight:700}
       <li>Inbox fold + stack row</li>
       <li>Reel-grid of delivered items</li>
       <li>Link extraction (button + text + short)</li>
+      <li>Reel summary and link label (Muse Spark, public content only)</li>
       <li>Waiting state for gated items</li>
       <li>Request classifier from Messaging API signals</li>
       <li>Alias and list management (local)</li>
     </ul></div>
     <div class="sc"><h3>V2 (needs data or ML)</h3><ul>
       <li>Search by reel content (ranking on real queries)</li>
+      <li>DM parsing and Ask your Hauls (opt-in)</li>
       <li>Smart collections grouped by topic</li>
       <li>Weekly digest for unopened links</li>
       <li>Creator-side read: requests vs. conversations</li>
@@ -357,12 +361,14 @@ li b{font-weight:700}
 
 <section class="slide">
   <div class="n">AI scope</div>
-  <h2>Where Meta AI and Muse fit.</h2>
-  <div class="lanes">
-    <div class="ln"><h3>Meta AI (text + reel understanding)</h3><p><b>Classifier</b> for request vs. conversation. <b>Reel summaries</b> from caption, audio and on-screen text. <b>Natural-language search</b> ranking. <b>Smart collections</b> that group across creators (V2).</p></div>
-    <div class="ln"><h3>Muse Image (visual)</h3><p><b>Covers for user-created lists</b> generated from the list's contents (like a playlist cover). <b>Thumbnail synthesis</b> for resources where the reel art isn't recognizable. Lightweight, opt-in per list.</p></div>
+  <h2>Muse does the understanding, not just the pictures.</h2>
+  <p>Meta AI runs on Muse Spark, and Spark 1.1 captions video in detail, reads audio and returns structured data. That covers the two gaps Nora hits most: what a reel is about, and what a link opens to. Image generation is the smallest part.</p>
+  <div class="lanes three">
+    <div class="ln"><div class="lv">Level 1 · shared, cheap</div><h3>Understand the reel and the link</h3><p>Public content, so it runs once per reel or URL and every commenter reuses it. <b>Reel summary</b> from video, on-screen text and audio, so the card says "3-step routine for oily skin" instead of a handle. <b>Topics</b> from what's in the reel, not hashtags. <b>Link label</b>: free PDF, paid course, discount code, or dead link. <b>Search</b> that matches what's in the reel.</p></div>
+    <div class="ln"><div class="lv">Level 2 · private, opt-in</div><h3>Read your creator DMs</h3><p><b>Pull out</b> the link, code, deadline and follow-first ask from messy messages. <b>Separate</b> the promised resource from the promo follow-ups. <b>Ask your Hauls</b> in Meta AI: "what did creators send me for dinner this week?"</p></div>
+    <div class="ln"><div class="lv">Level 3 · optional</div><h3>Generate images</h3><p><b>List covers</b> from a list's contents. <b>A stand-in image</b>, marked as AI, when a creator deletes the original reel. Meta pulled Muse Image's @-mentions of public Instagram accounts three days after launch, so anything built from creators' content stays opt-in.</p></div>
   </div>
-  <p class="small">I'd split product ownership along these lines: Muse for the visual layer, Meta AI for classification and search.</p>
+  <p class="small">Left out: Muse Video, since Hauls has nothing to generate as video, and Muse Wonder, which isn't in Instagram. Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-met">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
 </section>
 
 <section class="slide">
@@ -371,6 +377,7 @@ li b{font-weight:700}
   <div class="risk"><h3>Lowers promo visibility.</h3><p>Tucking follow-ups means fewer 30%-off impressions. <b>Catch-up:</b> every message stays in the chat, one tap away. The receipt gets demoted, not deleted.</p></div>
   <div class="risk"><h3>Hides the gate's conversion surface.</h3><p>Follow-first flows depend on the DM being visible. <b>Catch-up:</b> Waiting-on-you preserves the creator's buttons, and the follow check still runs.</p></div>
   <div class="risk"><h3>Classification errors.</h3><p>A false positive tucks a real friend's thread. <b>Catch-up:</b> only messages from business accounts via the Messaging API get classified. Everything else stays untouched.</p></div>
+  <div class="risk"><h3>AI reading DMs.</h3><p>Running a model over private creator DMs raises a trust question, and I don't know from public info how it fits Instagram's encryption plans. <b>Catch-up:</b> Level 1 only touches public reels and links. DM parsing is opt-in, and V1 works without it.</p></div>
   <div class="risk"><h3>Reads as a Gmail filter.</h3><p>Users hear "organize your DMs" and think folders and tags. <b>Catch-up:</b> Hauls auto-organizes with zero taxonomy. No tagging, no folders, no setup required.</p></div>
 </section>
 
