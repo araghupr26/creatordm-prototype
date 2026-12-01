@@ -4,158 +4,239 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Drops: the 2-minute pitch</title>
-<meta name="description" content="A concept for comment-to-DM resources in Instagram DMs, by Archana Raghu Prasad.">
+<title>Drops: Instagram DMs concept</title>
+<meta name="description" content="A concept teardown by Archana Raghu Prasad: reframe comment-to-DM resources as a save surface in Instagram DMs.">
 <meta name="theme-color" content="#EDEDF0">
 <style>
-:root{--bg:#EDEDF0;--card:#fff;--ink:#1C1B22;--mute:#6B6977;--line:#E2E0E8;--acc:#6A40F0;--acc-soft:#EFEAFE;--warm:#FFF3D6;--warm-ink:#6B4A00}
-@media (prefers-color-scheme:dark){:root{--bg:#121117;--card:#1C1B23;--ink:#F2F1F6;--mute:#A6A3B3;--line:#2C2A36;--acc:#9B7BFF;--acc-soft:#251F3D;--warm:#332A14;--warm-ink:#F3D58A}}
+:root{
+  --bg:#EDEDF0;--card:#fff;--ink:#141218;--mute:#6B6977;--line:#E2E0E8;
+  --acc:#6A40F0;--acc-ink:#FFFFFF;--acc-soft:#EFEAFE;
+  --warm:#FFF3D6;--warm-ink:#6B4A00;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121117;--card:#1C1B23;--ink:#F2F1F6;--mute:#A6A3B3;--line:#2C2A36;
+    --acc:#9B7BFF;--acc-ink:#121117;--acc-soft:#251F3D;
+    --warm:#332A14;--warm-ink:#F3D58A;
+  }
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:var(--acc)}
-.wrap{max-width:720px;margin:0 auto;padding:28px 16px 40px}
-.hero{padding:22px 4px 26px}
-.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-h1{font-size:clamp(32px,7vw,46px);line-height:1.04;letter-spacing:-.02em;margin:8px 0 12px}
-.hero p{font-size:17px;color:var(--mute);max-width:560px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.cta a{text-decoration:none;font-weight:700;font-size:15px;padding:12px 16px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.cta a.p{background:var(--acc);color:#fff;border-color:var(--acc)}
-.slide{background:var(--card);border-radius:20px;padding:22px 22px 24px;margin-top:14px;border:1px solid var(--line)}
-.num{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
-h2{font-size:23px;line-height:1.2;letter-spacing:-.01em;margin:4px 0 12px}
-.slide p{font-size:15.5px}
-ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-li{font-size:15.5px;padding-left:18px;position:relative}
-li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
-.story{margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.us{background:var(--acc-soft);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 48px}
+
+.hero{padding:14px 6px 24px}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(34px,6.5vw,52px);line-height:1.02;letter-spacing:-.02em;margin:8px 0 14px;font-weight:800}
+.lede{font-size:18px;color:var(--mute);max-width:640px;line-height:1.5}
+.lede b{color:var(--ink);font-weight:700}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta a{text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.cta a.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+
+.slide{background:var(--card);border-radius:20px;padding:26px 24px;margin-top:12px;border:1px solid var(--line)}
+.slide .n{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.slide h2{font-size:26px;line-height:1.18;letter-spacing:-.01em;margin:6px 0 10px;font-weight:800}
+.slide p{font-size:16px}
+.slide p+p{margin-top:10px}
+
+.stat{background:var(--acc);color:var(--acc-ink);padding:30px 26px;border-color:var(--acc)}
+.stat .n{color:var(--acc-ink);opacity:.8}
+.bignum{font-size:clamp(110px,22vw,170px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin-top:6px}
+.bignum sup{font-size:.35em;vertical-align:top;margin-left:4px;font-weight:700;opacity:.85}
+.bigp{font-size:19px;line-height:1.4;margin-top:10px;max-width:580px;font-weight:500}
+.bigp b{font-weight:700}
+
+ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:8px}
+li{font-size:16px;padding-left:20px;position:relative;line-height:1.5}
+li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+li b{font-weight:700}
+
+.us{background:var(--acc-soft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px;line-height:1.45}
 .us b{font-weight:700}
-.big{font-size:19px;line-height:1.45;font-weight:500}
-.mt{display:grid;grid-template-columns:1fr;gap:10px}
-.m{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.m h3{font-size:15px;margin-bottom:3px}
-.m p{font-size:14.5px;color:var(--mute)}
-.m .fix{color:var(--ink);margin-top:5px}
-.m .fix b{color:var(--acc)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.who{border:1px solid var(--line);border-radius:14px;padding:14px}
-.who h3{font-size:16px;margin-bottom:4px}
-.who p{font-size:14.5px;color:var(--mute)}
-.note{background:var(--warm);color:var(--warm-ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:12px}
-.small{font-size:12.5px;color:var(--mute);margin-top:10px}
-.me{margin-top:22px;background:var(--ink);color:var(--bg);border-radius:20px;padding:22px}
-.me .num{color:inherit;opacity:.7}
-.me h2{color:inherit;margin-bottom:6px}
-.me p{font-size:15px;opacity:.9}
+
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.m{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.m h3{font-size:15px;margin-bottom:4px;font-weight:700}
+.m p{font-size:14.5px;color:var(--mute);line-height:1.45}
+.m .fx{color:var(--ink);margin-top:6px;font-weight:600}
+
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.f .fn{font-family:var(--mono);font-size:12px;color:var(--acc);font-weight:700}
+.f h3{font-size:17px;margin:4px 0 6px;font-weight:700;letter-spacing:-.005em}
+.f p{font-size:14.5px;color:var(--mute);line-height:1.48}
+
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.sc{border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.sc h3{font-size:14px;margin-bottom:6px;font-weight:700;color:var(--acc);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.sc ul{margin-top:4px}
+.sc li{font-size:14.5px}
+.sc li::before{width:5px;height:5px;top:.75em}
+
+.risk{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin-top:12px}
+.risk h3{font-size:15px;font-weight:700;margin-bottom:4px}
+.risk p{font-size:14.5px;color:var(--mute);line-height:1.5}
+.risk p b{color:var(--ink);font-weight:700}
+
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.k{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k h3{font-size:14px;margin-bottom:2px;font-weight:700}
+.k p{font-size:13.5px;color:var(--mute);line-height:1.45}
+.k .t{color:var(--acc);font-weight:700;font-size:13px;margin-top:4px}
+
+.small{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.5}
+.note{background:var(--warm);color:var(--warm-ink);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px;line-height:1.45}
+.note b{font-weight:700}
+
+.me{margin-top:20px;background:var(--ink);color:var(--bg);border-radius:20px;padding:26px 24px}
+.me .n{color:inherit;opacity:.65}
+.me h2{color:inherit;margin-bottom:8px}
+.me p{font-size:15px;opacity:.9;line-height:1.5}
 .me a{color:inherit;font-weight:700}
-.legal{font-size:12px;color:var(--mute);text-align:center;margin-top:16px}
-@media (min-width:640px){.mt{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.two{grid-template-columns:1fr}.slide{padding:18px 16px 20px}}
+
+.legal{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-height:1.5}
+
+@media (max-width:560px){
+  .mt,.features,.scope,.kpi{grid-template-columns:1fr}
+  .slide{padding:22px 20px}
+  .stat{padding:26px 20px}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
 
 <header class="hero">
-  <div class="kick">Instagram DMs concept · 2-minute read</div>
-  <h1>Drops: creator links that stop burying your friends</h1>
-  <p>People comment a keyword to get a creator's guide in DMs. The guide arrives. So do the follow-ups. Weeks later, a friend's message can sit 18 rows down.</p>
+  <div class="kick">Instagram DMs · Concept teardown</div>
+  <h1>Creator links that stop burying your friends.</h1>
+  <p class="lede"><b>Comment-to-DM reshaped the inbox.</b> It turned the comment field into a lead gen, and DMs into an unsorted dropbox. Here's what's happening to receivers, how I'd restructure the measurement, and a product fix that doesn't break the creator funnel.</p>
   <div class="cta">
-    <a class="p" href="./?play">Watch the demo play itself</a>
+    <a class="p" href="./?play">Watch the demo (90s)</a>
     <a href="./">Try it yourself</a>
   </div>
 </header>
 
-<section class="slide">
-  <div class="num">The user</div>
-  <h2>Meet Nora</h2>
-  <p class="big">Nora is 28. She comments GUIDE on a workout reel and gets the plan in DMs. A few weeks and fourteen creators later, Emily's "are we still on for saturday??" is 18th in her inbox, under creator threads Nora barely remembers. She never replied.</p>
-  <div class="story">
-    <div class="us"><b>As Nora,</b> I want my friends' chats to stay on top, so a creator's follow-up never buries a real conversation.</div>
-    <div class="us"><b>As Nora,</b> I want to find a link by what the reel was about, so I don't have to remember who sent it.</div>
-    <div class="us"><b>As Tara, a creator,</b> I want my DM flow to keep working, so my follow check and my replies still count.</div>
-  </div>
+<section class="slide stat">
+  <div class="n">The gap</div>
+  <div class="bignum">18<sup>th</sup></div>
+  <p class="bigp">Where a friend's chat sits in Nora's inbox after she comments on 14 creator reels. <b>Instagram's discovery is doing its job. The inbox is where the bill lands.</b></p>
 </section>
 
 <section class="slide">
-  <div class="num">Today</div>
-  <h2>The current state of DMs</h2>
+  <div class="n">Why now</div>
+  <h2>Discovery moved past names Nora recognizes.</h2>
+  <p>Reels and For You surface creators Nora doesn't follow. That's the growth engine. It also means "who sent me the morning routine" has no answer at the handle level — @glowbymia or @glowwithkayla, she can't tell.</p>
+  <p>Comment-to-DM is now the dominant save gesture for creator resources. Every save compounds the recognition problem, and 14 handles like them wedge between her and the friend who messaged yesterday.</p>
+</section>
+
+<section class="slide">
+  <div class="n">The user</div>
+  <h2>Nora, 28.</h2>
+  <p>Comments GUIDE on a workout reel. Gets the plan. Three weeks later can't find the plan or her friend.</p>
+  <div class="us"><b>As Nora:</b> friends on top; the link findable by the reel, not the sender.</div>
+</section>
+
+<section class="slide">
+  <div class="n">What breaks</div>
   <ul>
-    <li>"Comment GUIDE and I'll send it" is a standard creator move. An automation replies in DMs, often through a request Nora has to accept first.</li>
-    <li>The link shares one list with friends. Every follow-up and promo bumps the creator's thread back to the top.</li>
-    <li>Instagram has shipped inbox filters and folders, but they're aimed at professional accounts and personal accounts with 100k+ followers, and you sort by hand. The person on the receiving end gets nothing.</li>
+    <li><b>Friends sink.</b> Automation cadence (reply, follow-up, promo bump) keeps creator threads on top.</li>
+    <li><b>Inbox search indexes handles.</b> Nora remembers reels. "pasta" returns nothing.</li>
+    <li><b>The link hides.</b> Above confirmations and last-call bumps that outnumber the delivery message several to one.</li>
+    <li><b>Gates stall.</b> "Follow me first" items get forgotten. Nothing holds them.</li>
   </ul>
 </section>
 
 <section class="slide">
-  <div class="num">What breaks</div>
-  <h2>Problems</h2>
-  <ul>
-    <li>Friend chats sink under creator threads.</li>
-    <li>Inbox search matches names, not what the reel was about. "pasta" finds nothing.</li>
-    <li>The link hides above confirmations, check-ins and discount codes.</li>
-    <li>"Follow me first" gates stall, and nothing reminds Nora what she was waiting for.</li>
-  </ul>
-</section>
-
-<section class="slide">
-  <div class="num">Measurement</div>
-  <h2>Metrics that can mislead</h2>
+  <div class="n">Measurement</div>
+  <h2>I'd restructure how this is counted.</h2>
+  <p>Comment-to-DM traffic reads as conversation. It's a request flow with a different success definition. Four redefinitions I'd push for:</p>
   <div class="mt">
-    <div class="m"><h3>DM threads opened</h3><p>Opening a thread to dig for a link looks like engagement.</p><p class="fix"><b>Instead:</b> split automated opens from person-to-person opens.</p></div>
-    <div class="m"><h3>Messages received</h3><p>Automation volume inflates it without anyone talking.</p><p class="fix"><b>Instead:</b> count person-to-person messages on their own.</p></div>
-    <div class="m"><h3>Comments on a reel</h3><p>A keyword like GUIDE reads as conversation. It's a request.</p><p class="fix"><b>Instead:</b> tag keyword comments as requests and track delivery.</p></div>
-    <div class="m"><h3>Time in the inbox</h3><p>Hunting for a link reads as attention.</p><p class="fix"><b>Instead:</b> time to open a friend's chat. Shorter is better.</p></div>
+    <div class="m"><h3>Opens</h3><p>Hunting for a buried link looks like engagement.</p><p class="fx">Count person-to-person opens on their own.</p></div>
+    <div class="m"><h3>Message volume</h3><p>Automation inflates it.</p><p class="fx">Person-to-person as the headline metric.</p></div>
+    <div class="m"><h3>Keyword comments</h3><p>GUIDE reads like a reply. It's intent.</p><p class="fx">Tag as requests; track delivery and revisit.</p></div>
+    <div class="m"><h3>Time in inbox</h3><p>Dwell on a hunt looks like attention.</p><p class="fx">Time to open a friend's chat. Shorter wins.</p></div>
   </div>
-  <p class="small">My read from the outside. I don't know how Meta defines these internally.</p>
+  <p class="small">An outside read. I don't know Meta's internal definitions.</p>
 </section>
 
 <section class="slide">
-  <div class="num">Who's affected</div>
-  <h2>The users</h2>
-  <div class="two">
-    <div class="who"><h3>Receivers like Nora</h3><p>Regular accounts that comment for guides, recipes and templates. They get the resource and lose track of friends.</p></div>
-    <div class="who"><h3>Creators like Tara</h3><p>Run comment-to-DM automations to grow and sell. Their numbers depend on people coming back to what they sent.</p></div>
+  <div class="n">Proposal</div>
+  <h2>Drops: reframe comment-to-DM as a save surface.</h2>
+  <p>Keep the DM. Add a parallel index organized around what Nora actually remembers (the reel). Nothing is deleted, moved out of its thread, or hidden from the creator.</p>
+</section>
+
+<div class="features">
+  <article class="f"><div class="fn">01</div><h3>Friends first</h3><p>Automated DMs fold into one row. Friends stay on top.</p></article>
+  <article class="f"><div class="fn">02</div><h3>Reels, not threads</h3><p>Each resource shows as the reel or post you commented on.</p></article>
+  <article class="f"><div class="fn">03</div><h3>Links the system finds</h3><p>Buttons, inline URLs and shortened links all picked up.</p></article>
+  <article class="f"><div class="fn">04</div><h3>Follow-first in one place</h3><p>Gated items wait with the creator's own buttons. Flow still runs.</p></article>
+  <article class="f"><div class="fn">05</div><h3>Search by what you remember</h3><p>"pasta" finds the pasta reel, even without the sender's handle.</p></article>
+  <article class="f"><div class="fn">06</div><h3>Open stays open</h3><p>Original threads are a tap away. Nothing is moved or hidden for good.</p></article>
+</div>
+
+<section class="slide">
+  <div class="n">Scope</div>
+  <h2>What ships, what waits.</h2>
+  <div class="scope">
+    <div class="sc"><h3>V1 (instrumentable)</h3><ul>
+      <li>Inbox fold + stack row</li>
+      <li>Reel-grid of delivered items</li>
+      <li>Link extraction (button + text + short)</li>
+      <li>Waiting state for gated items</li>
+      <li>Request classifier from Messaging API signals</li>
+    </ul></div>
+    <div class="sc"><h3>V2 (needs data)</h3><ul>
+      <li>Search by reel content (ranking tuned on real queries)</li>
+      <li>Auto-aliases from the reel subject</li>
+      <li>Lists and sharing to a friend</li>
+      <li>Creator-side read: requests vs. conversations split</li>
+    </ul></div>
   </div>
 </section>
 
 <section class="slide">
-  <div class="num">Downstream</div>
-  <h2>What it does to creator KPIs</h2>
+  <div class="n">Risks and tradeoffs</div>
+  <div class="risk"><h3>Lowers promo visibility.</h3><p>Tucking follow-ups reduces 30%-off impressions. <b>Mitigation:</b> every message stays in the chat, one tap away. The receipt isn't deleted, just demoted.</p></div>
+  <div class="risk"><h3>Hides the gate's conversion surface.</h3><p>Follow-first flows depend on the DM being visible. <b>Mitigation:</b> Waiting-on-you preserves the creator's own buttons, and the follow check still runs.</p></div>
+  <div class="risk"><h3>Classification errors.</h3><p>A false positive tucks a real friend's thread. <b>Mitigation:</b> only classify messages identified as sent via the Messaging API from business accounts. Everything else stays untouched.</p></div>
+  <div class="risk"><h3>Reads as a Gmail filter.</h3><p>Users won't curate. <b>Mitigation:</b> Drops auto-organizes with zero taxonomy; no tagging, no folders, no setup.</p></div>
+</section>
+
+<section class="slide">
+  <div class="n">How we'd know it works</div>
+  <div class="kpi">
+    <div class="k"><h3>Time to open a friend's chat</h3><p>For users in the top decile of creator comments.</p><p class="t">Target: -50% median</p></div>
+    <div class="k"><h3>7-day revisit on delivered links</h3><p>Did the link ever get opened again?</p><p class="t">Target: 2x baseline</p></div>
+    <div class="k"><h3>Comment-to-DM participation</h3><p>Guardrail against reducing creator funnel.</p><p class="t">Target: flat or up</p></div>
+    <div class="k"><h3>% of resource opens from Drops</h3><p>Preference signal for the new surface.</p><p class="t">Target: &gt;60% at week 4</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="n">Secondary impact</div>
+  <h2>Creators get a cleaner read, too.</h2>
+  <p>Today's counts conflate requests with conversations, so creators like Tara make decisions on inflated numbers. Separating them shows what's actually landing, and lowers the odds that follow-up fatigue earns a mute.</p>
+</section>
+
+<section class="slide">
+  <div class="n">Assumptions</div>
   <ul>
-    <li><b>Comment-to-DM rate.</b> If commenting means a messier inbox, people comment less.</li>
-    <li><b>Link clicks.</b> A link nobody can find again gets clicked once.</li>
-    <li><b>Follow conversion on gated flows.</b> Gates stall when the request gets lost.</li>
-    <li><b>Mutes and unfollows.</b> Follow-up after follow-up pushes people to mute the account.</li>
+    <li>Automated DMs are identifiable: tools send via the Messaging API from business accounts.</li>
+    <li>The first DM is a Private Reply tied to the original comment, so it links back to the reel.</li>
+    <li>Delivered = first outside link in the automated reply, in a button or text, with short links resolved.</li>
+    <li>Reel summaries use caption, audio and on-screen text. Login-gated files are never fetched.</li>
+    <li>Ships to everyone, not gated behind 100k+ followers.</li>
   </ul>
-  <div class="note">The honest tradeoff: tucking follow-ups away lowers promo visibility. Drops keeps every message in the chat, one tap away, so nothing a creator sends is hidden for good.</div>
-</section>
-
-<section class="slide">
-  <div class="num">The proposal</div>
-  <h2>Drops</h2>
-  <ul>
-    <li>Automated DMs fold into one Drops bar. Friends stay on top. Nothing is deleted.</li>
-    <li>Each resource shows as the reel or post Nora commented on, with one line on what was promised.</li>
-    <li>Links are picked up from buttons or message text, and short links are expanded.</li>
-    <li>"Follow me first" items wait in one place with the creator's own buttons, so their flow still runs.</li>
-    <li>Search works the way people remember: "that pasta thing."</li>
-  </ul>
-  <p class="small">Assumes Meta can tell automated DMs apart, since tools send them through the Messaging API, and can tie the first DM to the comment through Private Replies.</p>
-  <div class="cta">
-    <a class="p" href="./?play">Watch it play</a>
-    <a href="./">Try it yourself</a>
-    <a href="docs/drops-concept-v5.pdf">Concept deck</a>
-    <a href="docs/PRD.md">PRD</a>
-  </div>
+  <div class="note"><b>Open for Meta's data team:</b> how reliably can gated messages be told apart from delivered ones across automation tools in production?</div>
 </section>
 
 <footer class="me">
-  <div class="num">Who I am</div>
+  <div class="n">Who I am</div>
   <h2>Archana Raghu Prasad</h2>
-  <p>Product manager with about five years across AMD, HPE and Dreamline AI, where I was an early hire and took a B2B2C clean energy platform from 0 to 1. MS in Management Science from UT Dallas. I'm looking for Senior PM and AI PM roles, and I love digging into problems like this one.</p>
-  <p style="margin-top:10px"><a href="https://github.com/araghupr26/creatordm-prototype">See the build on GitHub</a></p>
+  <p>PM, around five years across AMD, HPE and Dreamline AI. 0 to 1 on a B2B2C clean energy platform. MS, UT Dallas. Looking for Senior PM and AI PM roles in consumer and AI products.</p>
+  <p style="margin-top:10px"><a href="https://github.com/araghupr26/creatordm-prototype">Build on GitHub</a></p>
 </footer>
 
 <p class="legal">Educational concept. Not affiliated with Meta or Instagram. Handles and people are invented. Filter and folder details from <a href="https://routenote.com/blog/?p=105888">public reporting</a>.</p>

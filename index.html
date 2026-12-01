@@ -343,7 +343,21 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tapdot.press{animation:tpress .35s ease}
 @keyframes tpress{50%{transform:scale(.65)}}
 .tcap{display:none}
-body.shot .tapdot,body.board .tapdot,body.shot .tcap,body.board .tcap{display:none!important}
+.tip{position:fixed;width:300px;max-width:calc(100vw - 32px);background:#141218;color:#F2F1F6;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.45;z-index:290;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s,left .35s ease,top .35s ease;box-shadow:0 14px 40px rgba(10,10,20,.28);pointer-events:none}
+.tip.on{opacity:1;visibility:visible}
+.tip .ch{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9B7BFF;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.tip .ch .k{margin-left:auto;color:#6E6977;letter-spacing:.04em}
+.tip .nr{font-weight:600;color:#fff;font-size:15px;line-height:1.38}
+.tip .us{margin-top:10px;background:#2A2240;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;color:#E9E5FA}
+.tip .ac{margin-top:10px;font-size:11.5px;color:#9A98A3;display:flex;gap:6px;align-items:center}
+.tip .ac i{width:6px;height:6px;border-radius:50%;background:#2FBF71;flex:none}
+.tip::after{content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent}
+.tip.right::after{left:-9px;top:22px;border-width:9px 10px 9px 0;border-right-color:#141218}
+.tip.left::after{right:-9px;top:22px;border-width:9px 0 9px 10px;border-left-color:#141218}
+.tip.below::after{left:30px;top:-9px;border-width:0 9px 10px 9px;border-bottom-color:#141218}
+.tip.above::after{left:30px;bottom:-9px;border-width:10px 9px 0 9px;border-top-color:#141218}
+body.shot .tapdot,body.board .tapdot,body.shot .tcap,body.board .tcap,body.shot .tip,body.board .tip{display:none!important}
+@media (max-width:820px){ .tip{display:none!important} }
 /* motion: enter and leave states are added by render() only when something is new, because render() rebuilds the DOM */
 :root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
 .ovl,.rv{display:contents}
@@ -404,6 +418,7 @@ body.shot *,body.board *{animation:none!important;transition:none!important}
 <div class="strip">Educational concept. Not Instagram or Meta. Handles are invented.</div>
 <div class="mbar" id="mbar"><button data-mm="menu">Menu</button><button class="wt" data-mm="watch">Play</button><button class="nx" data-mm="next">Start</button></div>
 <div class="tcap" id="tcap" aria-live="polite"></div>
+<div class="tip" id="tip" aria-live="polite"></div>
 
 <script>
 /* ---------- icons ---------- */
@@ -968,7 +983,7 @@ function panel(){
   <p class="foot">Tap through the feed, comment sheet, thread buttons, the floating Drops banner, cards, See all, search and sheets. Double-click a card to pin it. The DM thread follows a real comment-to-DM automation, noise included. Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p>`}`;
   const nx=document.querySelector('#mbar .nx');
   const wt=document.querySelector('#mbar .wt'); if(wt) wt.textContent=TOUR.on?'Pause':TOUR.started&&!TOUR.done?'Resume':'Play';
-  const tc=document.getElementById('tcap'); if(tc){ const b=BEATS[Math.min(TOUR.i,BEATS.length-1)]; tc.innerHTML=`<div>${b.ln}</div><div class="a">${TOUR.i+1}/${BEATS.length} · ${b.ac}… Tap the phone to take over.</div>`; } if(nx) nx.textContent=S.step===null?'Start the story':S.step>=STORY.length-1?'Restart':'Next: '+STORY[nextI][0];
+  const tc=document.getElementById('tcap'); if(tc){ const b=BEATS[Math.min(TOUR.i,BEATS.length-1)]; tc.innerHTML=`<div>${b.ln}</div><div class="a">${TOUR.i+1}/${BEATS.length} · ${b.ch||''} · Tap the phone to take over.</div>`; } if(nx) nx.textContent=S.step===null?'Start the story':S.step>=STORY.length-1?'Restart':'Next: '+STORY[nextI][0];
 }
 document.getElementById('panel').addEventListener('click',e=>{
   const th=e.target.closest('[data-th]'); if(th){ THEME=th.dataset.th; render(); return; }
@@ -977,7 +992,7 @@ document.getElementById('panel').addEventListener('click',e=>{
   const s=e.target.closest('[data-s]'); if(s){ const i=+s.dataset.s; STORY[i][1](); S.step=i; render(false); return; }
   const f=e.target.closest('[data-f]'); if(f){ FI[+f.dataset.f](); S.step=null; render(false); }
 });
-/* ---------- watch it play: a tour that narrates, then really taps and scrolls the prototype ---------- */
+/* ---------- watch it play: narrated tour with tooltips anchored to the action ---------- */
 let PTAB=/play/.test(location.search)||!location.hash?'watch':'explore';
 const TOUR={on:false,i:0,run:0,started:false,done:false};
 const tsleep=ms=>new Promise((ok,no)=>{ const r=TOUR.run; setTimeout(()=>TOUR.run===r&&TOUR.on?ok():no('stop'),ms); });
@@ -989,80 +1004,135 @@ let tapEl=null;
 const tapDot=()=>{ if(!tapEl){ tapEl=document.createElement('div'); tapEl.className='tapdot'; document.body.appendChild(tapEl); } return tapEl; };
 function glide(to,ms=900){ return new Promise((ok,no)=>{ const b=bodyEl(); if(!b) return ok(); const from=b.scrollTop; to=Math.max(0,Math.min(b.scrollHeight-b.clientHeight,to)); const t0=performance.now(), r=TOUR.run;
   const step=now=>{ if(TOUR.run!==r||!TOUR.on) return no('stop'); const k=Math.min(1,(now-t0)/ms), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; const bb=bodyEl(); if(bb) bb.scrollTop=from+(to-from)*e; k<1?requestAnimationFrame(step):ok(); }; requestAnimationFrame(step); }); }
-async function reveal(el){ const b=bodyEl(); if(!b||!b.contains(el)) return; const br=b.getBoundingClientRect(), er=el.getBoundingClientRect(); if(er.top<br.top+30||er.bottom>br.bottom-120) await glide(posIn(el)-b.clientHeight*.35,650); }
+async function reveal(el){ const b=bodyEl(); if(!b||!b.contains(el)) return; const br=b.getBoundingClientRect(), er=el.getBoundingClientRect(); if(er.top<br.top+30||er.bottom>br.bottom-120) await glide(posIn(el)-b.clientHeight*.35,750); }
 async function tap(sel){ let el=qs(sel); if(!el) throw 'missing '+sel; await reveal(el); el=qs(sel); if(!el) throw 'missing '+sel;
-  const r=el.getBoundingClientRect(), d=tapDot(); d.style.left=(r.left+r.width/2)+'px'; d.style.top=(r.top+r.height/2)+'px'; d.classList.add('on'); await tsleep(560);
-  d.classList.remove('press'); void d.offsetWidth; d.classList.add('press'); el.click(); await tsleep(260); d.classList.remove('on'); }
-async function typeInto(key,txt){ S[key]=''; render(); for(const ch of txt){ await tsleep(150); S[key]+=ch; render(); } }
+  const r=el.getBoundingClientRect(), d=tapDot(); d.style.left=(r.left+r.width/2)+'px'; d.style.top=(r.top+r.height/2)+'px'; d.classList.add('on'); await tsleep(620);
+  d.classList.remove('press'); void d.offsetWidth; d.classList.add('press'); el.click(); await tsleep(320); d.classList.remove('on'); }
+async function typeInto(key,txt){ S[key]=''; render(); for(const ch of txt){ await tsleep(160); S[key]+=ch; render(); } }
 const AT=o=>reset(Object.assign({},AFTER,o));
+
+/* tooltip anchored next to the phone, arrow aligned with the live action */
+function tipHTML(b){ const i=Math.min(TOUR.i,BEATS.length-1); const us=b.us?b.us.replace(/^(As [^,:]+[,:])/,'<b>$1</b>'):'';
+  return `<div class="ch"><span>${b.ch||'Watch it play'}</span><span class="k">${i+1} / ${BEATS.length}</span></div><div class="nr">${b.ln}</div>${us?`<div class="us">${us}</div>`:''}<div class="ac"><i></i>Tap the phone to take over</div>`; }
+function showTip(getEl,beat){ const tip=document.getElementById('tip'); if(!tip) return; tip.innerHTML=tipHTML(beat); positionTip(getEl); tip.classList.add('on'); }
+function positionTip(getEl){ const tip=document.getElementById('tip'); if(!tip) return;
+  const phone=document.querySelector('.phone'); if(!phone) return;
+  const pr=phone.getBoundingClientRect();
+  const el=typeof getEl==='function'?getEl():getEl;
+  const tw=300,pad=22,th=tip.offsetHeight||140; let side,left;
+  if(innerWidth-pr.right>=tw+pad){ side='right'; left=pr.right+pad; }
+  else if(pr.left>=tw+pad){ side='left'; left=pr.left-tw-pad; }
+  else { side='below'; left=Math.max(16,Math.min(innerWidth-tw-16,pr.left+pr.width/2-tw/2)); }
+  let top; if(el){ const er=el.getBoundingClientRect(); const y=er.top+er.height/2; top=Math.max(pr.top+10,Math.min(pr.bottom-th-10,y-22)); } else { top=pr.top+40; }
+  if(side==='below') top=pr.bottom+16;
+  tip.style.left=left+'px'; tip.style.top=top+'px'; tip.className='tip on '+side; }
+function hideTip(){ const t=document.getElementById('tip'); if(t) t.classList.remove('on'); }
+const TIP={getEl:null}; let tipRaf=null;
+function tipLoop(){ if(!TOUR.on){ tipRaf=null; return; } if(TIP.getEl) positionTip(TIP.getEl); tipRaf=requestAnimationFrame(tipLoop); }
+function readMs(b){ const n=(b.ln||'').length+(b.us?b.us.length*0.8:0); return Math.max(3200,Math.min(5800,n*58)); }
+
 const BEATS=[
- {ch:'Meet Nora',ln:'Meet Nora. She saves workouts and recipes from reels to try later.',ac:"Scrolling the feed to Tara's reel",
-  set:()=>{ STORY[0][1](); S.step=0; },
-  go:async()=>{ await tsleep(700); const p=qs('#post-p1'); await glide(posIn(p)-12,1500); S.focusPost='p1'; }},
- {ch:'Meet Nora',ln:"Tara's caption says it plainly: comment GUIDE and I'll DM it to you.",ac:'Opening the comments',
+ // 1
+ {ch:'The ask',ln:'Reel-to-DM is the standard creator move. Nora types GUIDE to grab the workout plan.',
+  us:'As Nora: grab the plan without leaving the reel.',
+  aim:()=>qs('#post-p1 [data-a=comments]'),
   set:()=>{ STORY[0][1](); S.focusPost='p1'; S.step=0; },
-  go:async()=>{ await tap('#post-p1 [data-a=comments]'); S.step=1; await tsleep(900); }},
- {ch:'Meet Nora',ln:'One word. She wants the plan, so she types it.',ac:'Typing GUIDE and posting the comment',
-  set:()=>{ STORY[0][1](); S.focusPost='p1'; S.comments=true; S.step=1; },
-  go:async()=>{ S.autotype=null; await typeInto('draft','GUIDE'); await tsleep(350); await tap('[data-a=post]'); }},
- {ch:'Meet Nora',ln:"Seconds later, a reply and a red dot on DMs. It feels personal. It's an automation.",ac:'Waiting for the automation, then opening Messages',
-  set:()=>{ STORY[2][1](); S.step=2; },
-  go:async()=>{ S.step=2; await tsleep(3900); S.dmIn=true; render(); await tsleep(400); await tap('.tabbar [data-v=inbox]'); S.step=4; }},
- {ch:'Getting the link',ln:'The DM lands in Requests, not in her inbox.',ac:'Opening Requests',
-  set:()=>{ STORY[4][1](); S.step=4; },
-  go:async()=>{ await tsleep(800); await tap('[data-a=requests]'); S.step=5; await tsleep(700); }},
- {ch:'Getting the link',ln:'Accept. Tap a button. Wait. Three steps for one link, and she has it. For now.',ac:'Accepting the request and asking for access',
-  set:()=>{ STORY[5][1](); S.step=5; },
-  go:async()=>{ await tap('[data-a=accept]'); S.step=6; await tsleep(1000); await tap('[data-a=cb][data-v=access]'); await tsleep(2200); S.step=7; }},
- {ch:'Weeks later',ln:'A few weeks and fourteen creators later.',ac:'Jumping ahead a few weeks',
-  set:()=>{ STORY[8][1](); S.step=8; },
-  go:async()=>{ STORY[8][1](); S.step=8; render(false); await tsleep(1700); }},
- {ch:'Weeks later',ln:'Emily asked about Saturday. Her chat is 18th, under 14 creator threads Nora barely remembers.',us:"As Nora, I want my friends' chats to stay on top, so a creator's follow-up never buries a real conversation.",ac:"Scrolling down to Emily's message",
+  go:async()=>{ await tap('#post-p1 [data-a=comments]'); S.step=1; await tsleep(900);
+    await typeInto('draft','GUIDE'); await tsleep(400); await tap('[data-a=post]'); S.step=2; await tsleep(3200); S.dmIn=true; render(); await tsleep(400); }},
+ // 2
+ {ch:'The DM',ln:'It arrives as a request, not a message. Three steps before she sees the link.',
+  aim:()=>qs('.tabbar [data-v=inbox]'),
+  set:()=>{ STORY[3][1](); S.step=3; },
+  go:async()=>{ await tap('.tabbar [data-v=inbox]'); S.step=4; await tsleep(1300);
+    await tap('[data-a=requests]'); S.step=5; await tsleep(1400);
+    await tap('[data-a=accept]'); S.step=6; await tsleep(1300);
+    await tap('[data-a=cb][data-v=access]'); await tsleep(2800); S.step=7; }},
+ // 3
+ {ch:'Three weeks on',ln:"Emily's chat is 18th, under 14 creator threads Nora can't place. Discovery surfaced strangers; the inbox absorbed the cost.",
+  us:"As Nora: friends on top, not strangers I don't recognize.",
+  aim:()=>qs('[data-id=emily]')||qs('#body'),
   set:()=>{ STORY[8][1](); S.step=9; },
-  go:async()=>{ S.step=9; const e=qs('[data-id=emily]'); await glide(posIn(e)-bodyEl().clientHeight*.4,2000); S.flash='emily'; render(); await tsleep(2600); S.flash=null; }},
- {ch:'Weeks later',ln:"She tries search. \"pasta\" finds nothing, because search knows names, not reels.",ac:'Searching Messages for "pasta"',
+  go:async()=>{ const e=qs('[data-id=emily]'); if(e) await glide(posIn(e)-bodyEl().clientHeight*.35,2100); S.flash='emily'; render(); await tsleep(3000); S.flash=null; render(); }},
+ // 4
+ {ch:'Search misses',ln:'Search matches handles. She remembers the reel, not the sender. "pasta" finds nothing.',
+  aim:()=>qs('[data-a=msopen]')||qs('.search'),
   set:()=>{ STORY[8][1](); S.step=10; },
-  go:async()=>{ S.step=10; await glide(0,700); await tap('[data-a=msopen]'); await typeInto('mq','pasta'); await tsleep(2000); await tap('[data-a=msclose]'); }},
- {ch:'Weeks later',ln:"The plan is in Tara's thread, above \"Last call on 30% off.\" Every follow-up bumped it back up.",ac:"Opening Tara's chat and scrolling up to the link",
+  go:async()=>{ await glide(0,800); await tap('[data-a=msopen]'); await typeInto('mq','pasta'); await tsleep(2800); await tap('[data-a=msclose]'); }},
+ // 5
+ {ch:'The link is buried',ln:'In Tara\'s thread the plan sits above "Last call on 30% off." Every promo bump pushed it back up.',
+  aim:()=>qs('[data-id=fitwithtara]'),
   set:()=>{ STORY[8][1](); S.step=11; },
-  go:async()=>{ S.step=11; await tap('[data-a=chat][data-v=fitwithtara]'); await tsleep(1000); const m=[...document.querySelectorAll('#screen .b')].find(x=>/glute plan/i.test(x.textContent)); if(m) await glide(posIn(m)-90,1800); await tsleep(2000); }},
- {ch:'With Drops',ln:'Same messages with Drops on. Nothing deleted. Friends move up, so Emily is 4th instead of 18th.',ac:'Turning on Drops',
+  go:async()=>{ await tap('[data-a=chat][data-v=fitwithtara]'); await tsleep(1400);
+    const m=[...document.querySelectorAll('#screen .b')].find(x=>/glute plan/i.test(x.textContent));
+    if(m) await glide(posIn(m)-90,2000); await tsleep(3000); }},
+ // 6
+ {ch:'With Drops',ln:'Automated DMs fold into one row. Nothing is deleted. Emily moves from 18th to 4th.',
+  aim:()=>qs('[data-id=emily]')||qs('.float'),
   set:()=>{ AT({stack:['inbox']}); S.step=12; },
-  go:async()=>{ AT({stack:['inbox']}); S.step=12; S.flash='emily'; render(false); await tsleep(2600); S.flash=null; render(); }},
- {ch:'With Drops',ln:'Creator threads fold into one Drops bar. Inside, what she asked for shows up as the reels she remembers.',us:'As Nora, I want to see what I asked for, not who sent it, so I can spot it in a second.',ac:'Opening Drops and scrolling through',
+  go:async()=>{ S.flash='emily'; render(); await tsleep(3000); S.flash=null; render(); await tsleep(600); }},
+ // 7
+ {ch:'Resources as reels',ln:'Recognition over recall. The thumbnail does the remembering, not the handle.',
+  us:'As Nora: spot what I asked for by its reel, not by @whoever.',
+  aim:()=>qs('.float'),
   set:()=>{ AT({stack:['inbox']}); S.step=12; },
-  go:async()=>{ await tap('[data-a=go][data-v=stuff]'); S.step=13; await tsleep(1100); await glide(99999,3000); await tsleep(600); await glide(0,1300); }},
- {ch:'With Drops',ln:"Some creators want a follow first. Those wait in one place, with the creator's own buttons.",ac:'Opening "Waiting on you"',
+  go:async()=>{ await tap('[data-a=go][data-v=stuff]'); S.step=13; await tsleep(1500); await glide(99999,2800); await tsleep(500); await glide(0,1500); }},
+ // 8
+ {ch:'Waiting on you',ln:"\"Follow me first\" items wait in one place. The creator's own buttons stay. The gate still gates.",
+  aim:()=>qs('[data-a=waiting]'),
   set:()=>{ AT({stack:['inbox','stuff']}); S.step=13; },
-  go:async()=>{ await tap('[data-a=waiting]'); await tsleep(2800); await tap('[data-a=waiting]'); }},
- {ch:'With Drops',ln:'One tap shows what Tara promised, the link, and a way back to the chat.',ac:'Opening the 4-week glute plan',
+  go:async()=>{ await tap('[data-a=waiting]'); await tsleep(3000); await tap('[data-a=waiting]'); }},
+ // 9
+ {ch:'Resource card',ln:'What the creator promised, the link the system picked up, and a path back to the thread.',
+  aim:()=>qs('[data-a=card][data-v=r6]'),
   set:()=>{ AT({stack:['inbox','stuff']}); S.step=13; },
-  go:async()=>{ await tap('[data-a=card][data-v=r6]'); S.step=14; await tsleep(2800); }},
- {ch:'With Drops',ln:"The original thread is still there, link highlighted. Tara's flow keeps working.",us:'As Tara, a creator, I want my DM flow to keep working, so my follow check and my replies still count.',ac:'Going to the chat',
+  go:async()=>{ await tap('[data-a=card][data-v=r6]'); S.step=14; await tsleep(3400); }},
+ // 10
+ {ch:'Open stays open',ln:"The original thread is intact. Creators keep their follow-check, replies, and DM counts.",
+  us:"As Tara (creator): my funnel keeps running. Nothing is hidden for good.",
+  aim:()=>qs('[data-a=gochat]'),
   set:()=>{ AT({stack:['inbox','stuff'],sheet:'r6'}); S.step=14; },
-  go:async()=>{ await tap('[data-a=gochat]'); S.step=15; await tsleep(2800); }},
- {ch:'With Drops',ln:'"That pasta thing." That\'s how people remember, so that\'s how Drops searches.',us:'As Nora, I want to search the way I remember, so vague words still find the link.',ac:'Searching Drops for "that pasta thing"',
+  go:async()=>{ await tap('[data-a=gochat]'); S.step=15; await tsleep(3200); }},
+ // 11
+ {ch:'Search by reel',ln:'Same word, different index. Drops searches what the reel was about, not the sender.',
+  aim:()=>qs('[data-a=sopen]')||qs('.search'),
   set:()=>{ AT({stack:['inbox','stuff']}); S.step=13; },
-  go:async()=>{ if(cur().startsWith('chat:')) await tap('[data-a=back]'); await tsleep(500); await tap('[data-a=sopen]'); await typeInto('query','that pasta thing'); S.step=16; await tsleep(2600); }},
- {ch:'Your turn',ln:"That's Drops. Tap anything on the phone, or pick a screen under Explore screens.",ac:"Done. You're driving now",
+  go:async()=>{ if(cur().startsWith('chat:')) await tap('[data-a=back]'); await tsleep(500);
+    await tap('[data-a=sopen]'); await typeInto('query','pasta'); S.step=16; await tsleep(3400); }},
+ // 12
+ {ch:'Your turn',ln:"That's Drops. Tap anything on the phone, or pick a screen from Explore.",
+  aim:()=>qs('.tabbar'),
   set:()=>{ AT({stack:['inbox','stuff']}); S.step=13; },
-  go:async()=>{ await tsleep(300); }}
+  go:async()=>{ await tsleep(1000); }}
 ];
-function watchTab(){ const i=Math.min(TOUR.i,BEATS.length-1), b=BEATS[i], pct=Math.round((TOUR.done?1:i/BEATS.length)*100);
-  const us=b.us?b.us.replace(/^(As [^,]+,)/,'<b>$1</b>'):'';
-  const status=TOUR.on?b.ac+'…':!TOUR.started?'Press play. It takes about two minutes.':TOUR.done?'Finished':'Paused. Tap Resume or keep exploring.';
-  return `<div class="tw"><p class="lead">The demo runs on its own and says what it's doing at each step. Tap anything on the phone to take over. Every step works by hand too.</p>
-  <button class="tplay ${TOUR.on?'pause':''}" data-tour="toggle">${TOUR.on?'Pause':TOUR.done?'Play again':TOUR.started?'Resume':'Play the demo'}</button>
-  <div class="tnow"><div class="ch">${b.ch} · ${i+1} of ${BEATS.length}</div><div class="ln">${b.ln}</div>${us?`<div class="us">${us}</div>`:''}<div class="ac ${TOUR.on?'':'idle'}"><i></i>${status}</div><div class="tbar"><i style="width:${pct}%"></i></div></div>
-  <div class="tlist">${BEATS.map((x,k)=>`<button data-tour="${k}" class="${k===i&&TOUR.started?'cur':k<i||TOUR.done?'done':''}"><b>${k+1}</b>${x.ac}</button>`).join('')}</div>
+
+function watchTab(){ const i=Math.min(TOUR.i,BEATS.length-1), pct=Math.round((TOUR.done?1:i/BEATS.length)*100);
+  const label=TOUR.on?'Pause':TOUR.done?'Play again':TOUR.started?'Resume':'Play the tour';
+  const status=TOUR.on?'Playing. Narration sits next to the action.':!TOUR.started?'90 seconds, with narration. Tap the phone any time to explore.':TOUR.done?'Finished. Tap the phone to explore.':'Paused. Resume or take over.';
+  return `<div class="tw"><p class="lead">A narrated walkthrough. Tooltips appear next to each action on the phone. Tap the phone to take over.</p>
+  <button class="tplay ${TOUR.on?'pause':''}" data-tour="toggle">${label}</button>
+  <div class="tnow"><div class="ch">${i+1} / ${BEATS.length} · ${BEATS[i].ch||''}</div><div class="ac ${TOUR.on?'':'idle'}"><i></i>${status}</div><div class="tbar"><i style="width:${pct}%"></i></div></div>
+  <div class="tlist">${BEATS.map((x,k)=>`<button data-tour="${k}" class="${k===i&&TOUR.started?'cur':k<i||TOUR.done?'done':''}"><b>${k+1}</b>${x.ch||x.ln.slice(0,38)}</button>`).join('')}</div>
   <p class="foot">Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p></div>`; }
+
 async function runTour(from){ TOUR.run++; const r=TOUR.run; TOUR.on=true; TOUR.started=true; TOUR.done=false; document.body.classList.add('touring'); document.body.classList.remove('menu-open');
-  TOUR.i=from; BEATS[from].set(); render(false);
-  try{ for(;TOUR.i<BEATS.length;TOUR.i++){ panel(); await BEATS[TOUR.i].go(); if(TOUR.run!==r) return; if(TOUR.i<BEATS.length-1) await tsleep(1000); }
-    TOUR.i=BEATS.length-1; TOUR.done=true; TOUR.on=false; }
+  TOUR.i=from; BEATS[from].set(); render(false); await tsleep(250);
+  if(!tipRaf) tipLoop();
+  try{
+    for(;TOUR.i<BEATS.length;TOUR.i++){
+      const b=BEATS[TOUR.i]; if(TOUR.i!==from){ b.set(); render(false); await tsleep(380); }
+      panel();
+      TIP.getEl=b.aim||null; showTip(b.aim,b);
+      await tsleep(readMs(b));
+      await b.go();
+      if(TOUR.run!==r) return;
+      if(TOUR.i<BEATS.length-1){ hideTip(); await tsleep(900); }
+    }
+    TOUR.i=BEATS.length-1; TOUR.done=true; TOUR.on=false;
+    showTip(BEATS[TOUR.i].aim,BEATS[TOUR.i]); await tsleep(2800); hideTip();
+  }
   catch(e){ if(e!=='stop'){ console.warn('tour stopped:',e); TOUR.on=false; } }
-  if(TOUR.run===r){ document.body.classList.remove('touring'); tapDot().classList.remove('on'); panel(); } }
-function pauseTour(msg){ if(!TOUR.on) return; TOUR.on=false; TOUR.run++; document.body.classList.remove('touring'); tapDot().classList.remove('on'); if(msg) toast(msg); panel(); }
+  if(TOUR.run===r){ document.body.classList.remove('touring'); tapDot().classList.remove('on'); hideTip(); panel(); } }
+function pauseTour(msg){ if(!TOUR.on) return; TOUR.on=false; TOUR.run++; document.body.classList.remove('touring'); tapDot().classList.remove('on'); hideTip(); if(msg) toast(msg); panel(); }
 function toggleTour(){ if(TOUR.on) pauseTour(); else runTour(TOUR.done||!TOUR.started?0:TOUR.i); }
 scr.addEventListener('pointerdown',e=>{ if(TOUR.on&&e.isTrusted) pauseTour("Paused. You're driving now."); },true);
 document.getElementById('panel').addEventListener('click',e=>{
@@ -1071,6 +1141,8 @@ document.getElementById('panel').addEventListener('click',e=>{
   if(TOUR.on&&e.target.closest('[data-s],[data-n],[data-f],[data-m],[data-th]')) pauseTour();
 },true);
 document.getElementById('mbar').addEventListener('click',e=>{ const b=e.target.closest('[data-mm]'); if(!b) return; if(b.dataset.mm==='watch') toggleTour(); else if(TOUR.on&&b.dataset.mm==='next') pauseTour(); },true);
+addEventListener('resize',()=>{ if(TOUR.on&&TIP.getEl) positionTip(TIP.getEl); });
+
 function fit(){ const el=document.getElementById('scaler');
   if(matchMedia('(max-width:820px)').matches){ const s=Math.min(1,(innerHeight-28-56)/874,innerWidth/402); el.style.transform=`scale(${s})`; el.style.margin=`${(874*s-874)/2}px ${(402*s-402)/2}px`; }
   else { const s=Math.min(1,(innerHeight-24)/894,(innerWidth-310-24)/422); el.style.transform=`scale(${s})`; el.style.margin=`${(894*s-894)/2}px ${(422*s-422)/2}px`; } }
