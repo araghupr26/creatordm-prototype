@@ -735,14 +735,30 @@ function art0(kind){
 }
 function feed(){
   const cc=S.commented?(S.replied?'314':'313'):'312';
-  const posts=POSTS.map(p=>{ const isP1=p.id==='p1'; const cm=isP1?cc:p.com; return `<div class="post" id="post-${p.id}"><div class="ph">${av(p.by,p.c,34,p.creator)}<div style="flex:1"><div class="nm">${p.by}</div><div class="sb">${p.sub}</div></div>${ic('more',20,'var(--tx)')}</div>${art(p.kind,p.type)}
-  <div class="acts"><button>${ic('heart',26,'var(--tx)')}${p.likes}</button><button data-a="${isP1?'comments':'noop'}">${ic('comment',26,'var(--tx)')}${cm}</button><button>${ic('send',26,'var(--tx)')}${p.shr}</button><span class="bm">${ic('bookmark',26,'var(--tx)')}</span></div>
-  <div class="cap"><b>${p.by}</b> ${p.cap}</div><div class="dim" data-a="${isP1?'comments':'noop'}" style="cursor:pointer">View all ${cm} comments</div><div class="dim" style="font-size:12px;padding-bottom:18px">${p.time}</div></div>`; }).join('');
+  const posts=POSTS.map(p=>{ const isP1=p.id==='p1'; const mc=(S.myc&&S.myc[p.id]||[]).length; const cm=isP1?cc:(mc?(+p.com.replace(/,/g,'')+mc).toLocaleString('en-US'):p.com); return `<div class="post" id="post-${p.id}"><div class="ph">${av(p.by,p.c,34,p.creator)}<div style="flex:1"><div class="nm">${p.by}</div><div class="sb">${p.sub}</div></div>${ic('more',20,'var(--tx)')}</div>${art(p.kind,p.type)}
+  <div class="acts"><button>${ic('heart',26,'var(--tx)')}${p.likes}</button><button data-a="comments" data-v="${p.id}">${ic('comment',26,'var(--tx)')}${cm}</button><button>${ic('send',26,'var(--tx)')}${p.shr}</button><span class="bm">${ic('bookmark',26,'var(--tx)')}</span></div>
+  <div class="cap"><b>${p.by}</b> ${p.cap}</div><div class="dim" data-a="comments" data-v="${p.id}" style="cursor:pointer">View all ${cm} comments</div><div class="dim" style="font-size:12px;padding-bottom:18px">${p.time}</div></div>`; }).join('');
   const stories=[['Your story','teal',0],['jake','indigo',1],['olivia','coral',1],['fitwithtara','coral',1],['tyler','navy',1],['sophia','purple','seen'],['15minkitchen','orange',1],['ashley','teal','seen'],['brandon','green','seen'],['emily','coral',1],['ethan','navy','seen']].map(([n,c,r])=>`<div class="st"><div style="position:relative">${av(n,c,64,r)}${r===0?`<span class="plus">${ic('plus',12,'#fff')}</span>`:''}</div><span>${n.length>10?n.slice(0,9)+'…':n}</span></div>`).join('');
   return `<div class="col">${status()}<div class="fh">${ic('plus',26,'var(--tx)')}<div class="c">For you ${ic('down',16,'var(--tx)')}</div><div style="position:relative">${ic('heart',26,'var(--tx)')}<span style="position:absolute;top:0;right:0;width:8px;height:8px;border-radius:50%;background:var(--red)"></span></div></div>
   <div class="body nopad" id="body"><div class="stories">${stories}</div>${posts}</div></div>${tabbar('home')}`;
 }
-function commentsSheet(){
+/* friends' posts and other creators' posts take ordinary comments: no keyword, no DM, nothing for Hauls */
+const ORGANIC={u1:[['olivia','coral','rematch next week 😤'],['tyler','navy','who won though']],
+ u2:[['runner_kat','teal','are these good for wide feet?'],['tyler','navy','the grey ones 👀']],
+ u3:[['sophia','purple','so pretty!!'],['jake','indigo','jealous']],
+ u4:[['emily','coral','BISCUIT 😍'],['ashley','teal','need to meet him asap']],
+ p3:[['jess.cooks','green','made this last night, so good'],['brandon','green','saving this']],
+ u5:[['jake','indigo','respect the early alarm'],['emily','coral','how far??']],
+ u6:[['olivia','coral','this is so real 😭'],['brandon','green','same, I can never find them']]};
+function organicSheet(id){ const p=POSTS.find(x=>x.id===id)||POSTS[0]; const mine=(S.myc&&S.myc[id]||[]);
+  const ok=S.draft.trim().length>0;
+  return `<div class="scrim" data-a="close"></div><div class="sheet cm"><div class="hd"></div><div class="ttl">Comments</div>
+  <div class="list"><div class="cmt">${av(p.by,p.c,36,p.creator)}<div><div class="u"><b>${p.by}</b>${p.time.replace(' ago','').replace(' hours','h').replace(' day','d').replace(' days','d')}</div><div class="t">${p.cap}</div></div></div>
+  ${mine.map(t=>`<div class="cmt">${av('you','teal',36)}<div><div class="u"><b>you</b>now</div><div class="t">${t.replace(/</g,'&lt;')}</div></div></div>`).join('')}
+  ${(ORGANIC[id]||[]).map(([u,c,t])=>`<div class="cmt">${av(u,c,36)}<div><div class="u"><b>${u}</b>1h</div><div class="t">${t}</div></div><span class="lk2">${ic('heart',16,'var(--tx2)')}</span></div>`).join('')}</div>
+  <div class="emo">${['❤️','🙌','🔥','👏','😍','😂'].map(e=>`<button class="e" data-a="emoji" data-v="${e}" aria-label="Add ${e}">${e}</button>`).join('')}</div>
+  <div class="inp">${av('you','teal',36)}<input id="cin" placeholder="Add a comment for ${p.by}..." value="${S.draft.replace(/"/g,'&quot;')}"><button class="post ${ok?'':'off'}" data-a="post">Post</button></div></div>`; }
+function commentsSheet(){ if(S.cpost&&S.cpost!=='p1') return organicSheet(S.cpost);
   const mine=S.commented?`<div class="cmt">${av('you','teal',36)}<div><div class="u"><b>you</b>now</div><div class="t">${S.postedText}</div></div></div>${S.replied?`<div class="cmt rep">${av('fitwithtara','coral',26,true)}<div><div class="u"><b>fitwithtara</b><span class="au">Creator</span> now</div><div class="t">${VAR.reply[1]}</div></div></div>`:''}`:'';
   const others=COMMENTS.map(c=>`<div class="cmt">${av(c.u,c.c,36)}<div><div class="u"><b>${c.u}</b>${c.time}</div><div class="t">${c.t}</div></div><span class="lk2">${ic('heart',16,'var(--tx2)')}</span></div>${c.rep>=0?`<div class="cmt rep">${av('fitwithtara','coral',26,true)}<div><div class="u"><b>fitwithtara</b><span class="au">Creator</span> ${c.time}</div><div class="t">${VAR.reply[c.rep]}</div></div></div>`:''}`).join('');
   const ok=S.draft.trim().length>0;
@@ -895,12 +911,13 @@ scr.addEventListener('click',e=>{
   else if(a==='tab'){ if(v==='home') S.stack=['feed']; else if(v==='inbox') S.stack=['inbox']; else toast('Not part of this prototype'); S.notif=null; S.sheet=null; S.comments=false; S.searchMode=false; S.msearch=false; }
   else if(a==='back'){ if(S.stack.length>1) S.stack.pop(); S.hl=false; S.hlId=null; }
   else if(a==='chat'){ S.stack.push('chat:'+v); S.hl=false; S.hlId=null; if(v==='fitwithtara'){ S.openedFit=true; if(!S.msgs.length) S.msgs=T3(); } }
-  else if(a==='comments'){ S.comments=true; S.notif=null; }
+  else if(a==='comments'){ S.comments=true; S.cpost=v||'p1'; S.notif=null; }
   else if(a==='emoji'){ S.draft+=v; render(false); const i=document.getElementById('cin'); if(i){i.focus();i.setSelectionRange(S.draft.length,S.draft.length);} return; }
   else if(a==='fill'){ S.draft=v; render(false); const i=document.getElementById('cin'); if(i){i.focus();i.setSelectionRange(v.length,v.length);} return; }
+  else if(a==='post'&&S.cpost&&S.cpost!=='p1'){ if(!S.draft.trim()) return; S.myc=S.myc||{}; (S.myc[S.cpost]=S.myc[S.cpost]||[]).push(S.draft.trim()); S.draft=''; }
   else if(a==='post'){ if(!S.draft.trim()) return; S.postedText=S.draft.trim(); const hit=/guide/i.test(S.postedText); S.commented=true; S.draft='';
     if(hit){ S.msgs=T0(); later(()=>{S.replied=true;render();},900); later(()=>{S.notif='reply';render();},1800); later(()=>{S.dmIn=true;render();},3400); } else toast('Posted'); }
-  else if(a==='opennotif'){ S.notif=null; S.comments=true; }
+  else if(a==='opennotif'){ S.notif=null; S.comments=true; S.cpost='p1'; }
   else if(a==='seepost') S.stack=['feed'];
   else if(a==='follow-t') toggleFollow(v);
   else if(a==='cb'){ threadAction(v); return; }
