@@ -120,6 +120,17 @@ li b{font-weight:700}
 .lanes.three{grid-template-columns:repeat(3,1fr)}
 .ln .lv{font-family:var(--mono,ui-monospace,monospace);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
 
+/* Persona card */
+.persona{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px;padding:20px;background:var(--bg);border:1px solid var(--line);border-radius:16px}
+.persona .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.persona .info{flex:1;min-width:0}
+.persona .pname{font-size:18px;font-weight:800;margin-bottom:2px}
+.persona .page{font-size:13px;color:var(--mute)}
+.persona .pbio{font-size:14px;color:var(--mute);line-height:1.5;margin-top:8px}
+.persona .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.persona .tag{font-size:11.5px;padding:4px 10px;border-radius:8px;background:var(--acc-soft);color:var(--acc);font-weight:600}
+@media (max-width:600px){.persona{flex-direction:column;align-items:center;text-align:center}.persona .tags{justify-content:center}}
+
 /* Snapshot evidence cards */
 .snaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .snap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
@@ -249,6 +260,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <section class="slide">
   <div class="n">Why it's hard</div>
   <h2>Nora can't tell @glowbymia from @glowwithkayla.</h2>
+  <div class="persona">
+    <img class="avatar" src="nora.webp" alt="Nora">
+    <div class="info">
+      <div class="pname">Nora</div>
+      <div class="page">28 · AI grad student · New York</div>
+      <div class="pbio">Loves the city, food, art, history, fashion. Has two dogs and a very happening social life with friends from different states and countries. Posts frequently but is a relatively private person.</div>
+      <div class="tags"><span class="tag">Reels daily</span><span class="tag">Saves recipes</span><span class="tag">Comments keywords</span><span class="tag">Loses the link</span></div>
+    </div>
+  </div>
   <div class="tiles">
     <div class="tl"><h3>Strangers, not follows</h3><p>Reels surface creators she doesn't follow. Their handles mean nothing to her.</p></div>
     <div class="tl"><h3>The reel is invisible</h3><p>Neither the handle nor the link says if it was hair, skin or makeup.</p></div>
@@ -339,8 +359,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <section class="slide">
   <div class="n">The user</div>
-  <h2>Nora, 28.</h2>
-  <p>Comments GUIDE for a fermentation kit. Three weeks later she can't find the kit, or her friend.</p>
+  <h2>Comments GUIDE for a fermentation kit.</h2>
+  <p>Three weeks later she can't find the kit, or her friend.</p>
   <div class="lanes">
     <div class="ln"><h3>What she wants</h3><ul>
       <li>Friends where they were before</li>
