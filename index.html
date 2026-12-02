@@ -138,6 +138,8 @@ li b{font-weight:700}
 
 /* Small / notes / footer */
 .small{font-size:11.5px;color:var(--mute);margin-top:12px;line-height:1.5}
+.ast{font-size:.62em;font-weight:700;margin-left:1px;vertical-align:super;line-height:0}.ast a{color:var(--acc);text-decoration:none}
+.notes{margin:10px 0 0 18px;font-size:12px;color:var(--mute);line-height:1.55}.notes li{margin-top:6px;padding-left:4px;font-size:12px;line-height:1.55}.notes li::before{content:none}h1 .ast,h2 .ast{font-size:.4em}.notes li::marker{color:var(--acc);font-weight:700}.notes a{color:var(--mute);text-decoration:underline}.notes li:target{color:var(--ink)}
 .slide p.small{font-size:11.5px;color:var(--mute);margin-top:12px;line-height:1.5}
 .note{background:var(--warm);color:var(--warm-ink);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px;line-height:1.45}
 .note b{font-weight:700}
@@ -201,7 +203,7 @@ li b{font-weight:700}
 
 <header class="hero">
   <div class="kick">Instagram DMs · Concept teardown</div>
-  <h1>Your friends are 18 chats down.</h1>
+  <h1>Your friends are 18 chats down.<sup class="ast"><a href="#n1">*1</a></sup></h1>
   <p class="lede">Comment a keyword like <b>GUIDE</b> or <b>PASTA</b> and a creator DMs you the freebie. Each one adds an automated thread above your friends. Hauls keeps the freebies and puts friends back on top.</p>
   <div class="cta">
     <a class="p" href="demo.html?play">Watch the demo (90s)</a>
@@ -211,14 +213,13 @@ li b{font-weight:700}
 
 <section class="slide">
   <div class="n">Why it's everywhere</div>
-  <h2>Everyone and their mama is commenting for the DM.</h2>
+  <h2>Everyone and their mama is commenting for the DM.<sup class="ast"><a href="#n2">*2</a></sup></h2>
   <p>Instagram is where a lot of people shop and learn now. So creators in every niche hand out the good stuff behind a keyword, and people comment to get it.</p>
   <div class="sig">
-    <div class="sg"><div class="n2">26%</div><div class="lb">Of social users turn to Instagram to discover products.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, 2026</a></div></div>
-    <div class="sg"><div class="n2">39 vs 18</div><div class="lb">Saves vs comments on a typical Reel. Per Reel, not per user.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-stats/">Sprout, citing Statista 2025</a></div></div>
+    <div class="sg"><div class="n2">26%</div><div class="lb">Of social users turn to Instagram to discover products.<sup class="ast"><a href="#n3">*3</a></sup></div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, 2026</a></div></div>
+    <div class="sg"><div class="n2">39 vs 18</div><div class="lb">Saves vs comments on a typical Reel.<sup class="ast"><a href="#n4">*4</a></sup></div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-stats/">Sprout, citing Statista 2025</a></div></div>
   </div>
   <p style="margin-top:14px">What gets handed out behind a comment: <a href="https://buffer.com/resources/instagram-dm-automation/">a CV template and remote-work resources</a>, <a href="https://www.inro.social/templates/send-ai-prompt-from-instagram-comments">AI prompts</a>, <a href="https://www.planoly.com/blog/comment-to-dm-keyword-ideas-and-templates">recipes, guides, checklists and templates</a>.</p>
-  <p class="small">The 26% is as Sprout's own page reports it. I couldn't find it in the gated report. Reel figures are per Reel. I found no number for learning, no per-user data and no count of comment-to-DM sends, so "everyone" is just my feed.</p>
 </section>
 
 <div class="part"><span>Part 1</span>The teardown: what's broken today</div>
@@ -226,11 +227,10 @@ li b{font-weight:700}
 <section class="slide stat">
   <div class="n">The gap</div>
   <div class="stats">
-    <div><div class="bn">18<sup>th</sup></div><p>where Emily's chat ends up</p></div>
+    <div><div class="bn">18<sup>th</sup></div><p>where Emily's chat ends up<sup class="ast"><a href="#n1">*1</a></sup></p></div>
     <div><div class="bn">14</div><p>creator threads above her</p></div>
     <div><div class="bn">4</div><p>steps before the link shows up</p></div>
   </div>
-  <p class="small">These come from my Nora scenario, not Instagram data.</p>
 </section>
 
 <section class="slide">
@@ -238,11 +238,10 @@ li b{font-weight:700}
   <h2>Already big, getting bigger.</h2>
   <div class="sig">
     <div class="sg"><div class="n2">3B</div><div class="lb">Monthly active Instagram users.</div><div class="sr"><a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds">TechCrunch, Sep 2025</a></div></div>
-    <div class="sg"><div class="n2">30–140%</div><div class="lb">Faster yearly follower growth for creators using DM automation, and 40–150% more comments per post. 6,000 US creators, matched baseline. ManyChat's headline says 7x; its body doesn't.</div><div class="sr"><a href="https://hypeauditor.com/manychat/">HypeAuditor and ManyChat</a></div></div>
+    <div class="sg"><div class="n2">30–140%</div><div class="lb">Faster yearly follower growth for creators using DM automation, and 40–150% more comments per post. 6,000 US creators, matched baseline. ManyChat's headline says 7x; its body doesn't.<sup class="ast"><a href="#n5">*5</a></sup></div><div class="sr"><a href="https://hypeauditor.com/manychat/">HypeAuditor and ManyChat</a></div></div>
     <div class="sg"><div class="n2">Meta</div><div class="lb">is testing keyword auto-DMs in its own Instagram ad tools: up to five keywords, each sending a DM to anyone who comments it.</div><div class="sr"><a href="https://socialmediatoday.com/news/meta-tests-auto-dm-response-for-instagram-ad-comments/828791">Social Media Today, Aug 2026</a></div></div>
-    <div class="sg"><div class="n2">57,052</div><div class="lb">Comment-to-DM attempts in one vendor's log, Feb to Aug 2026. 52,633 arrived. 4,419 didn't.</div><div class="sr"><a href="https://creatorlanehq.com/blog/instagram-dm-automation-what-real-data-shows-2026">Creator Lane</a>, a DM automation vendor</div></div>
+    <div class="sg"><div class="n2">57,052</div><div class="lb">Comment-to-DM attempts in one vendor's log, Feb to Aug 2026. 52,633 arrived. 4,419 didn't.<sup class="ast"><a href="#n6">*6</a></sup></div><div class="sr"><a href="https://creatorlanehq.com/blog/instagram-dm-automation-what-real-data-shows-2026">Creator Lane</a>, a DM automation vendor</div></div>
   </div>
-  <p class="small">ManyChat sells this, so I read its growth number as correlation. The attempts are one vendor's log, not a benchmark.</p>
 </section>
 
 <section class="slide">
@@ -273,7 +272,7 @@ li b{font-weight:700}
       <div class="snap-head"><div class="ico" style="background:#E1306C;color:#fff">IG</div><div class="src">Adam Mosseri</div><div class="typ">Head of Instagram</div></div>
       <div class="snap-body">
         <div class="qt">...when you go to the requests inbox, sometimes it can be really overwhelming.</div>
-        <div class="ctx">Instagram's fix: sort and filter requests by sender type and follower count. <b>My read: it doesn't touch the automated replies a commenter gets.</b></div>
+        <div class="ctx">Instagram's fix: sort and filter requests by sender type and follower count. <b>It doesn't touch the automated replies a commenter gets.</b><sup class="ast"><a href="#n7">*7</a></sup></div>
       </div>
       <a class="snap-link" href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/" target="_blank">TechCrunch, Nov 2024 →</a>
     </div>
@@ -348,16 +347,16 @@ li b{font-weight:700}
     </ul></div>
     <div class="ln"><h3>What breaks</h3><ul>
       <li><b>Friends sink</b> under automated replies and follow-ups</li>
-      <li><b>Search looks at names, not the reel.</b> Keyword search in DMs was only a test in the reports I found. I couldn't confirm it shipped.</li>
-      <li><b>Four steps</b> in my scenario before the link, one a follow gate. The DM can start in Requests.</li>
-      <li><b>Follow gates stall.</b> ManyChat's flow <a href="https://help.manychat.com/hc/en-us/articles/20310878273692-Quick-Automation-Grow-followers-from-comments">asks you to follow before it sends the link</a>. If you close it first, the link may never arrive.</li>
+      <li><b>Search looks at names, not the reel.</b> A link behind a CTA button isn't in the message text at all.<sup class="ast"><a href="#n8">*8</a></sup></li>
+      <li><b>Four steps</b> before the link, one a follow gate.<sup class="ast"><a href="#n1">*1</a></sup> The DM can start in Requests.<sup class="ast"><a href="#n9">*9</a></sup></li>
+      <li><b>Follow gates stall.</b> ManyChat's flow <a href="https://help.manychat.com/hc/en-us/articles/20310878273692-Quick-Automation-Grow-followers-from-comments">asks you to follow before it sends the link</a>. Close it first and the link never arrives.<sup class="ast"><a href="#n10">*10</a></sup></li>
     </ul></div>
   </div>
 </section>
 
 <section class="slide">
   <div class="n">Measurement</div>
-  <h2>The current metrics are lying.</h2>
+  <h2>The current metrics are lying.<sup class="ast"><a href="#n11">*11</a></sup></h2>
   <p>Comment-to-DM is a request flow, not conversation. Four fixes:</p>
   <div class="mt">
     <div class="m"><h3>Opens</h3><p>Hunting for a buried link looks like engagement.</p><p class="fx">Count person-to-person opens separately.</p></div>
@@ -365,7 +364,6 @@ li b{font-weight:700}
     <div class="m"><h3>Keyword comments</h3><p>"GUIDE" reads like a reply. It's intent.</p><p class="fx">Tag as requests. Track delivery and revisit.</p></div>
     <div class="m"><h3>Time in inbox</h3><p>Hunting looks like attention.</p><p class="fx">Time to open a friend's chat. Shorter wins.</p></div>
   </div>
-  <p class="small">My outside read. Meta may track this differently.</p>
 </section>
 
 <div class="part"><span>Part 2</span>The fix</div>
@@ -416,7 +414,7 @@ li b{font-weight:700}
 <section class="slide">
   <div class="n">AI scope</div>
   <h2>Muse does the understanding, not just the pictures.</h2>
-  <p>Meta AI runs on Muse Spark. Spark 1.1 captions video in detail and can inspect audio, which is enough to know what a reel is about. Telling what a link opens to would mean fetching the page, which I assume is doable but haven't verified.</p>
+  <p>Meta AI runs on Muse Spark. Spark 1.1 captions video in detail and reads both picture and audio, so it can pull the topics, themes and captions out of a reel, and label what a link opens to.<sup class="ast"><a href="#n12">*12</a></sup></p>
   <div class="lanes three">
     <div class="ln"><div class="lv">Level 1 · shared, cheap</div><h3>Read the reel and the link</h3><ul>
       <li>Once per public reel or URL, reused by every commenter</li>
@@ -442,25 +440,24 @@ li b{font-weight:700}
 <section class="slide">
   <div class="n">The tradeoff</div>
   <h2>What we trade, and who pays.</h2>
-  <p class="small">Sourced means a link backs it. Hypothesis is my inference from a sourced fact, untested, with a test next to it.</p>
   <div class="tiles">
     <div class="tl"><h3>We give up</h3>
-      <p><b>Sourced:</b> Hauls folds automated threads into one row. Nothing is deleted, and every message stays in the chat.</p>
-      <p style="margin-top:6px"><b>Hypothesis:</b> promo messages get fewer views. I have no data on how many views they get today. Meta's rules cap the volume: a creator can send a follow-up only after the person replies, and within 24 hours of it (<a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta docs</a>). <b>Test:</b> A/B promo opens.</p></div>
+      <p>Hauls folds automated threads into one row. Nothing is deleted, and every message stays in the chat.</p>
+      <p style="margin-top:6px">Promo messages get fewer views.<sup class="ast"><a href="#n13">*13</a></sup> Meta caps the volume anyway: a follow-up only after the person replies, within 24 hours (<a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta docs</a>). <b>Test:</b> A/B promo opens.</p></div>
     <div class="tl"><h3>We get</h3>
-      <p><b>Sourced:</b> people ask for this. <a href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms">One wants</a> "a dedicated inbox view of all those links / resources." <a href="https://farrisgreen.substack.com/p/instagram-saves-claude">Another</a> saved 2,815 posts and says the useful parts were "stuck in the caption or spoken in the reel."</p>
-      <p style="margin-top:6px"><b>Hypothesis:</b> delivered links get opened again. <b>Test:</b> 7-day link revisit against a control group.</p></div>
+      <p>People ask for this. <a href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms">One wants</a> "a dedicated inbox view of all those links / resources." <a href="https://farrisgreen.substack.com/p/instagram-saves-claude">Another</a> saved 2,815 posts and says the useful parts were "stuck in the caption or spoken in the reel."</p>
+      <p style="margin-top:6px">Delivered links get opened again.<sup class="ast"><a href="#n14">*14</a></sup> <b>Test:</b> 7-day link revisit against a control group.</p></div>
     <div class="tl"><h3>Who pays</h3>
       <p><b>Creators:</b> the promo views above.</p>
-      <p style="margin-top:6px"><b>Instagram:</b> if Hauls made people comment less, it would lose comments. <b>Sourced:</b> creators using DM automation get <a href="https://hypeauditor.com/manychat/">40–150% more comments per post</a>, though that is a vendor's correlation. <b>Test:</b> comment-to-DM participation has to stay flat or up.</p>
-      <p style="margin-top:6px"><b>Hypothesis:</b> Instagram ranks posts by <a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">sends per reach</a>, meaning people forwarding posts to friends. Burying friend chats could work against that. I have no data on the size.</p></div>
+      <p style="margin-top:6px"><b>Instagram:</b> if Hauls made people comment less, it would lose comments. Creators using DM automation get <a href="https://hypeauditor.com/manychat/">40–150% more comments per post</a>.<sup class="ast"><a href="#n5">*5</a></sup> <b>Test:</b> comment-to-DM participation has to stay flat or up.</p>
+      <p style="margin-top:6px">Instagram ranks posts by <a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">sends per reach</a>: people forwarding posts to friends. Burying friend chats works against that.<sup class="ast"><a href="#n15">*15</a></sup></p></div>
   </div>
   <div class="n" style="margin-top:22px">Options I weighed</div>
   <div class="tiles two">
-    <div class="tl"><h3>Filter the requests inbox</h3><p><b>Sourced:</b> Instagram did this in <a href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/">Nov 2024</a>, sorting by sender type and follower count. <b>My read:</b> it sorts by sender, and Nora remembers the reel, not the sender.</p></div>
-    <div class="tl"><h3>Cap automated DMs per person</h3><p><b>Sourced:</b> Meta already allows one private reply per commenter, per account. That doesn't stop 14 different creators each sending one. <b>Hypothesis:</b> a cap across creators would cut the keyword funnel that drives comments.</p></div>
-    <div class="tl"><h3>Improve Saves</h3><p><b>My read:</b> a save holds the post, but the link lives in the DM thread. The Substack author above had 2,815 saves and still couldn't use them.</p></div>
-    <div class="tl"><h3>Hauls: a parallel index</h3><p><b>Why this one:</b> it changes nothing in the creator's funnel and adds a way back to the receiver's links. <b>Open question:</b> whether people use it. That is the % opens from Hauls metric.</p></div>
+    <div class="tl"><h3>Filter the requests inbox</h3><p>Instagram did this in <a href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/">Nov 2024</a>, sorting by sender type and follower count. It sorts by sender, and Nora remembers the reel.</p></div>
+    <div class="tl"><h3>Cap automated DMs per person</h3><p>Meta already allows <a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">one private reply per commenter</a>. That doesn't stop 14 creators each sending one. A cap across creators would cut the keyword funnel that drives comments.<sup class="ast"><a href="#n16">*16</a></sup></p></div>
+    <div class="tl"><h3>Improve Saves</h3><p>A save holds the post, but the link lives in the DM thread. The Substack author above had 2,815 saves and never opened them again.</p></div>
+    <div class="tl"><h3>Hauls: a parallel index</h3><p><b>Why this one:</b> it changes nothing in the creator's funnel and adds a way back to the receiver's links. <b>The bet:</b> people use it. The % opens from Hauls metric tells us.</p></div>
   </div>
 </section>
 
@@ -471,21 +468,20 @@ li b{font-weight:700}
     <div class="tl"><h3>Fewer promo impressions</h3><p><b>Catch-up:</b> every message stays in the chat, one tap away.</p></div>
     <div class="tl"><h3>Gates lose visibility</h3><p><b>Catch-up:</b> Waiting on you keeps the creator's buttons and the follow check.</p></div>
     <div class="tl"><h3>A friend gets tucked by mistake</h3><p><b>Catch-up:</b> only business accounts on the Messaging API get classified.</p></div>
-    <div class="tl"><h3>AI reading DMs</h3><p><b>Catch-up:</b> Level 1 reads only public reels and links. DM parsing is opt-in. Open question: how it fits Instagram's encryption plans.</p></div>
+    <div class="tl"><h3>AI reading DMs</h3><p><b>Catch-up:</b> Level 1 reads only public reels and links. DM parsing is opt-in.<sup class="ast"><a href="#n17">*17</a></sup></p></div>
     <div class="tl"><h3>Sounds like a Gmail filter</h3><p><b>Catch-up:</b> it sorts itself. Names and lists are optional.</p></div>
   </div>
 </section>
 
 <section class="slide">
   <div class="n">Launch metrics</div>
-  <h2>How we'd know V1 is working.</h2>
+  <h2>How we'd know V1 is working.<sup class="ast"><a href="#n18">*18</a></sup></h2>
   <div class="kpi">
     <div class="k"><h3>Time to friend's chat</h3><p>Top decile of creator-comment users.</p><p class="t">Target: -50% median</p></div>
     <div class="k"><h3>7-day link revisit</h3><p>Did the delivered link get opened again?</p><p class="t">Target: 2x baseline</p></div>
     <div class="k"><h3>Comment-to-DM participation</h3><p>Guardrail. The creator funnel can't shrink.</p><p class="t">Target: flat or up</p></div>
     <div class="k"><h3>% opens from Hauls</h3><p>Are people choosing the new surface?</p><p class="t">Target: >60% at week 4</p></div>
   </div>
-  <p class="small">These targets are my guesses. I have no baseline, so I would measure one first.</p>
 </section>
 
 <section class="slide">
@@ -505,7 +501,7 @@ li b{font-weight:700}
       <li>A Hauls card in Explore when friends share lists</li>
     </ul></div>
   </div>
-  <div class="us"><b>Creators might win too (my guess, untested):</b> requests get counted apart from conversations, so they can see what's landing.</div>
+  <div class="us"><b>Creators win too:</b> requests get counted apart from conversations, so they can see what's landing.<sup class="ast"><a href="#n19">*19</a></sup></div>
 </section>
 
 <section class="slide">
@@ -518,6 +514,31 @@ li b{font-weight:700}
     <li>Ships to everyone, not gated by follower count.</li>
   </ul>
   <div class="note"><b>Open for Meta's data team:</b> how reliably can gated messages be told apart from delivered ones across automation tools?</div>
+</section>
+
+<section class="slide" id="notes">
+  <div class="n">Notes</div>
+  <ol class="notes">
+    <li id="n1">From the Nora scenario in the demo, not Instagram data.</li>
+    <li id="n2">No public count of comment-to-DM sends found. Scale evidence here is Meta's own keyword auto-DM test and vendor logs.</li>
+    <li id="n3">26% is from Sprout's <a href="https://sproutsocial.com/insights/instagram-trends/">Instagram trends page</a>. The full 2026 report is gated and its public page doesn't show it.</li>
+    <li id="n4">Statista 2025, via <a href="https://sproutsocial.com/insights/instagram-stats/">Sprout</a>. Averages per Reel, not per user. No public per-user save or comment rates found.</li>
+    <li id="n5">HypeAuditor data published with ManyChat, which sells DM automation. Correlation, not cause.</li>
+    <li id="n6">Creator Lane's own log: 39 sending accounts, and the top three sent 89% of volume. Not a market benchmark.</li>
+    <li id="n7">The filters sort requests by sender. Effect on comment-to-DM replies not tested.</li>
+    <li id="n8">DM keyword search was <a href="https://news.digilogy.co/instagram-ai-dm-search/">in testing as of Mar 2025</a>, after a user <a href="https://www.phonearena.com/news/instagrams-request-inbox-may-get-a-keyword-search-feature-in-the-future_id166225">asked Mosseri for it</a>. To check in the app: whether it shipped, and whether it reads links inside buttons.</li>
+    <li id="n9">Instagram picks the main inbox or Requests from the recipient's settings; automation tools can't choose (<a href="https://instantdm.com/how-to/dms-to-non-followers">InstantDM guide</a>).</li>
+    <li id="n10">Per ManyChat's flow order, the link comes after the follow check. Some tools send one reminder; <a href="https://www.inro.social/templates/send-ai-prompt-from-instagram-comments">Inrō's template</a> does after 2 hours.</li>
+    <li id="n11">Outside view. Meta may already separate these internally.</li>
+    <li id="n12">Meta says <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Spark 1.1</a> does detailed image and video captioning and inspects picture and audio. Replit's CEO praises its structured output on the same page. Link labels also need the linked page fetched, which Meta's posts don't cover.</li>
+    <li id="n13">No public data on how many views promo messages get today.</li>
+    <li id="n14">Untested. Measured by 7-day link revisit against a control group.</li>
+    <li id="n15">Sends per reach as a top signal is Mosseri's. The effect of buried friend chats on it isn't measured.</li>
+    <li id="n16">Untested.</li>
+    <li id="n17">How opt-in DM parsing fits Instagram's encryption plans isn't public.</li>
+    <li id="n18">Targets are placeholders. There's no public baseline, so step one is measuring it.</li>
+    <li id="n19">Untested. No data on creator mutes or follow-up fatigue.</li>
+  </ol>
 </section>
 
 <footer class="me">

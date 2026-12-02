@@ -1215,7 +1215,7 @@ const BEATS=[
   set:()=>{ STORY[8][1](); S.step=9; },
   go:async()=>{ const e=qs('[data-id=emily]'); if(e) await glide(posIn(e)-bodyEl().clientHeight*.35,2100); S.flash='emily'; render(); await tsleep(3000); S.flash=null; render(); }},
  // 4
- {ch:'Search misses',ln:'Search matches handles. She remembers the reel, not the sender. "pasta" finds nothing.',
+ {ch:'Search misses',ln:'Search looks at names. She remembers the reel, not the sender, and the link sits behind a button. "pasta" finds nothing.',
   aim:()=>qs('[data-a=msopen]')||qs('.search'),
   set:()=>{ STORY[8][1](); S.step=10; },
   go:async()=>{ await glide(0,800); await tap('[data-a=msopen]'); await typeInto('mq','pasta'); await tsleep(2800); await tap('[data-a=msclose]'); }},
