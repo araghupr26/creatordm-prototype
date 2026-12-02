@@ -126,10 +126,10 @@ li b{font-weight:700}
 .persona .info{flex:1;min-width:0}
 .persona .pname{font-size:18px;font-weight:800;margin-bottom:2px}
 .persona .page{font-size:13px;color:var(--mute)}
-.persona .pbits{display:flex;flex-direction:column;gap:4px;margin-top:8px}
-.persona .pbits span{font-size:13.5px;color:var(--mute);line-height:1.3;padding-left:14px;position:relative}
-.persona .pbits span::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:var(--acc);opacity:.7}
-@media (max-width:600px){.persona{flex-direction:column;align-items:center;text-align:center}.persona .tags{justify-content:center}}
+.persona .pbits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.persona .pbits span{font-size:12.5px;color:var(--mute);line-height:1;padding:6px 12px;border:1px solid var(--line);border-radius:100px;white-space:nowrap}
+.persona .pbits span i{font-style:normal;margin-right:4px}
+@media (max-width:600px){.persona{flex-direction:column;align-items:center;text-align:center}.persona .pbits{justify-content:center}}
 
 /* Snapshot evidence cards */
 .snaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -264,13 +264,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <img class="avatar" src="nora.webp" alt="Nora">
     <div class="info">
       <div class="pname">Nora</div>
-      <div class="page">28 · AI grad student · New York</div>
+      <div class="page">28</div>
       <div class="pbits">
-        <span>Food, art, history, fashion</span>
-        <span>Two dogs</span>
-        <span>Friends from different states and countries</span>
-        <span>Posts frequently, relatively private</span>
-        <span>Reels daily, comments keywords, loses the link</span>
+        <span><i>🎓</i> AI grad student</span>
+        <span><i>📍</i> New York</span>
+        <span><i>🍝</i> Food</span>
+        <span><i>🎨</i> Art</span>
+        <span><i>🏛</i> History</span>
+        <span><i>👗</i> Fashion</span>
+        <span><i>🐶</i> Two dogs</span>
+        <span><i>🌎</i> Friends everywhere</span>
+        <span><i>📱</i> Posts often, pretty private</span>
+        <span><i>🔁</i> Reels daily</span>
+        <span><i>💬</i> Comments keywords</span>
+        <span><i>🔗</i> Loses the link</span>
       </div>
     </div>
   </div>
