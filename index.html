@@ -212,15 +212,13 @@ li b{font-weight:700}
 <section class="slide">
   <div class="n">Why it's everywhere</div>
   <h2>Everyone and their mama is commenting for the DM.</h2>
-  <p>Instagram is where a lot of people learn, shop and pick up skills now. So creators in every niche hand out the good stuff behind a keyword, and people comment to get it.</p>
+  <p>Instagram is where a lot of people shop and learn now. So creators in every niche hand out the good stuff behind a keyword, and people comment to get it.</p>
   <div class="sig">
-    <div class="sg"><div class="n2">26%</div><div class="lb">Of social users turn to Instagram to discover products.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, 2026 report</a></div></div>
-    <div class="sg"><div class="n2">40%</div><div class="lb">Say educational content is what they most want to see from brands. Learning is also their top personal goal on social.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, Q1 2026 survey</a></div></div>
-    <div class="sg"><div class="n2">~1 in 3</div><div class="lb">Consumers use social media for search instead of a search engine. All social, not only Instagram.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, Q2 2025 survey</a></div></div>
+    <div class="sg"><div class="n2">26%</div><div class="lb">Of social users turn to Instagram to discover products.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, 2026</a></div></div>
     <div class="sg"><div class="n2">39 vs 18</div><div class="lb">Saves vs comments on a typical Reel. Per Reel, not per user.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-stats/">Sprout, citing Statista 2025</a></div></div>
   </div>
   <p style="margin-top:14px">What gets handed out behind a comment: <a href="https://buffer.com/resources/instagram-dm-automation/">a CV template and remote-work resources</a>, <a href="https://www.inro.social/templates/send-ai-prompt-from-instagram-comments">AI prompts</a>, <a href="https://www.planoly.com/blog/comment-to-dm-keyword-ideas-and-templates">recipes, guides, checklists and templates</a>.</p>
-  <p class="small">Sprout shares no sample sizes. I found no per-user numbers or total count of comment-to-DM sends, so "everyone" is just my feed.</p>
+  <p class="small">The 26% is as Sprout's own page reports it. I couldn't find it in the gated report. Reel figures are per Reel. I found no number for learning, no per-user data and no count of comment-to-DM sends, so "everyone" is just my feed.</p>
 </section>
 
 <div class="part"><span>Part 1</span>The teardown: what's broken today</div>
@@ -241,7 +239,7 @@ li b{font-weight:700}
   <div class="sig">
     <div class="sg"><div class="n2">3B</div><div class="lb">Monthly active Instagram users.</div><div class="sr"><a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds">TechCrunch, Sep 2025</a></div></div>
     <div class="sg"><div class="n2">30–140%</div><div class="lb">Faster yearly follower growth for creators using DM automation, and 40–150% more comments per post. 6,000 US creators, matched baseline. ManyChat's headline says 7x; its body doesn't.</div><div class="sr"><a href="https://hypeauditor.com/manychat/">HypeAuditor and ManyChat</a></div></div>
-    <div class="sg"><div class="n2">Sends</div><div class="lb">Instagram's head says sends per reach is one of the most important ranking signals. My read: it rewards getting a post into a DM, not finding it later.</div><div class="sr"><a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">Search Engine Journal, Jul 2024</a></div></div>
+    <div class="sg"><div class="n2">Meta</div><div class="lb">is testing keyword auto-DMs in its own Instagram ad tools: up to five keywords, each sending a DM to anyone who comments it.</div><div class="sr"><a href="https://socialmediatoday.com/news/meta-tests-auto-dm-response-for-instagram-ad-comments/828791">Social Media Today, Aug 2026</a></div></div>
     <div class="sg"><div class="n2">57,052</div><div class="lb">Comment-to-DM attempts in one vendor's log, Feb to Aug 2026. 52,633 arrived. 4,419 didn't.</div><div class="sr"><a href="https://creatorlanehq.com/blog/instagram-dm-automation-what-real-data-shows-2026">Creator Lane</a>, a DM automation vendor</div></div>
   </div>
   <p class="small">ManyChat sells this, so I read its growth number as correlation. The attempts are one vendor's log, not a benchmark.</p>
@@ -349,10 +347,10 @@ li b{font-weight:700}
       <li>Never opening six chats for one recipe</li>
     </ul></div>
     <div class="ln"><h3>What breaks</h3><ul>
-      <li><b>Friends sink</b> under follow-ups and promo bumps</li>
-      <li><b>Search matches handles:</b> "pasta" finds nothing</li>
-      <li><b>Four steps</b> before the link, one a follow gate</li>
-      <li><b>Gates stall:</b> close before following and it's gone</li>
+      <li><b>Friends sink</b> under automated replies and follow-ups</li>
+      <li><b>Search looks at names, not the reel.</b> Keyword search in DMs was only a test in the reports I found. I couldn't confirm it shipped.</li>
+      <li><b>Four steps</b> in my scenario before the link, one a follow gate. The DM can start in Requests.</li>
+      <li><b>Follow gates stall.</b> ManyChat's flow <a href="https://help.manychat.com/hc/en-us/articles/20310878273692-Quick-Automation-Grow-followers-from-comments">asks you to follow before it sends the link</a>. If you close it first, the link may never arrive.</li>
     </ul></div>
   </div>
 </section>
@@ -418,7 +416,7 @@ li b{font-weight:700}
 <section class="slide">
   <div class="n">AI scope</div>
   <h2>Muse does the understanding, not just the pictures.</h2>
-  <p>Meta AI runs on Muse Spark. It captions video, reads audio and returns structured data: enough to know what a reel is about and what a link opens to.</p>
+  <p>Meta AI runs on Muse Spark. Spark 1.1 captions video in detail and can inspect audio, which is enough to know what a reel is about. Telling what a link opens to would mean fetching the page, which I assume is doable but haven't verified.</p>
   <div class="lanes three">
     <div class="ln"><div class="lv">Level 1 · shared, cheap</div><h3>Read the reel and the link</h3><ul>
       <li>Once per public reel or URL, reused by every commenter</li>
@@ -438,7 +436,7 @@ li b{font-weight:700}
       <li>Opt-in only: Meta pulled Muse Image's @-mentions of Instagram accounts after three days</li>
     </ul></div>
   </div>
-  <p class="small">Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-met">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
+  <p class="small">Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
 </section>
 
 <section class="slide">
@@ -454,7 +452,8 @@ li b{font-weight:700}
       <p style="margin-top:6px"><b>Hypothesis:</b> delivered links get opened again. <b>Test:</b> 7-day link revisit against a control group.</p></div>
     <div class="tl"><h3>Who pays</h3>
       <p><b>Creators:</b> the promo views above.</p>
-      <p style="margin-top:6px"><b>Instagram:</b> if Hauls made people comment less, it would lose comments. <b>Sourced:</b> creators using DM automation get <a href="https://hypeauditor.com/manychat/">40–150% more comments per post</a>, though that is a vendor's correlation. <b>Test:</b> comment-to-DM participation has to stay flat or up.</p></div>
+      <p style="margin-top:6px"><b>Instagram:</b> if Hauls made people comment less, it would lose comments. <b>Sourced:</b> creators using DM automation get <a href="https://hypeauditor.com/manychat/">40–150% more comments per post</a>, though that is a vendor's correlation. <b>Test:</b> comment-to-DM participation has to stay flat or up.</p>
+      <p style="margin-top:6px"><b>Hypothesis:</b> Instagram ranks posts by <a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">sends per reach</a>, meaning people forwarding posts to friends. Burying friend chats could work against that. I have no data on the size.</p></div>
   </div>
   <div class="n" style="margin-top:22px">Options I weighed</div>
   <div class="tiles two">
