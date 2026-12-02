@@ -440,6 +440,30 @@ li b{font-weight:700}
 </section>
 
 <section class="slide">
+  <div class="n">The tradeoff</div>
+  <h2>What we trade, and who pays.</h2>
+  <p>Every claim below is tagged. <b>Sourced</b> means a link backs it. <b>Hypothesis</b> means it follows from a sourced fact, but nobody has measured it, and I say how we'd test it.</p>
+  <div class="tiles">
+    <div class="tl"><h3>We give up</h3>
+      <p><b>Sourced:</b> Hauls folds automated threads into one row. Nothing is deleted, and every message stays in the chat.</p>
+      <p style="margin-top:6px"><b>Hypothesis:</b> promo messages get fewer views. I have no data on how many views they get today. Meta's rules cap the volume: a creator can send a follow-up only after the person replies, and within 24 hours of it (<a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta docs</a>). <b>Test:</b> A/B promo opens.</p></div>
+    <div class="tl"><h3>We get</h3>
+      <p><b>Sourced:</b> people ask for this. <a href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms">One wants</a> "a dedicated inbox view of all those links / resources." <a href="https://farrisgreen.substack.com/p/instagram-saves-claude">Another</a> saved 2,815 posts and says the useful parts were "stuck in the caption or spoken in the reel."</p>
+      <p style="margin-top:6px"><b>Hypothesis:</b> delivered links get opened again. <b>Test:</b> 7-day link revisit against a control group.</p></div>
+    <div class="tl"><h3>Who pays</h3>
+      <p><b>Creators:</b> the promo views above.</p>
+      <p style="margin-top:6px"><b>Instagram:</b> if Hauls made people comment less, it would lose comments. <b>Sourced:</b> creators using DM automation get <a href="https://hypeauditor.com/manychat/">40–150% more comments per post</a>, though that is a vendor's correlation. <b>Test:</b> comment-to-DM participation has to stay flat or up.</p></div>
+  </div>
+  <div class="n" style="margin-top:22px">Options I weighed</div>
+  <div class="tiles two">
+    <div class="tl"><h3>Filter the requests inbox</h3><p><b>Sourced:</b> Instagram did this in <a href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/">Nov 2024</a>, sorting by sender type and follower count. <b>My read:</b> it sorts by sender, and Nora remembers the reel, not the sender.</p></div>
+    <div class="tl"><h3>Cap automated DMs per person</h3><p><b>Sourced:</b> Meta already allows one private reply per commenter, per account. That doesn't stop 14 different creators each sending one. <b>Hypothesis:</b> a cap across creators would cut the keyword funnel that drives comments.</p></div>
+    <div class="tl"><h3>Improve Saves</h3><p><b>My read:</b> a save holds the post, but the link lives in the DM thread. The Substack author above had 2,815 saves and still couldn't use them.</p></div>
+    <div class="tl"><h3>Hauls: a parallel index</h3><p><b>Why this one:</b> it changes nothing in the creator's funnel and adds a way back to the receiver's links. <b>Open question:</b> whether people use it. That is the % opens from Hauls metric.</p></div>
+  </div>
+</section>
+
+<section class="slide">
   <div class="n">Risks</div>
   <h2>What this costs, and how Hauls catches up.</h2>
   <div class="tiles two">
@@ -480,7 +504,7 @@ li b{font-weight:700}
       <li>A Hauls card in Explore when friends share lists</li>
     </ul></div>
   </div>
-  <div class="us"><b>Creators win too:</b> requests split from conversations, so their numbers stop inflating and follow-ups earn fewer mutes.</div>
+  <div class="us"><b>Possible creator upside (my hypothesis, untested):</b> requests get counted apart from conversations, so creators can see what is actually landing. I have no data on mutes, so I make no claim there.</div>
 </section>
 
 <section class="slide">
