@@ -174,6 +174,13 @@ li b{font-weight:700}
 .ln li b{color:var(--ink)}
 .ticks li{font-size:16px;line-height:1.5;margin:3px 0}
 @media (max-width:620px){.stats,.tiles,.tiles.two{grid-template-columns:1fr}.stats{gap:6px}}
+.part{display:flex;align-items:baseline;gap:12px;margin:46px 4px 4px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.part span{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:3px 10px;flex:none}
+.prop{border:2px solid var(--acc);background:linear-gradient(160deg,var(--acc-soft),var(--card) 70%);padding:34px 30px}
+.prop h2{font-size:clamp(32px,5.2vw,48px)!important;line-height:1.08!important;letter-spacing:-.025em!important;margin:8px 0 16px!important}
+.me{display:flex;gap:24px;align-items:center}
+.me .pic{width:260px;height:auto;aspect-ratio:900/659;object-fit:cover;border-radius:14px;flex:none}
+@media (max-width:620px){.me{flex-direction:column;align-items:stretch}.me .pic{width:100%}.part{font-size:19px;flex-wrap:wrap;gap:8px}}
 </style>
 </head>
 <body>
@@ -196,6 +203,8 @@ li b{font-weight:700}
     <a href="demo.html">Try it yourself</a>
   </div>
 </header>
+
+<div class="part"><span>Part 1</span>The teardown: what's broken today</div>
 
 <section class="slide stat">
   <div class="n">The gap</div>
@@ -338,10 +347,12 @@ li b{font-weight:700}
     <div class="m"><h3>Keyword comments</h3><p>"GUIDE" reads like a reply. It's intent.</p><p class="fx">Tag as requests. Track delivery and revisit.</p></div>
     <div class="m"><h3>Time in inbox</h3><p>Hunting looks like attention.</p><p class="fx">Time to open a friend's chat. Shorter wins.</p></div>
   </div>
-  <p class="small">An outside read. I don't know Meta's internal definitions.</p>
+  <p class="small">This is my read from the outside. Meta might already track some of this differently.</p>
 </section>
 
-<section class="slide">
+<div class="part"><span>Part 2</span>The fix</div>
+
+<section class="slide prop">
   <div class="n">Proposal</div>
   <h2>Hauls: treat comment-to-DM as a save, not a conversation.</h2>
   <ul class="ticks">
@@ -407,7 +418,7 @@ li b{font-weight:700}
       <li>Opt-in only: Meta pulled Muse Image's @-mentions of Instagram accounts after three days</li>
     </ul></div>
   </div>
-  <p class="small">Left out: Muse Video (nothing to generate) and Muse Wonder (not in Instagram). Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-met">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
+  <p class="small">Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-met">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
 </section>
 
 <section class="slide">
@@ -466,10 +477,13 @@ li b{font-weight:700}
 </section>
 
 <footer class="me">
+  <img class="pic" src="archana.jpg" alt="Archana Raghu Prasad" width="900" height="659" loading="lazy">
+  <div class="bio">
   <div class="n">Who I am</div>
   <h2>Archana Raghu Prasad</h2>
-  <p>PM, about five years across AMD, HPE and Dreamline AI. Built a B2B2C clean energy platform from zero. MS, UT Dallas. Looking for Senior PM and AI PM roles.</p>
+  <p>PM, about five years across AMD, HPE and Dreamline AI. Built a B2B2C clean energy platform from zero. MS, UT Dallas. Looking for Senior PM and AI PM roles in the US and India.</p>
   <p style="margin-top:10px"><a href="https://github.com/araghupr26/creatordm-prototype">Build on GitHub</a></p>
+  </div>
 </footer>
 
 <p class="legal">Educational concept by Archana Raghu Prasad. Not affiliated with Meta or Instagram. Handles and people are invented. Figures cited above are directional, from <a href="https://buffer.com/library/instagram-statistics">public reporting</a>.</p>
