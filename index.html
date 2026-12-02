@@ -137,7 +137,8 @@ li b{font-weight:700}
 @media (max-width:620px){.snaps{grid-template-columns:1fr}}
 
 /* Small / notes / footer */
-.small{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.5}
+.small{font-size:11.5px;color:var(--mute);margin-top:12px;line-height:1.5}
+.slide p.small{font-size:11.5px;color:var(--mute);margin-top:12px;line-height:1.5}
 .note{background:var(--warm);color:var(--warm-ink);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px;line-height:1.45}
 .note b{font-weight:700}
 
@@ -216,9 +217,10 @@ li b{font-weight:700}
     <div class="sg"><div class="n2">26%</div><div class="lb">Of social users turn to Instagram to discover products.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, 2026 report</a></div></div>
     <div class="sg"><div class="n2">40%</div><div class="lb">Say educational content is what they most want to see from brands. Learning is also their top personal goal on social.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, Q1 2026 survey</a></div></div>
     <div class="sg"><div class="n2">~1 in 3</div><div class="lb">Consumers use social media for search instead of a search engine. All social, not only Instagram.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, Q2 2025 survey</a></div></div>
+    <div class="sg"><div class="n2">39 vs 18</div><div class="lb">Saves vs comments on a typical Reel. Per Reel, not per user.</div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-stats/">Sprout, citing Statista 2025</a></div></div>
   </div>
   <p style="margin-top:14px">What gets handed out behind a comment: <a href="https://buffer.com/resources/instagram-dm-automation/">a CV template and remote-work resources</a>, <a href="https://www.inro.social/templates/send-ai-prompt-from-instagram-comments">AI prompts</a>, <a href="https://www.planoly.com/blog/comment-to-dm-keyword-ideas-and-templates">recipes, guides, checklists and templates</a>.</p>
-  <p class="small" style="font-size:11.5px">Sprout doesn't publish sample sizes, and I couldn't find a count of comment-to-DM sends. "Everyone" is just what my feed looks like.</p>
+  <p class="small">Sprout shares no sample sizes. I found no per-user numbers or total count of comment-to-DM sends, so "everyone" is just my feed.</p>
 </section>
 
 <div class="part"><span>Part 1</span>The teardown: what's broken today</div>
@@ -230,7 +232,7 @@ li b{font-weight:700}
     <div><div class="bn">14</div><p>creator threads above her</p></div>
     <div><div class="bn">4</div><p>steps before the link shows up</p></div>
   </div>
-  <p class="small">From my prototype's scenario for Nora, not measured Instagram data.</p>
+  <p class="small">These come from my Nora scenario, not Instagram data.</p>
 </section>
 
 <section class="slide">
@@ -239,10 +241,10 @@ li b{font-weight:700}
   <div class="sig">
     <div class="sg"><div class="n2">3B</div><div class="lb">Monthly active Instagram users.</div><div class="sr"><a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds">TechCrunch, Sep 2025</a></div></div>
     <div class="sg"><div class="n2">30–140%</div><div class="lb">Faster yearly follower growth for creators using DM automation, and 40–150% more comments per post. 6,000 US creators, matched baseline. ManyChat's headline says 7x; its body doesn't.</div><div class="sr"><a href="https://hypeauditor.com/manychat/">HypeAuditor and ManyChat</a></div></div>
-    <div class="sg"><div class="n2">Sends</div><div class="lb">Instagram's head says sends per reach is one of the most important ranking signals. Creators are rewarded for getting posts into DMs. He gave no figure.</div><div class="sr"><a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">Search Engine Journal, Jul 2024</a></div></div>
-    <div class="sg"><div class="n2">92%</div><div class="lb">Of 57,052 comment-to-DM attempts were delivered in one vendor's log (Feb to Aug 2026). About 1 in 13 never arrived. 39 accounts, so not a market benchmark.</div><div class="sr"><a href="https://creatorlanehq.com/blog/instagram-dm-automation-what-real-data-shows-2026">Creator Lane</a></div></div>
+    <div class="sg"><div class="n2">Sends</div><div class="lb">Instagram's head says sends per reach is one of the most important ranking signals. My read: it rewards getting a post into a DM, not finding it later.</div><div class="sr"><a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">Search Engine Journal, Jul 2024</a></div></div>
+    <div class="sg"><div class="n2">57,052</div><div class="lb">Comment-to-DM attempts in one vendor's log, Feb to Aug 2026. 52,633 arrived. 4,419 didn't.</div><div class="sr"><a href="https://creatorlanehq.com/blog/instagram-dm-automation-what-real-data-shows-2026">Creator Lane</a>, a DM automation vendor</div></div>
   </div>
-  <p class="small">The creator-growth tile comes from ManyChat, which sells DM automation, and it shows correlation, not cause. The delivery tile is one vendor's own data.</p>
+  <p class="small">ManyChat sells this, so I read its growth number as correlation. The attempts are one vendor's log, not a benchmark.</p>
 </section>
 
 <section class="slide">
@@ -365,7 +367,7 @@ li b{font-weight:700}
     <div class="m"><h3>Keyword comments</h3><p>"GUIDE" reads like a reply. It's intent.</p><p class="fx">Tag as requests. Track delivery and revisit.</p></div>
     <div class="m"><h3>Time in inbox</h3><p>Hunting looks like attention.</p><p class="fx">Time to open a friend's chat. Shorter wins.</p></div>
   </div>
-  <p class="small">This is my read from the outside. Meta might already track some of this differently.</p>
+  <p class="small">My outside read. Meta may track this differently.</p>
 </section>
 
 <div class="part"><span>Part 2</span>The fix</div>
@@ -442,7 +444,7 @@ li b{font-weight:700}
 <section class="slide">
   <div class="n">The tradeoff</div>
   <h2>What we trade, and who pays.</h2>
-  <p>Every claim below is tagged. <b>Sourced</b> means a link backs it. <b>Hypothesis</b> means it follows from a sourced fact, but nobody has measured it, and I say how we'd test it.</p>
+  <p class="small">Sourced means a link backs it. Hypothesis is my inference from a sourced fact, untested, with a test next to it.</p>
   <div class="tiles">
     <div class="tl"><h3>We give up</h3>
       <p><b>Sourced:</b> Hauls folds automated threads into one row. Nothing is deleted, and every message stays in the chat.</p>
@@ -484,7 +486,7 @@ li b{font-weight:700}
     <div class="k"><h3>Comment-to-DM participation</h3><p>Guardrail. The creator funnel can't shrink.</p><p class="t">Target: flat or up</p></div>
     <div class="k"><h3>% opens from Hauls</h3><p>Are people choosing the new surface?</p><p class="t">Target: >60% at week 4</p></div>
   </div>
-  <p class="small">The targets are my own guesses. I have no baseline, so the first job is to measure one.</p>
+  <p class="small">These targets are my guesses. I have no baseline, so I would measure one first.</p>
 </section>
 
 <section class="slide">
@@ -504,7 +506,7 @@ li b{font-weight:700}
       <li>A Hauls card in Explore when friends share lists</li>
     </ul></div>
   </div>
-  <div class="us"><b>Possible creator upside (my hypothesis, untested):</b> requests get counted apart from conversations, so creators can see what is actually landing. I have no data on mutes, so I make no claim there.</div>
+  <div class="us"><b>Creators might win too (my guess, untested):</b> requests get counted apart from conversations, so they can see what's landing.</div>
 </section>
 
 <section class="slide">
@@ -528,7 +530,7 @@ li b{font-weight:700}
   </div>
 </footer>
 
-<p class="legal">Educational concept by Archana Raghu Prasad. Not affiliated with Meta or Instagram. Handles and people are invented. Figures cited above are directional, from <a href="https://buffer.com/library/instagram-statistics">public reporting</a>.</p>
+<p class="legal">Educational concept by Archana Raghu Prasad. Not affiliated with Meta or Instagram. Handles and people are invented. Every figure links to its source on its tile.</p>
 </main>
 </body>
 </html>
