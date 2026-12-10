@@ -508,6 +508,8 @@ body{padding-top:52px}
 body.autoplay{padding-top:0!important}
 body.autoplay .dnav{display:none!important}
 .seg.ft{margin-bottom:10px}
+.fthigh{display:block;text-align:center;padding:10px 14px;border-radius:12px;background:#EEF0FF;color:#4B3FC7;font-weight:600;font-size:13px;text-decoration:none;margin-bottom:12px}
+body.dk .fthigh{background:#251F3D;color:#B4A8F8}
 .diybox{background:#FFF3D6;color:#3D2A00;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:13px;line-height:18px}
 .diybox b{display:block;font-size:12px;margin-bottom:4px}
 .diybox p{margin:0 0 8px}
@@ -1311,6 +1313,7 @@ function diyEnd(){ DIYCUR=-1; document.body.classList.remove('diy'); }
 function featuresTab(){
   const cur=FTMODE==='try'?DIYCUR:(MINI_RUN.on?MINI_RUN.id:-1);
   return `<div class="tw"><div class="seg ft"><button class="${FTMODE==='watch'?'on':''}" data-fm="watch">Watch it</button><button class="${FTMODE==='try'?'on':''}" data-fm="try">Try it</button></div>
+  <a class="fthigh" href="features.html">Features highlights →</a>
   <p class="lead">${FTMODE==='watch'?'Tap a feature and the phone plays its demo. Tap the phone to take over.':'Tap a feature to set up its screen, then follow the hint and do it yourself.'}</p>
   ${FTMODE==='try'&&DIYCUR>=0?`<div class="diybox"><b>Try it · ${DIYCUR+1}. ${CAN[DIYCUR]}</b><p>${DIY[DIYCUR].t}</p><button data-diyreset="${DIYCUR}">Start over</button></div>`:''}
   <div class="cannow">You can now:</div>
