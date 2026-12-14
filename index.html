@@ -906,7 +906,7 @@ addEventListener('scroll',trk,{passive:true});trk();
   var SLOTS=5,H=44,rows=[],rank=1,k=0,timer=null;
   function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
   function mk(i){var c=N[i%N.length],d=document.createElement('div');d.className='ir'+(c[4]?' fr':'');
-    d.innerHTML='<span class="av" style="background:'+c[3]+'">'+c[0].charAt(0).toUpperCase()+'</span><div><b>'+c[0]+(c[4]?' <em>friend</em>':'')+'</b><span>'+c[1]+'</span></div>'+(c[2]?'<i class="btn">'+c[2]+'</i>':'');return d;}
+    d.innerHTML='<span class="av" style="background:'+c[3]+'">'+c[0].charAt(0).toUpperCase()+'</span><div><b>'+c[0]+(c[4]?' <em>friend</em>':'')+'</b><span>'+c[1]+'</span></div>';return d;}
   function layout(){rows.forEach(function(r,i){r.style.transform='translateY('+(i*H)+'px)';r.style.opacity=i>=SLOTS?0:1;});}
   function add(){
     var d=mk(k++);d.style.transform='translateY(-'+H+'px)';d.style.opacity=0;L.appendChild(d);rows.unshift(d);
