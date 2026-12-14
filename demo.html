@@ -558,7 +558,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <body class="dk">
 <aside class="panel" id="panel"></aside>
 <main class="stage"><div class="scaler" id="scaler"><div class="phone"><div class="screen" id="screen" data-t="dark"></div></div></div></main>
-<nav class="dnav"><div class="in"><a class="br" href="./" aria-label="Hauls home"><b>Hauls</b><span>Instagram DMs concept</span></a><div class="sp"></div><a href="./">Pitch</a><a href="demo.html" class="cur">Demo</a><a href="features.html">Features</a></div></nav>
+<nav class="dnav"><div class="in"><a class="br" href="./" aria-label="Hauls home"><b>Hauls</b><span>Instagram DMs concept</span></a><div class="sp"></div><a href="./">Pitch</a><a href="demo.html" class="cur">Demo</a></div></nav>
 <a class="author" href="./#bio"><img src="archana.jpg" alt="Archana Raghu Prasad"><div class="ai"><span class="al">Author</span><span class="an">Archana Raghu Prasad</span><span class="ad">Educational concept only. Not affiliated with Meta. Handles and people are invented.</span></div></a>
 <div class="mbar" id="mbar"><button data-mm="menu">Menu</button><button class="wt" data-mm="watch">Play</button><button class="nx" data-mm="next">Start</button></div>
 <div class="tcap" id="tcap" aria-live="polite"></div>
@@ -1323,7 +1323,7 @@ function diyEnd(){ DIYCUR=-1; document.body.classList.remove('diy'); }
 function featuresTab(){
   const cur=FTMODE==='try'?DIYCUR:(MINI_RUN.on?MINI_RUN.id:-1);
   return `<div class="tw"><div class="seg ft"><button class="${FTMODE==='watch'?'on':''}" data-fm="watch">Watch it</button><button class="${FTMODE==='try'?'on':''}" data-fm="try">Try it</button></div>
-  <a class="fthigh" href="features.html">Features highlights →</a>
+  <a class="fthigh" href="./#how">Features highlights →</a>
   <p class="lead">${FTMODE==='watch'?'Tap a feature and the phone plays its demo. Tap the phone to take over.':'Tap a feature to set up its screen, then follow the hint and do it yourself.'}</p>
   ${FTMODE==='try'&&DIYCUR>=0?`<div class="diybox"><b>Try it · ${DIYCUR+1}. ${CAN[DIYCUR]}</b><p>${DIY[DIYCUR].t}</p><button data-diyreset="${DIYCUR}">Start over</button></div>`:''}
   <div class="cannow">You can now:</div>

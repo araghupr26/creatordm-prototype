@@ -6,123 +6,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Hauls: Instagram DMs concept</title>
-<meta name="description" content="A concept teardown by Archana Raghu Prasad: a save surface for the links and resources creators DM you after you comment.">
+<meta name="description" content="A concept teardown by Archana Raghu Prasad: Saves keep the post, Hauls keeps the link a creator DMs you after you comment.">
 <meta name="theme-color" content="#121117">
 <style>
 :root{
-  --bg:#EDEDF0;--card:#fff;--ink:#141218;--mute:#6B6977;--line:#E2E0E8;
-  --acc:#6A40F0;--acc-ink:#FFFFFF;--acc-soft:#EFEAFE;
-  --warm:#FFF3D6;--warm-ink:#6B4A00;
+  --bg:#121117;--card:#1C1B23;--ink:#F2F1F6;--mute:#A6A3B3;--line:#2C2A36;
+  --acc:#9B7BFF;--acc-ink:#121117;--acc-soft:#251F3D;
+  --warm:#332A14;--warm-ink:#F3D58A;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --navh:69px;
 }
-:root{--bg:#121117;--card:#1C1B23;--ink:#F2F1F6;--mute:#A6A3B3;--line:#2C2A36;--acc:#9B7BFF;--acc-ink:#121117;--acc-soft:#251F3D;--warm:#332A14;--warm-ink:#F3D58A;}
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:var(--acc)}
 
+/* nav */
 .nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .in{max-width:92%;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
-.nav .br{font-weight:800;font-size:16px;letter-spacing:-.01em}
-.nav .br span{color:var(--mute);font-weight:500;margin-left:6px;font-size:14px}
 .nav .sp{flex:1}
 .nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:14px;padding:6px 10px;border-radius:8px}
 .nav a.cur{color:var(--ink);background:var(--acc-soft)}
 .nav a:hover{color:var(--ink)}
+.nav .br{display:flex;flex-direction:column;line-height:1;font-weight:800}
+.nav .br b{font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.nav .br span{margin:3px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--mute)}
+.nav a.br{padding:0;background:none;color:inherit;border-radius:0}
 
 .wrap{max-width:860px;margin:0 auto;padding:28px 16px 48px}
 @media (min-width:1100px){.wrap{max-width:92%;padding:28px 32px 48px}}
 @media (min-width:1600px){.wrap{max-width:1440px}.nav .in{max-width:1440px}}
 
-/* Hero — big, airy, scannable */
-.hero{padding:28px 6px 36px}
+/* hero */
+.hero{padding:28px 6px 28px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
 .pop{color:var(--acc)}
 .kick{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-h1{font-size:clamp(38px,7vw,58px);line-height:1.02;letter-spacing:-.025em;margin:12px 0 18px;font-weight:800}
-.lede{font-size:19px;color:var(--mute);max-width:680px;line-height:1.55}
+h1{font-size:clamp(38px,6.4vw,60px);line-height:1.02;letter-spacing:-.025em;margin:12px 0 18px;font-weight:800}
+.lede{font-size:19px;color:var(--mute);max-width:640px;line-height:1.55}
 .lede b{color:var(--ink);font-weight:700}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.cta a{text-decoration:none;font-weight:700;font-size:15px;padding:14px 22px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);transition:transform .1s}
+.usp{margin-top:18px;font-size:clamp(20px,2.6vw,26px);font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.usp span{color:var(--acc)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.cta a{text-decoration:none;font-weight:700;font-size:15px;padding:14px 22px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);transition:transform .15s}
 .cta a:hover{transform:translateY(-1px)}
 .cta a.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+/* hero inbox animation */
+.ib{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 14px 16px;max-width:380px;width:100%;justify-self:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ib-h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;padding:2px 4px 10px}
+.ib-h small{font-weight:600;color:var(--mute);font-size:11.5px}
+.ibl{position:relative;height:220px;overflow:hidden}
+.ir{position:absolute;left:0;right:0;top:0;height:44px;display:flex;gap:10px;align-items:center;padding:0 6px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.ir .av,.dm .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.ir b{display:block;font-size:13.5px;line-height:16px}
+.ir div span{display:block;font-size:12px;color:var(--mute);line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-gap{text-align:center;color:var(--mute);letter-spacing:.3em;font-size:12px;padding:4px 0 6px}
+.ir.self{position:relative;background:var(--acc-soft);border-radius:14px;border:1px solid var(--acc)}
+.rank{margin-left:auto;font-family:var(--mono);font-weight:800;font-size:15px;color:var(--acc)}
 
-/* Section cards */
+/* section tracker */
+.trk{position:sticky;top:var(--navh);z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 -2px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.trk::-webkit-scrollbar{display:none}
+.trk a{flex:none;text-decoration:none;font-size:12.5px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 12px;display:flex;gap:7px;align-items:center;transition:color .2s,border-color .2s,background .2s}
+.trk a i{width:7px;height:7px;border-radius:50%;background:var(--c);display:block}
+.trk a.on{color:var(--ink);border-color:var(--c);background:var(--acc-soft)}
+
+/* act headers: level 1 */
+.act{display:flex;gap:20px;align-items:flex-start;margin:72px 4px 8px;padding-top:24px;border-top:3px solid var(--c);scroll-margin-top:calc(var(--navh) + 52px)}
+.act .an{font-family:var(--mono);font-size:clamp(46px,8vw,84px);font-weight:800;line-height:.85;letter-spacing:-.05em;color:var(--c);flex:none}
+.act .al{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.act h2{font-size:clamp(26px,3.8vw,40px);line-height:1.08;letter-spacing:-.022em;font-weight:800;margin:6px 0 8px}
+.act p{color:var(--mute);font-size:17px;max-width:660px;line-height:1.5}
+
+/* cards: level 2 */
 .slide{background:var(--card);border-radius:20px;padding:28px 26px;margin-top:14px;border:1px solid var(--line)}
-.slide .n{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
-.slide h2{font-size:26px;line-height:1.18;letter-spacing:-.01em;margin:6px 0 12px;font-weight:800}
+.slide .n{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.slide .n::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c,var(--acc));flex:none}
+.slide h2{font-size:26px;line-height:1.18;letter-spacing:-.01em;margin:8px 0 12px;font-weight:800}
 .slide p{font-size:16px;line-height:1.55}
 .slide p+p{margin-top:10px}
 .slide p b{font-weight:700}
+.slide .sub{color:var(--mute)}
 
-/* Big stat */
-.stat{background:var(--acc);color:var(--acc-ink);padding:34px 28px;border-color:var(--acc)}
-.stat .n{color:var(--acc-ink);opacity:.8}
-.bignum{font-size:clamp(110px,22vw,170px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin-top:6px}
-.bignum sup{font-size:.35em;vertical-align:top;margin-left:4px;font-weight:700;opacity:.85}
-.bigp{font-size:19px;line-height:1.45;margin-top:12px;max-width:580px;font-weight:500}
+.stat{background:var(--c);color:#14110f;padding:34px 28px;border-color:var(--c)}
+.stat .n{color:#14110f;opacity:.8}
+.stat .n::before{background:#14110f}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.stats .bn{font-size:clamp(56px,10vw,110px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.stats .bn sup{font-size:.4em;vertical-align:.9em}
+.stats p{font-size:15px;font-weight:700;margin-top:4px;line-height:1.3}
 
-/* Lists */
 ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:8px}
 li{font-size:16px;padding-left:20px;position:relative;line-height:1.55}
-li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--c,var(--acc))}
 li b{font-weight:700}
-
 .us{background:var(--acc-soft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px;line-height:1.45}
-.us b{font-weight:700}
 
-/* Metric grid */
-.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.m{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.m h3{font-size:15px;margin-bottom:4px;font-weight:700}
-.m p{font-size:14.5px;color:var(--mute);line-height:1.45}
-.m .fx{color:var(--ink);margin-top:6px;font-weight:600}
+/* tiles and lanes: level 3 */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tiles.two{grid-template-columns:1fr 1fr}
+.tiles.four{grid-template-columns:repeat(4,1fr)}
+.tiles.two .tl:last-child:nth-child(odd){grid-column:1/-1}
+.tl{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.tl h3{font-size:15px;font-weight:700;margin-bottom:5px}
+.tl p{font-size:14px!important;color:var(--mute);line-height:1.45!important}
+.tl p b{color:var(--ink)}
+.tl .lbl{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--acc));margin-bottom:4px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.lanes.three{grid-template-columns:repeat(3,1fr)}
+.ln{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ln h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.ln p{font-size:14.5px;color:var(--mute);line-height:1.5}
+.ln ul{margin:0;padding-left:0}
+.ln li{font-size:14px;color:var(--mute);line-height:1.45;margin:3px 0}
+.ln li b{color:var(--ink)}
+.ln .lv{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--acc));margin-bottom:6px}
+.ln.hi{border-color:var(--c,var(--acc));background:linear-gradient(170deg,var(--acc-soft),transparent 70%)}
 
-/* Feature cards */
-.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.f .fn{font-family:var(--mono);font-size:12px;color:var(--acc);font-weight:700}
-.f h3{font-size:17px;margin:4px 0 6px;font-weight:700;letter-spacing:-.005em}
-.f p{font-size:14.5px;color:var(--mute);line-height:1.48}
-
-/* Scope */
-.scope{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.sc{border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
-.sc h3{font-size:14px;margin-bottom:6px;font-weight:700;color:var(--acc);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.sc ul{margin-top:4px}
-.sc li{font-size:14.5px}
-.sc li::before{width:5px;height:5px;top:.75em}
-
-/* Risks */
-.risk{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin-top:12px}
-.risk h3{font-size:15px;font-weight:700;margin-bottom:4px}
-.risk p{font-size:14.5px;color:var(--mute);line-height:1.5}
-.risk p b{color:var(--ink);font-weight:700}
-
-/* KPIs */
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.k{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.k h3{font-size:14px;margin-bottom:2px;font-weight:700}
-.k p{font-size:13.5px;color:var(--mute);line-height:1.45}
-.k .t{color:var(--acc);font-weight:700;font-size:13px;margin-top:4px}
-
-/* Signal cards */
-.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
 .sg{background:var(--acc-soft);border-radius:14px;padding:14px 16px}
-.sg .n2{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--acc)}
+.sg .n2{font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--acc)}
 .sg .lb{font-size:13px;color:var(--ink);margin-top:4px;line-height:1.4;font-weight:600}
 .sg .sr{font-size:11.5px;color:var(--mute);margin-top:6px}
 .sg .sr a{color:var(--mute);text-decoration:underline}
 
-/* Two-col lanes */
-.lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.ln{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.ln h3{font-size:15px;font-weight:700;margin-bottom:6px}
-.ln p{font-size:14.5px;color:var(--mute);line-height:1.5}
-.ln p b{color:var(--ink);font-weight:700}
-.lanes.three{grid-template-columns:repeat(3,1fr)}
-.ln .lv{font-family:var(--mono,ui-monospace,monospace);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
-
-/* Persona card */
-.persona{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px;padding:20px;background:var(--bg);border:1px solid var(--line);border-radius:16px}
+/* persona and DMs */
+.persona{display:flex;gap:20px;align-items:flex-start;padding:20px;background:var(--bg);border:1px solid var(--line);border-radius:16px;margin-top:10px}
 .persona .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
 .persona .info{flex:1;min-width:0}
 .persona .pname{font-size:18px;font-weight:800;margin-bottom:2px}
@@ -130,9 +139,26 @@ li b{font-weight:700}
 .persona .pbits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .persona .pbits span{font-size:12.5px;color:var(--mute);line-height:1;padding:6px 12px;border:1px solid var(--line);border-radius:100px;white-space:nowrap}
 .persona .pbits span i{font-style:normal;margin-right:4px}
-@media (max-width:600px){.persona{flex-direction:column;align-items:center;text-align:center}.persona .pbits{justify-content:center}}
+.dms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.dm{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.dm .av{width:44px;height:44px;font-size:17px}
+.dm>div{flex:1;min-width:0}.dm b{font-size:14.5px}
+.dm .t{float:right;font-size:11.5px;color:var(--mute);font-weight:500}
+.dm p{font-size:14px!important;color:var(--mute);margin-top:2px;line-height:1.4!important}
+.dmq{grid-column:1/-1;font-size:14px;color:var(--mute);text-align:center}
+.js .dms .dm{opacity:0;transform:translateY(12px)}
+.js .dms.in .dm{animation:dmIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes dmIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-/* Snapshot evidence cards */
+/* timeline */
+.tline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:16px;position:relative}
+.tline::before{content:"";position:absolute;left:8%;right:8%;top:11px;height:2px;background:var(--line)}
+.ts{position:relative;padding:0 14px;text-align:left}
+.ts i{display:block;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--c);margin-bottom:10px;position:relative;z-index:1}
+.ts b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ts p{font-size:14.5px!important;color:var(--ink);margin-top:3px;line-height:1.4!important}
+
+/* complaints */
 .snaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .snap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
 .snap-head{padding:10px 14px 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
@@ -141,70 +167,123 @@ li b{font-weight:700}
 .snap-head .typ{font-size:10px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .snap-body{padding:12px 14px 14px}
 .snap-body .qt{font-size:14.5px;line-height:1.5;font-style:italic;color:var(--ink)}
-.snap-body .qt::before{content:open-quote;font-size:22px;line-height:0;vertical-align:-.3em;color:var(--acc);margin-right:2px}
-.snap-body .qt::after{content:close-quote;font-size:22px;line-height:0;vertical-align:-.3em;color:var(--acc);margin-left:1px}
+.snap-body .qt::before{content:open-quote;font-size:22px;line-height:0;vertical-align:-.3em;color:var(--c,var(--acc));margin-right:2px}
+.snap-body .qt::after{content:close-quote;font-size:22px;line-height:0;vertical-align:-.3em;color:var(--c,var(--acc));margin-left:1px}
 .snap-body .ctx{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.4}
 .snap-body .ctx b{color:var(--ink);font-weight:600}
 .snap-link{display:block;padding:8px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--acc);text-decoration:none;font-weight:600}
 .snap-link:hover{background:var(--acc-soft)}
-@media (max-width:620px){.snaps{grid-template-columns:1fr}}
-
-/* Small / notes / footer */
-.small{font-size:11.5px;color:var(--mute);margin-top:12px;line-height:1.5}
 .ast{font-size:.62em;font-weight:700;margin-left:1px;vertical-align:super;line-height:0}.ast a{color:var(--acc);text-decoration:none}
-.notes{margin:10px 0 0 18px;font-size:12px;color:var(--mute);line-height:1.55}.notes li{margin-top:6px;padding-left:4px;font-size:12px;line-height:1.55}.notes li::before{content:none}h1 .ast,h2 .ast{font-size:.4em}.notes li::marker{color:var(--acc);font-weight:700}.notes a{color:var(--mute);text-decoration:underline}.notes li:target{color:var(--ink)}
+
+/* metric tiles */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.m{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.m h3{font-size:16px;margin-bottom:8px;font-weight:800}
+.m dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px;line-height:1.4}
+.m dt{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.m dd{color:var(--mute)}
+.m dd.fx{color:var(--ink);font-weight:700}
+
+/* USP card */
+.prop{border:2px solid var(--c);background:linear-gradient(160deg,var(--acc-soft),var(--card) 70%);padding:36px 32px}
+.prop h2{font-size:clamp(30px,5vw,48px)!important;line-height:1.08!important;letter-spacing:-.025em!important;margin:10px 0 16px!important}
+.jtbd{font-size:clamp(19px,2.4vw,24px);line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:12px 0 4px;padding-left:18px;border-left:3px solid var(--c)}
+.jtbd span{color:var(--acc)}
+.small{font-size:11.5px;color:var(--mute);margin-top:12px;line-height:1.5}
 .slide p.small{font-size:11.5px;color:var(--mute);margin-top:12px;line-height:1.5}
+
+/* feature stage */
+.fs{display:grid;grid-template-columns:1fr 330px;gap:28px;margin-top:16px;align-items:start}
+.fl{display:flex;flex-direction:column;gap:2px}
+.fg{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--c);margin:14px 0 4px;padding-left:2px}
+.fg:first-child{margin-top:0}
+.fb{display:flex;gap:10px;align-items:baseline;text-align:left;width:100%;background:none;border:1px solid transparent;border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer;transition:background .2s,border-color .2s}
+.fb b{font-family:var(--mono);font-size:11px;color:var(--mute);min-width:22px}
+.fb:hover{background:var(--bg)}
+.fb.on{background:var(--acc-soft);border-color:var(--c);font-weight:700}
+.fb.on b{color:var(--c)}
+.fp{position:sticky;top:calc(var(--navh) + 64px)}
+.ph{position:relative;width:100%;height:580px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#262433 0%,#121117 75%);border:1px solid var(--line)}
+.ph iframe{position:absolute;left:50%;top:50%;width:422px;height:894px;border:0;transform:translate(-50%,-50%) scale(.62);pointer-events:none;background:transparent}
+.live{position:absolute;top:10px;left:10px;z-index:2;background:rgba(10,10,20,.6);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center;backdrop-filter:blur(8px)}
+.live i{width:6px;height:6px;border-radius:50%;background:#8E8A9C}
+.live.on i{background:#2FBF71;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.fcap{margin-top:10px;min-height:92px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:0 12px 12px 0;padding:10px 14px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.fcap h4{color:var(--ink);font-size:14.5px;margin-bottom:3px}
+.fcap .stp{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--c);margin-bottom:2px}
+.fcta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fcta a{text-decoration:none;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.fcta a.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute);margin-left:8px;vertical-align:middle}
+
+/* value */
+.vs{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px}
+.vs .ln h3{display:flex;align-items:center;gap:8px}
+
+/* details */
+details.acc{border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--bg)}
+details.acc>summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"+";margin-left:auto;font-family:var(--mono);color:var(--c,var(--acc));font-size:18px;transition:transform .2s}
+details.acc[open]>summary::after{transform:rotate(45deg)}
+details.acc>summary small{font-weight:500;color:var(--mute);font-size:12.5px}
+details.acc .inner{padding:0 14px 14px}
+details.more{margin-top:12px}
+details.more>summary{cursor:pointer;list-style:none;text-align:center;font-weight:700;font-size:14px;color:var(--acc);padding:10px;border:1px dashed var(--line);border-radius:12px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more[open]>summary{margin-bottom:12px}
+
+/* scope, kpi */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.sc{border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.sc h3{font-size:13px;margin-bottom:6px;font-weight:700;color:var(--c);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.sc li{font-size:14.5px}
+.sc li::before{width:5px;height:5px;top:.75em}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.k{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k h3{font-size:14px;margin-bottom:2px;font-weight:700}
+.k p{font-size:13.5px;color:var(--mute);line-height:1.45}
+.k .t{color:var(--c);font-weight:800;font-size:13px;margin-top:4px}
+
 .note{background:var(--warm);color:var(--warm-ink);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px;line-height:1.45}
 .note b{font-weight:700}
+.notes{margin:10px 0 0 18px;font-size:12px;color:var(--mute);line-height:1.55}.notes li{margin-top:6px;padding-left:4px;font-size:12px;line-height:1.55}.notes li::before{content:none}.notes li::marker{color:var(--acc);font-weight:700}.notes a{color:var(--mute);text-decoration:underline}.notes li:target{color:var(--ink)}
 
-.me{margin-top:20px;background:var(--ink);color:var(--bg);border-radius:20px;padding:26px 24px}
-.me .n{color:inherit;opacity:.65}
-.me h2{color:inherit;margin-bottom:8px}
+.me{display:flex;gap:24px;align-items:center;margin-top:48px;background:var(--ink);color:var(--bg);border-radius:20px;padding:26px 24px}
+.me .n{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
+.me h2{margin-bottom:8px;font-size:26px;font-weight:800}
 .me p{font-size:15px;opacity:.9;line-height:1.5}
-.me a{color:inherit;font-weight:700}
-
+.me .pic{width:260px;height:auto;aspect-ratio:900/659;object-fit:cover;border-radius:14px;flex:none}
 .legal{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-height:1.5}
-.legal a{color:var(--mute)}
 
+/* motion */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 80ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .dms .dm{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}.live.on i{animation:none}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .fs{grid-template-columns:1fr}
+  .fp{position:static;order:-1;max-width:330px;margin:0 auto;width:100%}
+  .vs{grid-template-columns:1fr}
+  .tiles.four{grid-template-columns:1fr 1fr}
+}
 @media (max-width:620px){
-  .mt,.features,.scope,.kpi,.lanes,.lanes.three{grid-template-columns:1fr}
+  .mt,.scope,.kpi,.lanes,.lanes.three,.tiles,.tiles.two,.tiles.four,.snaps,.dms,.stats{grid-template-columns:1fr}
   .slide{padding:22px 20px}
   .stat{padding:26px 20px}
-  .nav .in{padding:12px 16px;gap:8px}
-  .nav a{padding:6px 8px}
-  .hero{padding:20px 6px 28px}
+  .prop{padding:26px 20px}
+  .nav .in{padding:10px 14px;gap:6px}
+  .nav a{font-size:13px;padding:6px 8px}
+  .nav .br b{font-size:22px}.nav .br span{font-size:9.5px;letter-spacing:.02em}
+  .act{flex-direction:column;gap:8px;margin-top:56px}
+  .persona{flex-direction:column;align-items:center;text-align:center}.persona .pbits{justify-content:center}
+  .tline{grid-template-columns:1fr;gap:14px}.tline::before{display:none}.ts{padding:0}
+  .me{flex-direction:column;align-items:stretch}.me .pic{width:100%}
+  .stats{gap:6px}
 }
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
-.stats .bn{font-size:clamp(56px,10vw,96px);line-height:1;font-weight:800;letter-spacing:-.04em}
-.stats .bn sup{font-size:.4em;vertical-align:.9em}
-.stats p{font-size:15px;font-weight:600;margin-top:4px;line-height:1.3}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.tiles.two{grid-template-columns:1fr 1fr}
-.tiles.two .tl:last-child:nth-child(odd){grid-column:1/-1}
-.tl{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
-.tl h3{font-size:15px;font-weight:700;margin-bottom:5px}
-.tl p{font-size:14px!important;color:var(--mute);line-height:1.45!important}
-.tl p b{color:var(--ink)}
-.ln ul,.ticks{margin:0;padding-left:18px}
-.ln li{font-size:14px;color:var(--mute);line-height:1.45;margin:3px 0}
-.ln li b{color:var(--ink)}
-.ticks li{font-size:16px;line-height:1.5;margin:3px 0}
-@media (max-width:620px){.stats,.tiles,.tiles.two{grid-template-columns:1fr}.stats{gap:6px}}
-.part{display:flex;align-items:baseline;gap:12px;margin:46px 4px 4px;font-size:22px;font-weight:800;letter-spacing:-.01em}
-.part span{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:3px 10px;flex:none}
-.prop{border:2px solid var(--acc);background:linear-gradient(160deg,var(--acc-soft),var(--card) 70%);padding:34px 30px}
-.prop h2{font-size:clamp(32px,5.2vw,48px)!important;line-height:1.08!important;letter-spacing:-.025em!important;margin:8px 0 16px!important}
-.me{display:flex;gap:24px;align-items:center}
-.me .pic{width:260px;height:auto;aspect-ratio:900/659;object-fit:cover;border-radius:14px;flex:none}
-@media (max-width:620px){.me{flex-direction:column;align-items:stretch}.me .pic{width:100%}.part{font-size:19px;flex-wrap:wrap;gap:8px}}
-.nav .br{display:flex;flex-direction:column;line-height:1}
-.nav .br b{font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
-.nav .br span{margin:3px 0 0!important;font-size:11.5px!important;font-weight:600!important;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-.nav a.br{padding:0;background:none;color:inherit;border-radius:0}
-@media (max-width:480px){.nav .br b{font-size:22px}.nav .br span{font-size:9.5px!important;letter-spacing:.02em}.nav a{padding:6px 7px}}
-@media (max-width:480px){.nav .in{padding:10px 14px;gap:6px}.nav a{font-size:13px;padding:6px 8px}}
-@media (max-width:370px){.nav .br span{display:none!important}.nav .br b{font-size:20px}.nav a{padding:5px 6px}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:370px){.nav .br span{display:none}.nav .br b{font-size:20px}}
 </style>
 </head>
 <body>
@@ -213,57 +292,65 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="sp"></div>
   <a href="./" class="cur">Pitch</a>
   <a href="demo.html">Demo</a>
-  <a href="features.html">Features</a>
 </div></nav>
 
 <main class="wrap">
 
 <header class="hero">
-  <div class="kick">Instagram DMs · Concept teardown</div>
-  <h1>Your friends are 18 chats down.</h1>
-  <p class="lede">Comment a keyword like <b>GUIDE</b> or <b>PASTA</b> and a creator DMs you links and resources. Each one adds an automated thread above your friends. Hauls keeps those links and resources findable and puts friends back on top.</p>
-  <div class="cta">
-    <a class="p" href="demo.html?play">Watch the demo (90s)</a>
-    <a href="demo.html">Try it yourself</a>
+  <div>
+    <div class="kick">Instagram DMs · Concept teardown</div>
+    <h1>Your friends are 18 chats down.</h1>
+    <p class="lede">Comment a keyword like <b>GUIDE</b> or <b>PASTA</b> and a creator DMs you the link. Every one adds an automated thread above your friends.</p>
+    <p class="usp">Saves keep the post. <span>Hauls keeps what you asked for.</span></p>
+    <div class="cta">
+      <a class="p" href="demo.html?play">Watch the demo (90s)</a>
+      <a href="demo.html">Try it yourself</a>
+      <a href="#how">See the features</a>
+    </div>
+  </div>
+  <div class="ib" aria-hidden="true">
+    <div class="ib-h">Messages <small>creators keep arriving</small></div>
+    <div class="ibl" id="ibl"></div>
+    <div class="ib-gap">· · ·</div>
+    <div class="ir self"><span class="av" style="background:#1F9D8A">E</span><div><b>emily</b><span>wait what were the Lisbon spots??</span></div><span class="rank" id="rk">1st</span></div>
   </div>
 </header>
 
-<section class="slide">
+<nav class="trk" id="trk" aria-label="Sections">
+  <a href="#a1" data-a="1" style="--c:#8E8A9C"><i></i>1 The shift</a>
+  <a href="#a2" data-a="2" style="--c:#F2994A"><i></i>2 What's broken</a>
+  <a href="#a3" data-a="3" style="--c:#9B7BFF"><i></i>3 The fix</a>
+  <a href="#a4" data-a="4" style="--c:#2FBF71"><i></i>4 Why it matters</a>
+  <a href="#a5" data-a="5" style="--c:#4DA3FF"><i></i>5 How we'd prove it</a>
+</nav>
+
+<!-- ACT 1 -->
+<div style="--c:#8E8A9C">
+<div class="act" id="a1"><div class="an">01</div><div><div class="al">Context</div><h2>Instagram now hands out links in the comments.</h2><p>Creators in every niche DM a resource to anyone who comments a keyword. The inbox was built for friends.</p></div></div>
+
+<section class="slide rv">
   <div class="n">Why it's everywhere</div>
   <h2>Everyone and their mama is <span class="pop">commenting for links.</span></h2>
-  <p>Instagram is where a lot of people shop and learn now. So creators in every niche DM links and resources to anyone who comments a keyword.</p>
+  <p>Instagram is where a lot of people shop and learn now. So creators DM links and resources to anyone who comments a keyword.</p>
   <div class="sig">
-    <div class="sg"><div class="n2">26%</div><div class="lb">Of social users turn to Instagram to discover products.<sup class="ast"><a href="#n1">*1</a></sup></div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, 2026</a></div></div>
+    <div class="sg rv"><div class="n2"><span class="cnt" data-to="26">26</span>%</div><div class="lb">Of social users turn to Instagram to discover products.<sup class="ast"><a href="#n1">*1</a></sup></div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, 2026</a></div></div>
+    <div class="sg rv"><div class="n2"><span class="cnt" data-to="3">3</span>B</div><div class="lb">Monthly active Instagram users.</div><div class="sr"><a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds">TechCrunch, Sep 2025</a></div></div>
+    <div class="sg rv"><div class="n2">Meta</div><div class="lb">is testing keyword auto-DMs in its own Instagram ad tools: up to five keywords, each sending a DM to anyone who comments it.</div><div class="sr"><a href="https://socialmediatoday.com/news/meta-tests-auto-dm-response-for-instagram-ad-comments/828791">Social Media Today, Aug 2026</a></div></div>
+    <div class="sg rv"><div class="n2"><span class="cnt" data-to="57052">57,052</span></div><div class="lb">One example: comment-to-DM attempts in a single vendor's log, Feb to Aug 2026.</div><div class="sr"><a href="https://creatorlanehq.com/blog/instagram-dm-automation-what-real-data-shows-2026">Creator Lane</a>, a DM automation vendor</div></div>
   </div>
   <p style="margin-top:14px">What gets handed out behind a comment: <a href="https://buffer.com/resources/instagram-dm-automation/">a CV template and remote-work resources</a>, <a href="https://www.inro.social/templates/send-ai-prompt-from-instagram-comments">AI prompts</a>, <a href="https://www.planoly.com/blog/comment-to-dm-keyword-ideas-and-templates">recipes, guides, checklists and templates</a>.</p>
 </section>
+</div>
 
-<div class="part"><span>Part 1</span>The teardown: what's broken today</div>
+<!-- ACT 2 -->
+<div style="--c:#F2994A">
+<div class="act" id="a2"><div class="an">02</div><div><div class="al">Teardown · what I tested and what broke</div><h2>One comment. Three weeks. A friend lost in the pile.</h2><p>I ran a single scenario end to end, then checked who else has hit the same wall.</p></div></div>
 
-<section class="slide stat">
-  <div class="n">The gap</div>
-  <div class="stats">
-    <div><div class="bn">18<sup>th</sup></div><p>where Emily's chat ends up</p></div>
-    <div><div class="bn">14</div><p>creator threads above her</p></div>
-    <div><div class="bn">4</div><p>steps before the link shows up</p></div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="n">Signal</div>
-  <h2>Already big, getting bigger.</h2>
-  <div class="sig">
-    <div class="sg"><div class="n2">3B</div><div class="lb">Monthly active Instagram users.</div><div class="sr"><a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds">TechCrunch, Sep 2025</a></div></div>
-    <div class="sg"><div class="n2">Meta</div><div class="lb">is testing keyword auto-DMs in its own Instagram ad tools: up to five keywords, each sending a DM to anyone who comments it.</div><div class="sr"><a href="https://socialmediatoday.com/news/meta-tests-auto-dm-response-for-instagram-ad-comments/828791">Social Media Today, Aug 2026</a></div></div>
-    <div class="sg"><div class="n2">57,052</div><div class="lb">One example: comment-to-DM attempts in a single vendor's log, Feb to Aug 2026.</div><div class="sr"><a href="https://creatorlanehq.com/blog/instagram-dm-automation-what-real-data-shows-2026">Creator Lane</a>, a DM automation vendor</div></div>
-  </div>
-</section>
-
-<section class="slide">
+<section class="slide rv">
   <div class="n">The user</div>
   <h2>Meet Nora.</h2>
   <div class="persona">
-    <img class="avatar" src="nora.webp" alt="Nora">
+    <img class="avatar" src="nora.webp" alt="Nora" width="72" height="72">
     <div class="info">
       <div class="pname">Nora</div>
       <div class="page">28</div>
@@ -285,101 +372,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
 </section>
 
-<section class="slide">
+<section class="slide rv">
   <div class="n">Why it's hard</div>
   <h2>Nora can't tell @glowbymia from @glowwithkayla.</h2>
+  <div class="dms">
+    <div class="dm" style="--d:.15s"><span class="av" style="background:linear-gradient(135deg,#F4515F,#F28C28)">G</span><div><b>glowbymia</b><span class="t">3w</span><p>Here's your link, gorgeous 💕</p></div></div>
+    <div class="dm" style="--d:1s"><span class="av" style="background:linear-gradient(135deg,#7C4DEB,#3B4FD8)">G</span><div><b>glowwithkayla</b><span class="t">3w</span><p>Your link, gorgeous 💗 enjoy!</p></div></div>
+    <div class="dmq">Same words, same button, two strangers. Which one had the skincare routine?</div>
+  </div>
   <div class="tiles">
-    <div class="tl"><h3>She doesn't follow these creators</h3><p>Reels surface people she's never heard of. Their handles are meaningless to her.</p></div>
-    <div class="tl"><h3>Nothing says what the reel was about</h3><p>The handle doesn't help. The link doesn't help. Was it hair, skin, or a recipe?</p></div>
-    <div class="tl"><h3>The link is buried in one of six chats</h3><p>One creator sent three links. Or three creators sent similar ones. She's scrolling through all of them.</p></div>
+    <div class="tl rv"><h3>She doesn't follow these creators</h3><p>Reels surface people she's never heard of. Their handles are meaningless to her.</p></div>
+    <div class="tl rv"><h3>Nothing says what the reel was about</h3><p>The handle doesn't help. The link doesn't help. Was it hair, skin, or a recipe?</p></div>
+    <div class="tl rv"><h3>The link is buried in one of six chats</h3><p>One creator sent three links. Or three creators sent similar ones. She's scrolling through all of them.</p></div>
   </div>
 </section>
 
-<section class="slide">
-  <div class="n">Frustration</div>
-  <h2>People already complain about this.</h2>
-  <div class="snaps">
-
-    <div class="snap">
-      <div class="snap-head"><div class="ico" style="background:#1DA1F2;color:#fff">T</div><div class="src">T-Pain</div><div class="typ">Celebrity</div></div>
-      <div class="snap-body">
-        <div class="qt">I was today years old when I found out about the request folder on Instagram that's full of celebs trying to reach me.</div>
-        <div class="ctx">Fergie and Diplo were among the names waiting there. Meghan Trainor commented <b>"SAME WTFFF."</b></div>
-      </div>
-      <a class="snap-link" href="https://www.inverse.com/input/culture/t-pain-missed-out-on-iconic-celeb-collabs-because-instagrams-ux-sucks" target="_blank">Inverse, 2021 →</a>
-    </div>
-
-    <div class="snap">
-      <div class="snap-head"><div class="ico" style="background:#E1306C;color:#fff">IG</div><div class="src">Adam Mosseri</div><div class="typ">Head of Instagram</div></div>
-      <div class="snap-body">
-        <div class="qt">...when you go to the requests inbox, sometimes it can be really overwhelming.</div>
-        <div class="ctx">Instagram's fix: sort and filter requests by sender type and follower count. <b>It doesn't touch the automated replies a commenter gets.</b><sup class="ast"><a href="#n2">*2</a></sup></div>
-      </div>
-      <a class="snap-link" href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/" target="_blank">TechCrunch, Nov 2024 →</a>
-    </div>
-
-    <div class="snap">
-      <div class="snap-head"><div class="ico" style="background:#FF6154;color:#fff">L8</div><div class="src">Lemon8 comment</div><div class="typ">Regular user</div></div>
-      <div class="snap-body">
-        <div class="qt">I did this and I still can't find them.</div>
-        <div class="ctx">Reply to a post about sorting saves into categories. <b>Organizing didn't make them findable.</b></div>
-      </div>
-      <a class="snap-link" href="https://www.lemon8-app.com/@eva_hapi/7449941845846639146?region=us" target="_blank">Lemon8 thread →</a>
-    </div>
-
-    <div class="snap">
-      <div class="snap-head"><div class="ico" style="background:#FF8C00;color:#fff">S</div><div class="src">Substack blog post</div><div class="typ">Regular user</div></div>
-      <div class="snap-body">
-        <div class="qt">My IG saves were a graveyard.</div>
-        <div class="ctx">2,815 saves in 59 folders. He says the useful parts were <b>"stuck in the caption or spoken in the reel."</b></div>
-      </div>
-      <a class="snap-link" href="https://farrisgreen.substack.com/p/instagram-saves-claude" target="_blank">Substack →</a>
-    </div>
-
-    <div class="snap">
-      <div class="snap-head"><div class="ico" style="background:#5865F2;color:#fff">PH</div><div class="src">JustDM (Product Hunt)</div><div class="typ">Builder</div></div>
-      <div class="snap-body">
-        <div class="qt">...No search. No organization. Lost ideas.</div>
-        <div class="ctx"><b>JustDM: send it a Reel by DM, tag it, search by tag.</b></div>
-      </div>
-      <a class="snap-link" href="https://www.producthunt.com/products/justdm/launches" target="_blank">Product Hunt →</a>
-    </div>
-
-    <div class="snap">
-      <div class="snap-head"><div class="ico" style="background:#6A40F0;color:#fff">PA</div><div class="src">PhoneArena, Dec 2024</div><div class="typ">Tech press</div></div>
-      <div class="snap-body">
-        <div class="qt">...there's no way to currently do this on Instagram.</div>
-        <div class="ctx">"This" is keyword search in DMs. A user asked Mosseri for it in the Requests folder. <b>He said it might come in 2025.</b></div>
-      </div>
-      <a class="snap-link" href="https://www.phonearena.com/news/instagrams-request-inbox-may-get-a-keyword-search-feature-in-the-future_id166225" target="_blank">PhoneArena →</a>
-    </div>
-
-    <div class="snap">
-      <div class="snap-head"><div class="ico" style="background:#FF6154;color:#fff">IJ</div><div class="src">Product Hunt comment</div><div class="typ">User</div></div>
-      <div class="snap-body">
-        <div class="qt">Would love to see a dedicated inbox view of all those links / resources that people have sent over.</div>
-        <div class="ctx">Asked on the InboxJoy launch. <b>The maker offered a "Star" view as a possible fix.</b></div>
-      </div>
-      <a class="snap-link" href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms" target="_blank">Product Hunt →</a>
-    </div>
-
-    <div class="snap">
-      <div class="snap-head"><div class="ico" style="background:#2F80ED;color:#fff">MC</div><div class="src">ManyChat community</div><div class="typ">Automation users</div></div>
-      <div class="snap-body">
-        <div class="qt">...how many sales potentially have not gone through due to this error.</div>
-        <div class="ctx">A creator's automated DMs weren't visible to some recipients. <b>Buttons don't show on Instagram Desktop; some messages sat in requests.</b></div>
-      </div>
-      <a class="snap-link" href="https://community.manychat.com/general-q-a-43/problem-with-people-not-able-to-see-instagram-dm-automation-or-open-link-via-button-188" target="_blank">ManyChat community →</a>
-    </div>
-
+<section class="slide rv">
+  <div class="n">The test</div>
+  <h2>Nora comments GUIDE for a fermentation kit.</h2>
+  <div class="tline">
+    <div class="ts rv"><i></i><b>Day 0</b><p>Comments GUIDE under the reel.</p></div>
+    <div class="ts rv"><i></i><b>Day 1</b><p>The DM lands as a request. Four steps, one a follow gate, before the link shows.</p></div>
+    <div class="ts rv"><i></i><b>Week 3</b><p>She can't find the kit, or her friend.</p></div>
   </div>
-  <p class="small">Eight sources, one pattern: things land in DMs and are hard to find again.</p>
-</section>
-
-<section class="slide">
-  <div class="n">The scenario</div>
-  <h2>Comments GUIDE for a fermentation kit.</h2>
-  <p>Three weeks later she can't find the kit, or her friend.</p>
   <div class="lanes">
     <div class="ln"><h3>What she wants</h3><ul>
       <li>Friends where they were before</li>
@@ -389,47 +404,271 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="ln"><h3>What breaks</h3><ul>
       <li><b>Friends sink</b> under automated replies and follow-ups</li>
       <li><b>Search looks at names, not the reel.</b> A link behind a CTA button isn't in the message text at all.</li>
-      <li><b>Four steps</b> before the link, one a follow gate. Unless you follow the creator, the DM lands in Requests.</li>
       <li><b>Follow gates hold the link.</b> ManyChat's flow <a href="https://help.manychat.com/hc/en-us/articles/20310878273692-Quick-Automation-Grow-followers-from-comments">asks you to follow before it sends the link</a>. Until you do, the link waits, and nothing tells you it's waiting.</li>
     </ul></div>
   </div>
 </section>
 
-<section class="slide">
-  <div class="n">Measurement</div>
-  <h2>The current metrics are lying.</h2>
-  <p>Comment-to-DM is a request flow, not conversation. Four fixes:</p>
+<section class="slide stat rv">
+  <div class="n">The result</div>
+  <div class="stats">
+    <div><div class="bn"><span class="cnt" data-to="18">18</span><sup>th</sup></div><p>where Emily's chat ends up</p></div>
+    <div><div class="bn"><span class="cnt" data-to="14">14</span></div><p>creator threads above her</p></div>
+    <div><div class="bn"><span class="cnt" data-to="4">4</span></div><p>steps before the link shows up</p></div>
+  </div>
+</section>
+
+<section class="slide rv">
+  <div class="n">Frustration</div>
+  <h2>People already complain about this.</h2>
+  <div class="snaps">
+
+    <div class="snap rv">
+      <div class="snap-head"><div class="ico" style="background:#E1306C;color:#fff">IG</div><div class="src">Adam Mosseri</div><div class="typ">Head of Instagram</div></div>
+      <div class="snap-body">
+        <div class="qt">...when you go to the requests inbox, sometimes it can be really overwhelming.</div>
+        <div class="ctx">Instagram's fix: sort and filter requests by sender type and follower count. <b>It doesn't touch the automated replies a commenter gets.</b><sup class="ast"><a href="#n2">*2</a></sup></div>
+      </div>
+      <a class="snap-link" href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/" target="_blank" rel="noopener">TechCrunch, Nov 2024 →</a>
+    </div>
+
+    <div class="snap rv">
+      <div class="snap-head"><div class="ico" style="background:#FF6154;color:#fff">IJ</div><div class="src">Product Hunt comment</div><div class="typ">User</div></div>
+      <div class="snap-body">
+        <div class="qt">Would love to see a dedicated inbox view of all those links / resources that people have sent over.</div>
+        <div class="ctx">Asked on the InboxJoy launch. <b>The maker offered a "Star" view as a possible fix.</b></div>
+      </div>
+      <a class="snap-link" href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms" target="_blank" rel="noopener">Product Hunt →</a>
+    </div>
+
+    <div class="snap rv">
+      <div class="snap-head"><div class="ico" style="background:#FF8C00;color:#fff">S</div><div class="src">Substack blog post</div><div class="typ">Regular user</div></div>
+      <div class="snap-body">
+        <div class="qt">My IG saves were a graveyard.</div>
+        <div class="ctx">2,815 saves in 59 folders. He says the useful parts were <b>"stuck in the caption or spoken in the reel."</b></div>
+      </div>
+      <a class="snap-link" href="https://farrisgreen.substack.com/p/instagram-saves-claude" target="_blank" rel="noopener">Substack →</a>
+    </div>
+
+    <div class="snap rv">
+      <div class="snap-head"><div class="ico" style="background:#FF6154;color:#fff">L8</div><div class="src">Lemon8 comment</div><div class="typ">Regular user</div></div>
+      <div class="snap-body">
+        <div class="qt">I did this and I still can't find them.</div>
+        <div class="ctx">Reply to a post about sorting saves into categories. <b>Organizing didn't make them findable.</b></div>
+      </div>
+      <a class="snap-link" href="https://www.lemon8-app.com/@eva_hapi/7449941845846639146?region=us" target="_blank" rel="noopener">Lemon8 thread →</a>
+    </div>
+
+  </div>
+  <details class="more">
+    <summary>Four more sources</summary>
+    <div class="snaps" style="margin-top:0">
+      <div class="snap">
+        <div class="snap-head"><div class="ico" style="background:#1DA1F2;color:#fff">T</div><div class="src">T-Pain</div><div class="typ">Celebrity</div></div>
+        <div class="snap-body">
+          <div class="qt">I was today years old when I found out about the request folder on Instagram that's full of celebs trying to reach me.</div>
+          <div class="ctx">Fergie and Diplo were among the names waiting there. Meghan Trainor commented <b>"SAME WTFFF."</b></div>
+        </div>
+        <a class="snap-link" href="https://www.inverse.com/input/culture/t-pain-missed-out-on-iconic-celeb-collabs-because-instagrams-ux-sucks" target="_blank" rel="noopener">Inverse, 2021 →</a>
+      </div>
+      <div class="snap">
+        <div class="snap-head"><div class="ico" style="background:#5865F2;color:#fff">PH</div><div class="src">JustDM (Product Hunt)</div><div class="typ">Builder</div></div>
+        <div class="snap-body">
+          <div class="qt">...No search. No organization. Lost ideas.</div>
+          <div class="ctx"><b>JustDM: send it a Reel by DM, tag it, search by tag.</b></div>
+        </div>
+        <a class="snap-link" href="https://www.producthunt.com/products/justdm/launches" target="_blank" rel="noopener">Product Hunt →</a>
+      </div>
+      <div class="snap">
+        <div class="snap-head"><div class="ico" style="background:#6A40F0;color:#fff">PA</div><div class="src">PhoneArena, Dec 2024</div><div class="typ">Tech press</div></div>
+        <div class="snap-body">
+          <div class="qt">...there's no way to currently do this on Instagram.</div>
+          <div class="ctx">"This" is keyword search in DMs. A user asked Mosseri for it in the Requests folder. <b>He said it might come in 2025.</b></div>
+        </div>
+        <a class="snap-link" href="https://www.phonearena.com/news/instagrams-request-inbox-may-get-a-keyword-search-feature-in-the-future_id166225" target="_blank" rel="noopener">PhoneArena →</a>
+      </div>
+      <div class="snap">
+        <div class="snap-head"><div class="ico" style="background:#2F80ED;color:#fff">MC</div><div class="src">ManyChat community</div><div class="typ">Automation users</div></div>
+        <div class="snap-body">
+          <div class="qt">...how many sales potentially have not gone through due to this error.</div>
+          <div class="ctx">A creator's automated DMs weren't visible to some recipients. <b>Buttons don't show on Instagram Desktop; some messages sat in requests.</b></div>
+        </div>
+        <a class="snap-link" href="https://community.manychat.com/general-q-a-43/problem-with-people-not-able-to-see-instagram-dm-automation-or-open-link-via-button-188" target="_blank" rel="noopener">ManyChat community →</a>
+      </div>
+    </div>
+  </details>
+  <p class="small">Eight sources, one pattern: things land in DMs and are hard to find again.</p>
+</section>
+
+<section class="slide rv">
+  <div class="n">Why Instagram doesn't see it</div>
+  <h2>Its own numbers read this wrong.</h2>
+  <p>Comment-to-DM is a request flow, not a conversation. Four common numbers mislead, and each has a fix.</p>
   <div class="mt">
-    <div class="m"><h3>Opens</h3><p>Hunting for a buried link looks like engagement.</p><p class="fx">Count person-to-person opens separately.</p></div>
-    <div class="m"><h3>Message volume</h3><p>Automation inflates it.</p><p class="fx">Make person-to-person the headline.</p></div>
-    <div class="m"><h3>Keyword comments</h3><p>"GUIDE" reads like a reply. It's intent.</p><p class="fx">Tag as requests. Track delivery and revisit.</p></div>
-    <div class="m"><h3>Time in inbox</h3><p>Hunting looks like attention.</p><p class="fx">Time to open a friend's chat. Shorter wins.</p></div>
+    <div class="m rv"><h3>Opens</h3><dl><dt>Reads as</dt><dd>Engagement</dd><dt>Really</dt><dd>Nora hunting for a buried link</dd><dt>Fix</dt><dd class="fx">Count person-to-person opens separately.</dd></dl></div>
+    <div class="m rv"><h3>Message volume</h3><dl><dt>Reads as</dt><dd>A busier inbox</dd><dt>Really</dt><dd>Automation inflating the count</dd><dt>Fix</dt><dd class="fx">Make person-to-person the headline.</dd></dl></div>
+    <div class="m rv"><h3>Keyword comments</h3><dl><dt>Reads as</dt><dd>A reply</dd><dt>Really</dt><dd>"GUIDE" is a request. It's intent.</dd><dt>Fix</dt><dd class="fx">Tag as requests. Track delivery and revisit.</dd></dl></div>
+    <div class="m rv"><h3>Time in inbox</h3><dl><dt>Reads as</dt><dd>Attention</dd><dt>Really</dt><dd>Hunting</dd><dt>Fix</dt><dd class="fx">Time to open a friend's chat. Shorter wins.</dd></dl></div>
   </div>
   <p class="small">An outsider's perspective on the KPIs.</p>
 </section>
+</div>
 
-<div class="part"><span>Part 2</span>The fix</div>
+<!-- ACT 3 -->
+<div style="--c:#9B7BFF">
+<div class="act" id="a3"><div class="an">03</div><div><div class="al">The fix</div><h2>Hauls: every link a creator sends, found by the reel.</h2><p>Treat comment-to-DM as a save, not a conversation. Keep the DM. Add an index.</p></div></div>
 
-<section class="slide prop">
-  <div class="n">Proposal</div>
-  <h2>Hauls: treat comment-to-DM as a save, not a conversation.</h2>
-  <ul class="ticks">
+<section class="slide prop rv">
+  <div class="n">The idea</div>
+  <h2>Saves keep the post. <span class="pop">Hauls keeps what you asked for.</span></h2>
+  <ul>
     <li>Keep the DM. Nothing is deleted or hidden from the creator.</li>
-    <li>Add an index by the reel, not the handle.</li>
+    <li>Index every delivered link by the reel, not the handle.</li>
+    <li>Muse <a href="https://macrumors.com/2026/11/24/meta-muse-instagram-dms">now sorts saves and answers inside DMs</a> when asked. Hauls has the link ready before you ask.</li>
   </ul>
 </section>
 
-<div class="features">
-  <article class="f"><div class="fn">01</div><h3>Friends first</h3><p>Automated DMs fold into one row. Friends stay on top.</p></article>
-  <article class="f"><div class="fn">02 · 12</div><h3>Resources as reels</h3><p>Each link shows as the reel you commented on. Pin favorites.</p></article>
-  <article class="f"><div class="fn">03-05</div><h3>Links, found for you</h3><p>In a button, in the text, or one per bullet.</p></article>
-  <article class="f"><div class="fn">08</div><h3>Waiting on you</h3><p>Follow-first items wait with the creator's buttons. The funnel still runs.</p></article>
-  <article class="f"><div class="fn">11 · 13</div><h3>Search by reel</h3><p>"pasta" finds the pasta reel. Muse reads the reel and the link.</p></article>
-  <article class="f"><div class="fn">06-07</div><h3>Back in the chat</h3><p>Go to chat opens on the link. A chip shows its list.</p></article>
-</div>
-<p class="small" style="padding:0 6px">Names and lists (09-10) are optional. Numbers match the <a href="features.html">Features page</a>, where each one has a hover demo.</p>
+<section class="slide rv">
+  <div class="n">The job</div>
+  <h2>What Nora hires Hauls to do.</h2>
+  <p class="jtbd">When I comment a keyword for a creator's resource, I want to <span>get back to it by what it was</span>, so I can use it without digging through chats or losing my friends' messages.</p>
+  <div class="tiles four">
+    <div class="tl rv"><div class="lbl">Find</div><p><b>Get back to it by the reel,</b> not the handle.</p></div>
+    <div class="tl rv"><div class="lbl">Open</div><p><b>Reach the link</b> in a button, in text, or behind a follow.</p></div>
+    <div class="tl rv"><div class="lbl">Keep</div><p><b>Friends stay on top,</b> not under 14 creator threads.</p></div>
+    <div class="tl rv"><div class="lbl">Know</div><p><b>See what a link is</b> before you tap it.</p></div>
+  </div>
+  <p class="small">What it feels like (calm, in control) is the result of those four jobs, not the goal.</p>
+</section>
 
-<section class="slide">
+<section class="slide rv" id="how">
+  <div class="n">How it works</div>
+  <h2>Thirteen features. Pick one and watch it run.</h2>
+  <p class="sub">Each one is the real prototype, playing on a loop.</p>
+  <div class="fs">
+    <div class="fl" id="fl"></div>
+    <div class="fp">
+      <div class="ph"><span class="live" id="live"><i></i><b>Loading</b></span><iframe id="fi" title="Hauls feature demo" loading="lazy"></iframe></div>
+      <div class="fcap" id="fcap"></div>
+    </div>
+  </div>
+  <div class="fcta"><a class="p" href="demo.html?play">Watch the 90s walkthrough</a><a href="demo.html">Try it yourself</a></div>
+</section>
+
+<section class="slide rv">
+  <div class="n">Saves, joined up <span class="tag">Concept · not in the prototype</span></div>
+  <h2>Open a saved reel, find its link.</h2>
+  <p>A save holds the post. The link lives in the DM thread, so the save never leads anywhere. Hauls attaches the delivered link to the reel you saved, and marks a Hauls card "also saved" when you saved its reel. One place, two ways in.</p>
+  <p class="small">Evidence: the Substack author above had 2,815 saves and says the useful parts were stuck in the caption or the reel.</p>
+</section>
+
+<section class="slide rv">
+  <div class="n">Under the hood</div>
+  <h2>Muse understands, predicts and acts.</h2>
+  <p class="sub">Meta AI runs on Muse Spark. Spark 1.1 captions video in detail and reads both picture and audio, so it can pull the topics and themes out of a reel and label what a link opens to.</p>
+  <div class="lanes three">
+    <div class="ln"><div class="lv">Understand · shared, cheap</div><h3>Read the reel and the link</h3><ul>
+      <li>Once per public reel or URL, reused by every commenter</li>
+      <li>Summary: "3-step routine for oily skin," not a handle</li>
+      <li>Link label: free PDF, paid, code, dead</li>
+      <li>Search by what's in the reel</li>
+    </ul></div>
+    <div class="ln hi"><div class="lv">Predict · an ML system</div><h3>Learn what matters to you</h3><ul>
+      <li><b>Request classifier:</b> automated creator thread or conversation, from sender and API signals, with drift alerts per tool</li>
+      <li><b>Same resource, many senders:</b> group near-duplicates by content, not by handle</li>
+      <li><b>Resurface at the right moment:</b> rank links by topic, timing and what you reopened</li>
+      <li><b>Link safety:</b> flag dead, expired or risky destinations before the tap</li>
+    </ul></div>
+    <div class="ln"><div class="lv">Act · Muse, with your OK</div><h3>Do the heavy lifting</h3><ul>
+      <li><b>Turn saved resources into a plan:</b> three recipe links become this week's grocery list</li>
+      <li><b>Weekly digest</b> of unopened links, naming what each one is</li>
+      <li><b>Ask your Hauls</b> (opt-in): "what did creators send me for dinner?"</li>
+      <li>Pull out codes, deadlines and follow-first asks from DMs (opt-in)</li>
+    </ul></div>
+  </div>
+  <p class="small">Muse <a href="https://macrumors.com/2026/11/24/meta-muse-instagram-dms">acts only with permission</a> today, and Hauls keeps that rule. Images are optional: list covers, and an AI-marked stand-in when a reel is deleted. Meta pulled Muse Image's @-mentions of Instagram accounts after three days, so that stays opt-in. Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
+</section>
+</div>
+
+<!-- ACT 4 -->
+<div style="--c:#2FBF71">
+<div class="act" id="a4"><div class="an">04</div><div><div class="al">Value</div><h2>Better for people, and better for Instagram.</h2><p>What each side gets, what it costs, and why this option over the others.</p></div></div>
+
+<section class="slide rv">
+  <div class="n">Who gains</div>
+  <h2>Two sides, one fix.</h2>
+  <div class="vs">
+    <div class="ln hi"><h3>Instagram gets</h3><ul>
+      <li><b>Friends back on top.</b> That's where people send each other posts, and Instagram ranks posts on <a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">sends per reach</a>.</li>
+      <li><b>A creator funnel that keeps paying.</b> The comment, DM, follow gate and link all work as before, and a delivered link gets opened again. Test: 7-day link revisit.</li>
+      <li><b>Cleaner numbers.</b> Requests counted apart from conversations.</li>
+      <li><b>A structured index for Muse.</b> Reels, links and intent in one place let Muse do more than answer when asked.</li>
+      <li><b>Safer links.</b> A dead or risky destination is flagged before the tap.</li>
+    </ul></div>
+    <div class="ln"><h3>The person gets</h3><ul>
+      <li>Any link, found by the reel</li>
+      <li>One tap to it, even when it's gated or in plain text</li>
+      <li>Friends where they were</li>
+      <li>A label on every link before they open it</li>
+      <li>Nothing deleted</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="slide rv">
+  <div class="n">Privacy</div>
+  <h2>Private by scope.</h2>
+  <p class="sub">Hauls reads as little as it can, and only where Instagram already knows the sender is automated.</p>
+  <div class="tiles two">
+    <div class="tl rv"><h3>Only automated creator threads</h3><p>Business accounts on the Messaging API get classified. <a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta's private replies</a> already tie the first DM to the comment. Chats between people are never read.</p></div>
+    <div class="tl rv"><h3>Public first</h3><p>Level 1 reads public reels and links only. Reading your own DMs is opt-in and off by default.</p></div>
+    <div class="tl rv"><h3>Creators see nothing new</h3><p>They never learn what you saved, renamed or grouped.</p></div>
+    <div class="tl rv"><h3>Nothing is deleted</h3><p>Every message stays in the chat, and the folding can be switched off.</p></div>
+  </div>
+  <p class="small">How opt-in DM parsing fits Instagram's encryption plans isn't public.</p>
+</section>
+
+<section class="slide rv">
+  <div class="n">The tradeoff</div>
+  <h2>What we trade, and who pays.</h2>
+  <div class="tiles">
+    <div class="tl rv"><h3>We give up</h3>
+      <p>Hauls folds automated threads into one row. Nothing is deleted, and every message stays in the chat.</p>
+      <p style="margin-top:6px">Promo follow-ups slip out of the top of the inbox. They're rare: Meta allows a follow-up only after the person replies, within 24 hours (<a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta docs</a>). So the cost is small.</p></div>
+    <div class="tl rv"><h3>We get</h3>
+      <p>People ask for this. <a href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms">One wants</a> "a dedicated inbox view of all those links / resources." <a href="https://farrisgreen.substack.com/p/instagram-saves-claude">Another</a> saved 2,815 posts and says the useful parts were "stuck in the caption or spoken in the reel."</p>
+      <p style="margin-top:6px">Delivered links get opened again. <b>Test:</b> 7-day link revisit against a control group.</p></div>
+    <div class="tl rv"><h3>Who pays</h3>
+      <p><b>Creators:</b> only the occasional promo follow-up. The comment, the DM, the follow gate and the link all work as before.</p>
+      <p style="margin-top:6px"><b>Instagram:</b> the build. Hauls doesn't touch the comment step, so comments don't drop. <b>Guardrail:</b> comment-to-DM participation stays flat or up.</p></div>
+  </div>
+  <details class="acc">
+    <summary>Options I weighed <small>and why Hauls</small></summary>
+    <div class="inner"><div class="tiles two">
+      <div class="tl"><h3>Filter the requests inbox</h3><p>Instagram did this in <a href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/">Nov 2024</a>, sorting by sender type and follower count. It sorts by sender, and Nora remembers the reel.</p></div>
+      <div class="tl"><h3>Cap automated DMs per person</h3><p>Meta already allows only <a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">one private reply per commenter</a>. A tighter cap works against creators, who rely on the keyword funnel to grow.</p></div>
+      <div class="tl"><h3>Improve Saves</h3><p>A save holds the post, but the link lives in the DM thread. Hauls joins the two instead of replacing Saves.</p></div>
+      <div class="tl"><h3>Hauls: a parallel index</h3><p><b>Why this one:</b> it changes nothing in the creator's funnel and adds a way back to the receiver's links. <b>The bet:</b> people use it. The % opens from Hauls metric tells us.</p></div>
+    </div></div>
+  </details>
+  <details class="acc">
+    <summary>Risks <small>and how Hauls catches up</small></summary>
+    <div class="inner"><div class="tiles two">
+      <div class="tl"><h3>Fewer promo impressions</h3><p><b>Catch-up:</b> every message stays in the chat, one tap away.</p></div>
+      <div class="tl"><h3>Gates lose visibility</h3><p><b>Catch-up:</b> Waiting on you keeps the creator's buttons and the follow check.</p></div>
+      <div class="tl"><h3>A friend gets tucked by mistake</h3><p><b>Catch-up:</b> only business accounts on the Messaging API get classified.</p></div>
+      <div class="tl"><h3>AI reading DMs</h3><p><b>Catch-up:</b> Level 1 reads only public reels and links. DM parsing is opt-in.</p></div>
+      <div class="tl"><h3>Sounds like a Gmail filter</h3><p><b>Catch-up:</b> it sorts itself. Names and lists are optional.</p></div>
+    </div></div>
+  </details>
+</section>
+</div>
+
+<!-- ACT 5 -->
+<div style="--c:#4DA3FF">
+<div class="act" id="a5"><div class="an">05</div><div><div class="al">Plan</div><h2>Ship V1, measure four things.</h2><p>What goes in first, what waits for data, and how we'd know it's working.</p></div></div>
+
+<section class="slide rv">
   <div class="n">Scope</div>
   <h2>What ships, what waits.</h2>
   <div class="scope">
@@ -445,121 +684,59 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="sc"><h3>V2 (needs data or ML)</h3><ul>
       <li>Search ranking on real queries</li>
       <li>DM parsing + Ask your Hauls (opt-in)</li>
-      <li>Smart collections</li>
+      <li>Smart collections, resurfacing, link safety</li>
       <li>Weekly digest of unopened links</li>
+      <li>Saves joined to links</li>
       <li>Creator read: requests vs. conversations</li>
       <li>Shareable lists</li>
     </ul></div>
   </div>
 </section>
 
-<section class="slide">
-  <div class="n">AI scope</div>
-  <h2>Muse does the understanding, not just the pictures.</h2>
-  <p>Meta AI runs on Muse Spark. Spark 1.1 captions video in detail and reads both picture and audio, so it can pull the topics, themes and captions out of a reel, and label what a link opens to.</p>
-  <div class="lanes three">
-    <div class="ln"><div class="lv">Level 1 · shared, cheap</div><h3>Read the reel and the link</h3><ul>
-      <li>Once per public reel or URL, reused by every commenter</li>
-      <li>Summary: "3-step routine for oily skin," not a handle</li>
-      <li>Topics from what's in the reel</li>
-      <li>Link label: free PDF, paid, code, dead</li>
-      <li>Search by what's in the reel</li>
-    </ul></div>
-    <div class="ln"><div class="lv">Level 2 · private, opt-in</div><h3>Read your creator DMs</h3><ul>
-      <li>Pull out links, codes, deadlines, follow-first asks</li>
-      <li>Separate the resource from the promos</li>
-      <li>Ask your Hauls: "what did creators send me for dinner?"</li>
-    </ul></div>
-    <div class="ln"><div class="lv">Level 3 · optional</div><h3>Generate images</h3><ul>
-      <li>List covers</li>
-      <li>AI-marked stand-in when a reel is deleted</li>
-      <li>Opt-in only: Meta pulled Muse Image's @-mentions of Instagram accounts after three days</li>
-    </ul></div>
-  </div>
-  <p class="small">Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
-</section>
-
-<section class="slide">
-  <div class="n">The tradeoff</div>
-  <h2>What we trade, and who pays.</h2>
-  <div class="tiles">
-    <div class="tl"><h3>We give up</h3>
-      <p>Hauls folds automated threads into one row. Nothing is deleted, and every message stays in the chat.</p>
-      <p style="margin-top:6px">Promo follow-ups slip out of the top of the inbox. They're rare: Meta allows a follow-up only after the person replies, within 24 hours (<a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta docs</a>). So the cost is small.</p></div>
-    <div class="tl"><h3>We get</h3>
-      <p>People ask for this. <a href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms">One wants</a> "a dedicated inbox view of all those links / resources." <a href="https://farrisgreen.substack.com/p/instagram-saves-claude">Another</a> saved 2,815 posts and says the useful parts were "stuck in the caption or spoken in the reel."</p>
-      <p style="margin-top:6px">Delivered links get opened again. <b>Test:</b> 7-day link revisit against a control group.</p>
-      <p style="margin-top:6px">Friend chats back on top, where people send each other posts. Instagram ranks posts on exactly that: <a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">sends per reach</a>.</p></div>
-    <div class="tl"><h3>Who pays</h3>
-      <p><b>Creators:</b> only the occasional promo follow-up. The comment, the DM, the follow gate and the link all work as before.</p>
-      <p style="margin-top:6px"><b>Instagram:</b> the build. Hauls doesn't touch the comment step, so comments don't drop. <b>Guardrail:</b> comment-to-DM participation stays flat or up.</p></div>
-  </div>
-  <div class="n" style="margin-top:22px">Options I weighed</div>
-  <div class="tiles two">
-    <div class="tl"><h3>Filter the requests inbox</h3><p>Instagram did this in <a href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/">Nov 2024</a>, sorting by sender type and follower count. It sorts by sender, and Nora remembers the reel.</p></div>
-    <div class="tl"><h3>Cap automated DMs per person</h3><p>Meta already allows only <a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">one private reply per commenter</a>. A tighter cap works against creators, who rely on the keyword funnel to grow.</p></div>
-    <div class="tl"><h3>Improve Saves</h3><p>A save holds the post, but the link lives in the DM thread. The Substack author above had 2,815 saves and never opened them again.</p></div>
-    <div class="tl"><h3>Hauls: a parallel index</h3><p><b>Why this one:</b> it changes nothing in the creator's funnel and adds a way back to the receiver's links. <b>The bet:</b> people use it. The % opens from Hauls metric tells us.</p></div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="n">Risks</div>
-  <h2>What this costs, and how Hauls catches up.</h2>
-  <div class="tiles two">
-    <div class="tl"><h3>Fewer promo impressions</h3><p><b>Catch-up:</b> every message stays in the chat, one tap away.</p></div>
-    <div class="tl"><h3>Gates lose visibility</h3><p><b>Catch-up:</b> Waiting on you keeps the creator's buttons and the follow check.</p></div>
-    <div class="tl"><h3>A friend gets tucked by mistake</h3><p><b>Catch-up:</b> only business accounts on the Messaging API get classified.</p></div>
-    <div class="tl"><h3>AI reading DMs</h3><p><b>Catch-up:</b> Level 1 reads only public reels and links. DM parsing is opt-in.</p></div>
-    <div class="tl"><h3>Sounds like a Gmail filter</h3><p><b>Catch-up:</b> it sorts itself. Names and lists are optional.</p></div>
-  </div>
-  <p class="small">How opt-in DM parsing fits Instagram's encryption plans isn't public.</p>
-</section>
-
-<section class="slide">
+<section class="slide rv">
   <div class="n">Launch metrics</div>
   <h2>How we'd know V1 is working.</h2>
   <div class="kpi">
-    <div class="k"><h3>Time to friend's chat</h3><p>Top decile of creator-comment users.</p><p class="t">Target: -50% median</p></div>
-    <div class="k"><h3>7-day link revisit</h3><p>Did the delivered link get opened again?</p><p class="t">Target: 2x baseline</p></div>
-    <div class="k"><h3>Comment-to-DM participation</h3><p>Guardrail. The creator funnel can't shrink.</p><p class="t">Target: flat or up</p></div>
-    <div class="k"><h3>% opens from Hauls</h3><p>Are people choosing the new surface?</p><p class="t">Target: >60% at week 4</p></div>
+    <div class="k rv"><h3>Time to friend's chat</h3><p>Top decile of creator-comment users.</p><p class="t">Target: -50% median</p></div>
+    <div class="k rv"><h3>7-day link revisit</h3><p>Did the delivered link get opened again?</p><p class="t">Target: 2x baseline</p></div>
+    <div class="k rv"><h3>Comment-to-DM participation</h3><p>Guardrail. The creator funnel can't shrink.</p><p class="t">Target: flat or up</p></div>
+    <div class="k rv"><h3>% opens from Hauls</h3><p>Are people choosing the new surface?</p><p class="t">Target: >60% at week 4</p></div>
   </div>
   <p class="small">My placeholder benchmarks for success, set without Meta's internal analytics.</p>
+  <details class="acc">
+    <summary>Operations <small>what I'd watch weekly, and what I'd ship to grow it</small></summary>
+    <div class="inner"><div class="lanes">
+      <div class="ln"><h3>Live-ops</h3><ul>
+        <li>Classifier accuracy by tool (ManyChat, Chatfuel, native), weekly drift alerts</li>
+        <li>Link extraction coverage: button, text, short links</li>
+        <li>Delivery success, watching "accepted but not delivered"</li>
+        <li>Friend threads tucked by mistake: keep it near zero (cap to be set from real data)</li>
+      </ul></div>
+      <div class="ln"><h3>Growth loops</h3><ul>
+        <li>Weekly digest of unopened links</li>
+        <li>Shareable lists</li>
+        <li>Creator opt-in Hauls cards on reels</li>
+        <li>A Hauls card in Explore when friends share lists</li>
+      </ul></div>
+    </div></div>
+  </details>
+  <details class="acc">
+    <summary>Assumptions <small>and one open question</small></summary>
+    <div class="inner">
+      <ul>
+        <li>Automated DMs are identifiable: they come from business accounts via the Messaging API.</li>
+        <li>The first DM is a Private Reply tied to the comment, so it links back to the reel.</li>
+        <li>Delivered = first outside link in the automated reply.</li>
+        <li>Login-gated files are never fetched.</li>
+        <li>Ships to everyone, not gated by follower count.</li>
+      </ul>
+      <div class="note"><b>Open for Meta's data team:</b> how reliably can gated messages be told apart from delivered ones across automation tools?</div>
+    </div>
+  </details>
 </section>
+</div>
 
-<section class="slide">
-  <div class="n">Operations</div>
-  <h2>What I'd watch weekly, and what I'd ship to grow it.</h2>
-  <div class="lanes">
-    <div class="ln"><h3>Live-ops</h3><ul>
-      <li>Classifier accuracy by tool (ManyChat, Chatfuel, native), weekly drift alerts</li>
-      <li>Link extraction coverage: button, text, short links</li>
-      <li>Delivery success, watching "accepted but not delivered"</li>
-      <li>Friend threads tucked by mistake: keep it near zero (cap to be set from real data)</li>
-    </ul></div>
-    <div class="ln"><h3>Growth loops</h3><ul>
-      <li>Weekly digest of unopened links</li>
-      <li>Shareable lists</li>
-      <li>Creator opt-in Hauls cards on reels</li>
-      <li>A Hauls card in Explore when friends share lists</li>
-    </ul></div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="n">Assumptions</div>
-  <ul>
-    <li>Automated DMs are identifiable: they come from business accounts via the Messaging API.</li>
-    <li>The first DM is a Private Reply tied to the comment, so it links back to the reel.</li>
-    <li>Delivered = first outside link in the automated reply.</li>
-    <li>Login-gated files are never fetched.</li>
-    <li>Ships to everyone, not gated by follower count.</li>
-  </ul>
-  <div class="note"><b>Open for Meta's data team:</b> how reliably can gated messages be told apart from delivered ones across automation tools?</div>
-</section>
-
-<section class="slide" id="notes">
+<section class="slide" id="notes" style="--c:#8E8A9C">
   <div class="n">Notes</div>
   <ol class="notes">
     <li id="n1">26% is from Sprout's <a href="https://sproutsocial.com/insights/instagram-trends/">Instagram trends page</a>. The full 2026 report is gated and its public page doesn't show it.</li>
@@ -578,5 +755,110 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <p class="legal">Educational concept by Archana Raghu Prasad. Not affiliated with Meta or Instagram. Handles and people are invented. Every figure links to its source on its tile.</p>
 </main>
+
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* nav height for sticky offsets */
+function setNav(){var n=document.querySelector('.nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');}
+setNav();addEventListener('resize',setNav);
+
+/* count-up */
+function runCount(el){
+  if(el._d||RM)return; el._d=1;
+  var to=+el.dataset.to,t0=performance.now(),dur=1100;
+  el.textContent='0';
+  (function f(t){var p=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-p,3)));
+    el.textContent=to>=1000?v.toLocaleString('en-US'):v; if(p<1)requestAnimationFrame(f);})(t0);
+}
+
+/* reveal on scroll, with a small stagger among siblings */
+document.querySelectorAll('.rv').forEach(function(el){
+  var sib=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('rv');});
+  el.style.setProperty('--i',Math.min(sib.indexOf(el),5));
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('.cnt').forEach(runCount);
+});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');dio.unobserve(e.target);}});},{threshold:.35});
+document.querySelectorAll('.dms').forEach(function(el){dio.observe(el);});
+
+/* act tracker */
+var acts=[].slice.call(document.querySelectorAll('.act')),links=[].slice.call(document.querySelectorAll('.trk a'));
+function trk(){var cur=0,y=innerHeight*.4;acts.forEach(function(a,i){if(a.getBoundingClientRect().top<=y)cur=i+1;});
+  links.forEach(function(l){l.classList.toggle('on',+l.dataset.a===cur);});}
+addEventListener('scroll',trk,{passive:true});trk();
+
+/* hero: Emily sinks down the inbox */
+(function(){
+  var L=document.getElementById('ibl'),R=document.getElementById('rk');if(!L||!R)return;
+  var N=[['fitwithtara','GUIDE','#F4515F'],['glowbymia','GLOW','#F28C28'],['mealprepmandy','PASTA','#2F8F5B'],['glowwithkayla','GLOW','#7C4DEB'],['ai.promptlab','PROMPTS','#3B4FD8'],['bakewithbee','BREAD','#A0522D'],['travelwithjo','LISBON','#1F9D8A'],['deskreset','SETUP','#F4515F'],['coachkit','PLAN','#3B4FD8']];
+  var SLOTS=5,H=44,rows=[],rank=1,k=0,timer=null;
+  function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+  function mk(i){var c=N[i%N.length],d=document.createElement('div');d.className='ir';
+    d.innerHTML='<span class="av" style="background:'+c[2]+'">'+c[0].charAt(0).toUpperCase()+'</span><div><b>'+c[0]+'</b><span>Here\'s your link · '+c[1]+'</span></div>';return d;}
+  function layout(){rows.forEach(function(r,i){r.style.transform='translateY('+(i*H)+'px)';r.style.opacity=i>=SLOTS?0:1;});}
+  function add(){
+    var d=mk(k++);d.style.transform='translateY(-'+H+'px)';d.style.opacity=0;L.appendChild(d);rows.unshift(d);
+    requestAnimationFrame(function(){requestAnimationFrame(layout);});
+    if(rows.length>SLOTS+1){var x=rows.pop();setTimeout(function(){x.remove();},500);}
+    rank++;R.textContent=ord(rank);
+  }
+  function reset(){L.innerHTML='';rows=[];rank=1;k=0;R.textContent=ord(1);}
+  if(RM){for(var i=0;i<SLOTS;i++){add();}rank=18;R.textContent=ord(18);rows.forEach(function(r){r.style.transition='none';});layout();return;}
+  function loop(){reset();var n=0;timer=setInterval(function(){
+    add();n++;
+    if(n>=17){clearInterval(timer);setTimeout(loop,3200);}
+  },520);}
+  setTimeout(loop,700);
+})();
+
+/* feature stage: one phone, many demos */
+var F=[
+ ['Keep friends first',[[0,'01','Friends first','Automated DMs fold into a single row. Friends stay on top.']]],
+ ['Find it',[[1,'02','Resources as reels','What you commented on, as thumbnails. Recognition over recall.'],[10,'11','Search by reel','"pasta" finds the pasta reel, even without the sender\'s handle.'],[11,'12','Pin to top','Double-tap any card. Pinned cards stay at the top of Hauls.']]],
+ ['Open it',[[2,'03','Link in a button','Resource card: the promise, the link, a way back to the chat.'],[3,'04','Link in message text','Inline URLs picked up without a button and surfaced on the card.'],[4,'05','Link per bullet','Multi-link messages (five tools, one link each) stay structured.'],[7,'08','Waiting on you','Follow-first and reply-required items wait together; the creator\'s buttons stay.']]],
+ ['Get back to it',[[5,'06','Jump to the message','Tap "Go to chat" and the original thread opens, scrolled to the message with the link.'],[6,'07','Shows up in the chat','A chip under the delivered link shows the list you saved it to. Tap it to open the list.']]],
+ ['Make it yours',[[8,'09','Rename to what you remember','"client email prompts" instead of "ChatGPT prompts for freelancers." A private name for one link.'],[9,'10','Lists across creators','Name a list anything. Once it exists, it\'s an option on every other link, from any creator.']]],
+ ['Know it',[[12,'13','Knows what the link is','Muse watches the reel and checks where the link goes, so the card says "free 9-page PDF" or "link no longer works" before you tap. Search reads the reel too: "olive oil" finds the pasta reel.']]]
+];
+var fl=document.getElementById('fl'),fi=document.getElementById('fi'),cap=document.getElementById('fcap'),live=document.getElementById('live'),stage=document.getElementById('how');
+if(fl&&fi){
+  var cur=-1,inView=false,idle=null,btns={};
+  F.forEach(function(g){
+    var h=document.createElement('div');h.className='fg';h.textContent=g[0];fl.appendChild(h);
+    g[1].forEach(function(f){
+      var b=document.createElement('button');b.className='fb';b.type='button';b.innerHTML='<b>'+f[1]+'</b><span>'+f[2]+'</span>';
+      b.addEventListener('click',function(){pick(f[0],true);});fl.appendChild(b);btns[f[0]]={b:b,f:f};
+    });
+  });
+  function setCap(f){idle='<h4>'+f[2]+'</h4>'+f[3];cap.innerHTML=idle;}
+  function setLive(on,txt){live.classList.toggle('on',on);live.querySelector('b').textContent=txt;}
+  function pick(i,user){
+    if(i===cur&&!user)return;cur=i;
+    Object.keys(btns).forEach(function(k){btns[k].b.classList.toggle('on',+k===i);});
+    setCap(btns[i].f);setLive(false,'Loading');
+    fi.src='demo.html?mini='+i+'&hover&v=1214';
+  }
+  function send(m){try{fi.contentWindow.postMessage({mini:m},'*');}catch(e){}}
+  addEventListener('message',function(e){
+    if(e.source!==fi.contentWindow)return;var d=e.data;if(!d)return;
+    if(d.miniState==='idle'){setLive(false,'Ready');if(inView)send('play');}
+    else if(d.miniState==='playing'){setLive(true,'Playing');}
+    else if(d.miniCap){cap.innerHTML='<span class="stp">Step '+d.k+' of '+d.n+'</span>'+d.miniCap;}
+  });
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    inView=e.isIntersecting;
+    if(inView){ if(cur<0)pick(0); else send('play'); }
+    else if(cur>=0){send('stop');setLive(false,'Paused');if(idle)cap.innerHTML=idle;}
+  });},{threshold:.25}).observe(document.querySelector('#how .fp'));
+}
+})();
+</script>
 </body>
 </html>
