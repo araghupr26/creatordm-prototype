@@ -60,6 +60,7 @@ h1{font-size:clamp(38px,6.4vw,60px);line-height:1.02;letter-spacing:-.025em;marg
 .ir .av,.dm .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
 .ir b{display:block;font-size:13.5px;line-height:16px}
 .ir div span{display:block;font-size:12px;color:var(--mute);line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ir.fr b em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1F9D8A;margin-left:4px}
 .ib-gap{text-align:center;color:var(--mute);letter-spacing:.3em;font-size:12px;padding:4px 0 6px}
 .ir.self{position:relative;background:var(--acc-soft);border-radius:14px;border:1px solid var(--acc)}
 .rank{margin-left:auto;font-family:var(--mono);font-weight:800;font-size:15px;color:var(--acc)}
@@ -349,7 +350,7 @@ details.more[open]>summary{margin-bottom:12px}
     </div>
   </div>
   <div class="ib" aria-hidden="true">
-    <div class="ib-h">Nora's messages <small>Emily is her friend</small></div>
+    <div class="ib-h">Nora's messages <small>Emily, her friend, sinks to 18th</small></div>
     <div class="ibl" id="ibl"></div>
     <div class="ib-gap">· · ·</div>
     <div class="ir self"><span class="av" style="background:#1F9D8A">E</span><div><b>emily</b><span>are we still on for saturday??</span></div><span class="rank" id="rk">1st</span></div>
@@ -895,11 +896,15 @@ addEventListener('scroll',trk,{passive:true});trk();
 /* hero: Emily sinks down the inbox */
 (function(){
   var L=document.getElementById('ibl'),R=document.getElementById('rk');if(!L||!R)return;
-  var N=[['fitwithtara','GUIDE','#F4515F'],['glowbymia','GLOW','#F28C28'],['mealprepmandy','PASTA','#2F8F5B'],['glowwithkayla','GLOW','#7C4DEB'],['ai.promptlab','PROMPTS','#3B4FD8'],['bakewithbee','BREAD','#A0522D'],['travelwithjo','LISBON','#1F9D8A'],['deskreset','SETUP','#F4515F'],['coachkit','PLAN','#3B4FD8']];
+  /* same 17 chats that sit above Emily in the demo, oldest first: 14 creators and 3 friends */
+  var N=[['styleby_sam','FALL','#A0522D'],['moneywithmolly','BUDGET','#3B4FD8'],['breadbyben','BREAD','#2F8F5B'],['bookshelfbeth','READ','#7C4DEB'],['mealprepmandy','PREP','#2F8F5B'],['glowbymia','GLOW','#7C4DEB'],['bakerlab','BAKE','#A0522D'],
+    ['jessica','did you see what Emily posted lol','#8B5A3C',1],['aiwithnate','TOOLS','#3B4FD8'],['slowmornings','MORNING','#A0522D'],['notionwithmike','NOTION','#2F8F5B'],
+    ['brandon','what was that resume template again?','#2F8F5B',1],['resumewithrachel','RESUME','#1F9D8A'],['pmwithjay','PRD','#3B4FD8'],
+    ['tyler','you around tonight?','#2A3A6B',1],['15minkitchen','PASTA','#F28C28'],['fitwithtara','GUIDE','#F4515F']];
   var SLOTS=5,H=44,rows=[],rank=1,k=0,timer=null;
   function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
-  function mk(i){var c=N[i%N.length],d=document.createElement('div');d.className='ir';
-    d.innerHTML='<span class="av" style="background:'+c[2]+'">'+c[0].charAt(0).toUpperCase()+'</span><div><b>'+c[0]+'</b><span>Here\'s your link · '+c[1]+'</span></div>';return d;}
+  function mk(i){var c=N[i%N.length],d=document.createElement('div');d.className='ir'+(c[3]?' fr':'');
+    d.innerHTML='<span class="av" style="background:'+c[2]+'">'+c[0].charAt(0).toUpperCase()+'</span><div><b>'+c[0]+(c[3]?' <em>friend</em>':'')+'</b><span>'+(c[3]?c[1]:'Here\'s your link · '+c[1])+'</span></div>';return d;}
   function layout(){rows.forEach(function(r,i){r.style.transform='translateY('+(i*H)+'px)';r.style.opacity=i>=SLOTS?0:1;});}
   function add(){
     var d=mk(k++);d.style.transform='translateY(-'+H+'px)';d.style.opacity=0;L.appendChild(d);rows.unshift(d);
@@ -908,7 +913,7 @@ addEventListener('scroll',trk,{passive:true});trk();
     rank++;R.textContent=ord(rank);
   }
   function reset(){L.innerHTML='';rows=[];rank=1;k=0;R.textContent=ord(1);}
-  if(RM){for(var i=0;i<SLOTS;i++){add();}rank=18;R.textContent=ord(18);rows.forEach(function(r){r.style.transition='none';});layout();return;}
+  if(RM){k=N.length-SLOTS;for(var i=0;i<SLOTS;i++){add();}rank=18;R.textContent=ord(18);rows.forEach(function(r){r.style.transition='none';});layout();return;}
   function loop(){reset();var n=0;timer=setInterval(function(){
     add();n++;
     if(n>=17){clearInterval(timer);setTimeout(loop,3200);}
