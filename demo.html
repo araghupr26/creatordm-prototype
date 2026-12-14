@@ -342,12 +342,13 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tlist button.cur{background:#EEF0FF;font-weight:600}
 .tlist button.done{color:#9A98A3}
 @media (hover:hover) and (pointer:fine){.tlist button:hover{background:#EFEFEF}}
-.shout{margin:14px 6px 12px;padding:10px 14px 11px;background:#FFD84D;color:#1A1400;border:2.5px solid #1A1400;border-radius:12px;box-shadow:4px 4px 0 #1A1400;transform:rotate(-1.8deg);text-align:center;animation:shoutwig 2.4s ease-in-out infinite}
+.shout{position:relative;margin:16px 0 18px;padding:9px 16px;background:#6A40F0;color:#fff;border-radius:8px;text-align:center;animation:shoutbreath 6s ease-in-out infinite}
+.shout::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:#6A40F0;border-bottom:0}
 .phase{margin:2px 2px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#737373}
 body.dk .phase{color:#A6A3B3}
-.shout b{display:block;font-size:19px;line-height:22px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
-.shout span{display:block;font-size:12px;line-height:16px;font-weight:600;margin-top:2px}
-@keyframes shoutwig{0%,100%{transform:rotate(-1.8deg) scale(1)}50%{transform:rotate(-1deg) scale(1.03)}}
+.shout b{display:block;font-size:14px;line-height:18px;font-weight:700;letter-spacing:.02em}
+
+@keyframes shoutbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.shout{animation:none}}
 .tapdot{position:fixed;left:-99px;top:-99px;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #6A40F0;background:rgba(106,64,240,.2);pointer-events:none;z-index:300;opacity:0;transition:left .35s ease,top .35s ease,opacity .2s}
 .tapdot.on{opacity:1}
@@ -1335,7 +1336,7 @@ function watchTab(){ const i=Math.min(TOUR.i,BEATS.length-1), pct=Math.round((TO
   return `<div class="tw"><p class="lead">A narrated walkthrough. Tooltips appear next to each action on the phone. Tap the phone to take over.</p>
   <button class="tplay ${TOUR.on?'pause':''}" data-tour="toggle">${label}</button>
   <div class="tnow"><div class="ch">${i+1} / ${BEATS.length} · ${BEATS[i].ch||''}</div><div class="ac ${TOUR.on?'':'idle'}"><i></i>${status}</div><div class="tbar"><i style="width:${pct}%"></i></div></div>
-  <div class="tlist">${BEATS.map((x,k)=>`${k===0?'<div class="phase">Navigating your inbox today</div>':''}${k===5?'<div class="shout"><b>What you can do with Hauls</b></div>':''}<button data-tour="${k}" class="${k===i&&TOUR.started?'cur':k<i||TOUR.done?'done':''}"><b>${k+1}</b>${x.ch||x.ln.slice(0,38)}</button>`).join('')}</div>
+  <div class="tlist">${BEATS.map((x,k)=>`${k===0?'<div class="phase">Navigating your inbox today</div>':''}${k===5?'<div class="shout"><b>With Hauls</b></div>':''}<button data-tour="${k}" class="${k===i&&TOUR.started?'cur':k<i||TOUR.done?'done':''}"><b>${k+1}</b>${x.ch||x.ln.slice(0,38)}</button>`).join('')}</div>
   <p class="foot">Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p></div>`; }
 
 async function runTour(from){ if(typeof diyEnd==='function') diyEnd(); TOUR.run++; const r=TOUR.run; TOUR.on=true; TOUR.started=true; TOUR.done=false; document.body.classList.add('touring'); document.body.classList.remove('menu-open');
