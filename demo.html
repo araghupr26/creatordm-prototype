@@ -165,6 +165,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .inputbar input::placeholder{color:var(--tx2)}
 .sheet .src button{color:var(--tx);font-weight:600;margin-left:4px}
 /* Hauls */
+.htabs{display:flex;gap:6px;margin:0 16px 10px;background:var(--bg2);border-radius:12px;padding:3px;flex:none}
+.htabs button{flex:1;height:32px;border-radius:9px;font-size:14px;font-weight:600;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:6px}
+.htabs button.on{background:var(--bg);color:var(--tx)}
+.htabs button span{font-size:12px;font-weight:600;color:var(--tx2)}
+.cnote{display:flex;gap:8px;margin:2px 16px 10px;font-size:12.5px;line-height:17px;color:var(--tx2)}
+.cnote svg{flex:none;margin-top:1px}
+.row.crow{height:auto;min-height:74px;padding:8px 16px;align-items:center}
+.ctg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ctg span{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg2);color:var(--tx2)}
+.ctg span.w{background:rgba(245,166,35,.18);color:#F5A623}
+.ctg span.p{background:transparent;border:1px solid var(--bd)}
+.tg3{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--bg2);color:var(--tx2);vertical-align:1px}
+.notif.push{align-items:flex-start}
+.notif.push .m{font-size:13px;line-height:17px;flex:1;min-width:0}
+.notif.push .pt{display:flex;justify-content:space-between;font-size:11px;color:var(--tx2);margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em}
+.lk .pv2{display:flex;gap:5px;align-items:flex-start;margin-top:6px}
+.lk .pv2 svg{flex:none;margin-top:2px}
+.lk .bts{display:flex;gap:8px}.lk .bts .btn{flex:1}
+.lk.late,.lk.exp{border-color:rgba(245,166,35,.45)}
+.nsh{padding:18px 16px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.nsr{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--bd)}
+.nsr>div{flex:1;min-width:0}.nsr b{display:block;font-size:15px;font-weight:600}.nsr span{display:block;font-size:12.5px;color:var(--tx2);line-height:16px;margin-top:2px}
+.nsr .alw{font-size:12px;font-weight:600;color:var(--tx2);flex:none;margin:0}
+.tgl{width:46px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none;transition:background .2s}
+.tgl i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.tgl.on{background:#34C759}.tgl.on i{transform:translateX(18px)}
+.nsf{padding:14px 16px;font-size:12.5px;color:var(--tx2)}
 .wait{margin:0 16px 4px;width:calc(100% - 32px);height:44px;border-radius:12px;background:var(--bg2);display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600;font-size:15px}
 .wait .c{margin-left:auto;font-weight:400;color:var(--tx2)}
 .lk{margin:8px 16px 0;border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -595,7 +622,8 @@ const P={
  down:'<path d="M6 9l6 6 6-6"/>',
  right:'<path d="M9 5l7 7-7 7"/>',
  close:'<path d="M6 6l12 12M18 6L6 18"/>',
- check:'<path d="M5 12l5 5 9-10"/>'
+ check:'<path d="M5 12l5 5 9-10"/>',
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'
 };
 const ic=(n,s=24,c='currentColor',fill=false)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?c:'none'}" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none">${P[n]}</svg>`;
 
@@ -657,7 +685,7 @@ const SEED={
    res:R('r21','Home workout calendar','4-week workout calendar','@laurenlifts','Oct 3',0,'purple','reel',['Fitness'],'button','laurenlifts.com/calendar',"Here's the calendar! Save it for week 1 💪",{pat:'tap',btn:'Get the calendar'})}],
  pending:[{id:'n1',by:'@mealprepmandy',date:'Oct 3',ago:0,ask:"Reply with your email and I'll send your weekly meal prep plan 📩",detail:'They asked you to reply with your email to get the meal plan. There is no button to tap.',
    res:R('r20','Weekly meal prep plan','meal prep in 30 min','@mealprepmandy','Oct 3',0,'green','post',['Cooking'],'button','mealprepmandy.com/plan',"Got it! 💌 Here's your weekly meal prep plan.",{pat:'reply',btn:'Get the plan'})}],
- waiting:[{id:'w1',by:'@slowmornings',cap:'my morning routine',since:'2 hours ago',date:'Oct 3',ago:0},{id:'w2',by:'@glowbymia',cap:'prom hair in 10 min',since:'yesterday',date:'Oct 2',ago:1}]
+ waiting:[{id:'w1',by:'@slowmornings',cap:'my morning routine',since:'2 hours ago',date:'Oct 3',ago:0,state:'late'},{id:'w2',by:'@glowbymia',cap:'prom hair in 10 min',since:'last week',date:'Sep 26',ago:7,state:'expired'}]
 };
 const TOPICS=[{n:'Cooking',on:1},{n:'AI',on:1},{n:'Fitness',on:1},{n:'Lifestyle',on:1},{n:'Makeup',on:1},{n:'Careers',on:1},{n:'Finance',on:0}];
 const VAR={reply:['Sent ✨','Check your DMs 📩','Just sent it over! 🙌','Done! Look out for my DM 💌','On its way 🚀','Sent you the link! ✅']};
@@ -682,11 +710,22 @@ const POSTS=[
 let THEME='dark',S,tm=null,ct=null;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const _persist={lists:null,aliases:{}};
-function reset(o={}){ S=Object.assign({mode:'before',stack:['feed'],comments:false,commented:false,replied:false,notif:null,sheet:null,waiting:false,waitLink:false,label:null,labelDraft:'',msearch:false,mq:'',early:true,dmIn:false,openedFit:false,accepted:false,browser:null,lists:[],listSheet:null,listDraft:'',focusPost:null,followed:{},profile:null,sent:{},hlId:null,focusMsg:false,autotype:null,capOpen:null,query:'',searchMode:false,recents:['that pasta thing','resume'],topics:clone(TOPICS),topicsSheet:false,tuckSheet:false,filter:'all',toast:null,hl:false,flash:null,following:false,msgs:[],busy:false,draft:'',step:null,postedText:'',data:clone(SEED)},o);
+function reset(o={}){ S=Object.assign({mode:'before',stack:['feed'],comments:false,commented:false,replied:false,notif:null,sheet:null,waiting:false,waitLink:false,htab:'links',push:null,typedIn:false,nset:{delivered:1,action:1,promo:0,missing:0,digest:0,fold:1},label:null,labelDraft:'',msearch:false,mq:'',early:true,dmIn:false,openedFit:false,accepted:false,browser:null,lists:[],listSheet:null,listDraft:'',focusPost:null,followed:{},profile:null,sent:{},hlId:null,focusMsg:false,autotype:null,capOpen:null,query:'',searchMode:false,recents:['that pasta thing','resume'],topics:clone(TOPICS),topicsSheet:false,tuckSheet:false,filter:'all',toast:null,hl:false,flash:null,following:false,msgs:[],busy:false,draft:'',step:null,postedText:'',data:clone(SEED)},o);
   if(_persist.lists&&!o.lists) S.lists=clone(_persist.lists);
   Object.entries(_persist.aliases).forEach(([id,alias])=>{ const r=S.data.res.find(x=>x.id===id); if(r&&alias) r.alias=alias; });
 }
 reset();
+const TYPED={id:'bookshelfbeth',c:'purple',t:"Hi! I saw your comment on the summer list. I'm starting a small book club in NYC next month. Want in? 📚"};
+function showPush(o,ms=6000){ S.push=o; const s=S; setTimeout(()=>{ if(S===s&&S.push===o){ S.push=null; render(); } },ms); }
+const typedPush=()=>({by:TYPED.id,c:TYPED.c,title:TYPED.id,body:TYPED.t.slice(0,58)+'…',act:'chat',val:TYPED.id});
+function pastaPush(ms){ const r=S.data.res.find(x=>x.id==='r5'); if(r){ r.ago=0; r.date='Today'; } showPush({by:'15minkitchen',c:'orange',title:'Hauls',body:'Your garlic pasta recipe from @15minkitchen is in Hauls.',act:'card',val:'r5'},ms); }
+const PROMO=/% off|last call|sale|discount|code |launch|spots left|new reel dropping|turn on notif/i;
+function chatThreads(){ const d=S.data, ids=x=>handle(x.by);
+  const out=d.creators.filter(c=>!(S.typedIn&&c.id===TYPED.id)).map(c=>{ const id=c.id, pv=id==='fitwithtara'?c.pv:previewOf(id), n=d.res.filter(r=>handle(r.by)===id).length;
+    const tags=[]; if(d.gated.some(g=>ids(g)===id)||d.pending.some(x=>ids(x)===id)) tags.push(['Waiting on you','w']); else if(d.waiting.some(w=>ids(w)===id)&&!n) tags.push(['No link yet','m']); if(n) tags.push([n+' link'+(n>1?'s':''),'l']); if(!n&&!tags.length) tags.push(['No link found','m']); if(PROMO.test(pv||'')) tags.push(['Promo, badge only','p']);
+    return Object.assign({},c,{pv,tags}); });
+  d.requests.forEach(q=>out.push({id:ids(q),name:ids(q),c:q.res.color,pv:'Wants to send you a link',t:'now',ord:0,unread:1,tags:[['Request, not accepted','w']]}));
+  return out.sort((a,b)=>a.ord-b.ord); }
 const cur=()=>S.stack[S.stack.length-1];
 const col=c=>`var(--media-${c})`;
 const initial=n=>n.replace(/[^A-Za-z]/g,'').charAt(0).toUpperCase();
@@ -822,7 +861,7 @@ const labelSheet=()=>{ const L=S.label,r=findRes(L.id),has=r.alias;
 
 /* ---------- screens ---------- */
 const status=()=>`<div class="status"><span>9:41</span><span class="r">5G<span class="bat"><i></i></span></span></div>`;
-function unreadCount(){ const d=S.data; if(S.mode==='after') return d.friends.filter(f=>f.unread).length; if(S.early) return S.dmIn&&!S.openedFit?1:0; return d.friends.filter(f=>f.unread).length+d.creators.filter(c=>c.unread).length; }
+function unreadCount(){ const d=S.data; if(S.mode==='after') return d.friends.filter(f=>f.unread).length+(S.typedIn?1:0); if(S.early) return S.dmIn&&!S.openedFit?1:0; return d.friends.filter(f=>f.unread).length+d.creators.filter(c=>c.unread).length; }
 function tabbar(active){ const t=[['home','home'],['reels','reels'],['send','inbox'],['search','search'],['profile','profile']]; const cnt=unreadCount();
   return `<div class="tabbar">${t.map(([icn,k])=>`<button data-a="tab" data-v="${k}" class="${k===active?'on':''}">${ic(icn,24,'var(--tx)')}${k==='inbox'&&cnt>0?`<span class="bd">${cnt}</span>`:''}</button>`).join('')}</div>`; }
 
@@ -877,9 +916,10 @@ function commentsSheet(){ if(S.cpost&&S.cpost!=='p1') return organicSheet(S.cpos
 }
 
 function lastIn(){ const m=[...S.msgs].reverse().find(x=>x.k==='in'); return m?m.t.replace(/\n+/g,' '):null; }
-function msgRow(f,unread,flash){ return `<button class="row ${unread?'unread':''} ${flash?'flash':''}" data-id="${f.id}" data-a="chat" data-v="${f.id}">${av(f.name,f.c,56)}<div class="tx"><div class="nm">${f.name}</div><div class="pv">${f.pv} · ${f.t}</div></div>${unread?'<span class="dot"></span>':ic('camera',22,'var(--tx2)')}</button>`; }
+function msgRow(f,unread,flash){ return `<button class="row ${unread?'unread':''} ${flash?'flash':''}" data-id="${f.id}" data-a="chat" data-v="${f.id}">${av(f.name,f.c,56,!!f.typed)}<div class="tx"><div class="nm">${f.name}${f.typed?'<span class="tg3">Creator, typed by hand</span>':''}</div><div class="pv">${f.pv} · ${f.t}</div></div>${unread?'<span class="dot"></span>':ic('camera',22,'var(--tx2)')}</button>`; }
 function threadsList(){ const d=S.data; const byOrd=(a,b)=>a.ord-b.ord;
-  if(S.mode==='after') return d.friends.slice().sort(byOrd);
+  const typed=S.typedIn?[{id:TYPED.id,name:TYPED.id,c:TYPED.c,pv:TYPED.t,t:'now',ord:0,unread:1,typed:true}]:[];
+  if(S.mode==='after'&&S.nset.fold) return typed.concat(d.friends.slice().sort(byOrd));
   if(S.early){ const live=S.dmIn&&S.accepted?[{id:'fitwithtara',name:'fitwithtara',c:'coral',t:'now',pv:lastIn()||'',unread:S.openedFit?0:1}]:[]; return live.concat(d.friends.slice().sort(byOrd).map(f=>Object.assign({},f,{unread:0}))); }
   const cr=d.creators.map(c=>c.id==='fitwithtara'?c:Object.assign({},c,{pv:previewOf(c.id)}));
   return [...d.friends,...cr].sort(byOrd); }
@@ -902,9 +942,12 @@ function inbox(){
 const card=(r,inPin)=>`<div class="card${S.landed===r.id?' newc':''}" data-a="card" data-v="${r.id}"><div class="th ${r.type}" style="background:${col(r.color)}"><span class="pl">${ic(r.type==='reel'?'play':'image',12,'#fff',r.type==='reel')}</span>${r.pinned&&!inPin?`<span class="hr">${ic('pin',14,'#262626')}</span>`:''}<span class="gl">${ic(r.type==='reel'?'play':'image',40,'#fff',r.type==='reel')}</span></div><div class="n">${rt(r)}</div><div class="m">${r.type==='reel'?'Reel':'Post'} · ${dn(r.by)}</div></div>`;
 function lockedItem(g){ const sent=g.state==='sent';
   return `<div class="lk"><div class="h">${ic(sent?'check':'lock',22,'var(--tx2)')}<div><div class="a">${sent?'Checking your follow with '+g.by:'New links are waiting from '+g.by}</div><div class="d">${sent?"The creator's automation is checking the follow. The link usually arrives within a minute.":g.detail}</div></div></div>${!sent&&g.hint&&!follows(handle(g.by))?`<div class="d" style="color:var(--amber);margin-top:-4px">Follow ${g.by} first, then tap "I'm following" again.</div>`:''}${sent?'':`<div class="cta"><button class="btn s" data-a="profile" data-v="${g.by}">Open profile</button><button class="btn p" data-a="follow" data-v="${g.id}">I'm following</button></div>`}</div>`; }
-function requestItem(q){ return `<div class="lk"><div class="h">${ic('send',22,'var(--tx2)')}<div><div class="a">New request from ${q.by}</div><div class="d">${q.detail}</div></div></div><button class="btn p" data-a="qchat" data-v="${q.id}">Open chat</button></div>`; }
+function requestItem(q){ return `<div class="lk"><div class="h">${ic('send',22,'var(--tx2)')}<div><div class="a">New request from ${q.by}</div><div class="d">${q.detail}</div><div class="d pv2">${ic('lock',12,'var(--tx2)')}Opening it from Hauls doesn't accept the request or send a read receipt.</div></div></div><button class="btn p" data-a="qchat" data-v="${q.id}">Open chat</button></div>`; }
 function pendingItem(p){ return `<div class="lk"><div class="h">${ic('compose',22,'var(--tx2)')}<div><div class="a">Reply needed for ${p.by}</div><div class="d">${p.detail}</div></div></div><button class="btn p" data-a="pchat" data-v="${p.id}">Reply in chat</button></div>`; }
-function waitItem(w){ return `<div class="lk"><div class="h">${ic('clock',22,'var(--tx2)')}<div><div class="a">Waiting for ${w.by} to send the link</div><div class="d">You commented on “${w.cap}” ${w.since}. Nothing has arrived yet.</div></div></div><button class="btn s" data-a="pchat2" data-v="${w.by}">Go to chat</button></div>`; }
+function waitItem(w){ const exp=w.state==='expired', late=w.state==='late';
+  const t=exp?`${w.by} can't send this link now`:late?`${w.by} hasn't sent the link`:`Waiting for ${w.by} to send the link`;
+  const d=exp?`You commented on “${w.cap}” ${w.since}. The window for their automated reply has closed. Comment again to ask.`:late?`You commented on “${w.cap}” ${w.since}. Nothing came within 30 minutes, so their automation may not have sent it.`:`You commented on “${w.cap}” ${w.since}. Nothing has arrived yet.`;
+  return `<div class="lk ${exp?'exp':late?'late':''}"><div class="h">${ic(exp?'close':'clock',22,'var(--tx2)')}<div><div class="a">${t}</div><div class="d">${d}</div></div></div><div class="bts">${exp||late?`<button class="btn p" data-a="seepost">${exp?'Comment again':'Open the reel'}</button>`:''}<button class="btn s" data-a="pchat2" data-v="${w.by}">Go to chat</button></div></div>`; }
 const section=(name,icon,sub,subCls='')=>{ const a=itemsFor(name); if(!a.length) return ''; return `<div class="sh"><b>${icon?ic(icon,16,'var(--tx)'):''}${name}${sub?`<span class="shs ${subCls}">${sub}</span>`:''}</b><button data-a="seeall" data-v="${name}">See all</button></div><div class="hs">${(name==='Recent'?groupedRecent(a):a.map(x=>card(x,name==='Pinned'))).join('')}</div>`; };
 function stuff(){
   const d=S.data;
@@ -914,13 +957,14 @@ function stuff(){
     else { const hits=d.res.filter(r=>matches(r,q)); const cm=creatorsList().filter(g=>cmatch(g,q)); inner=cm.map(creatorRow).join('')+(hits.length||cm.length?hits.map(r=>`<button class="res" data-a="card" data-v="${r.id}"><div class="tb" style="background:${col(r.color)}"></div><div><div class="n">${rt(r)}</div><div class="m">${r.type==='reel'?'Reel':'Post'} · ${dn(r.by)}, ${r.date}</div>${viaMuse(r,q)?`<div class="mm"><span class="mt">✦ Muse</span>${INS[r.id]}</div>`:''}</div></button>`).join(''):`<div class="empty">Nothing matches "${q}".</div>`); }
     return `<div class="col">${status()}<div class="sbar"><div class="search">${ic('search',18,'var(--tx)')}<input id="q" placeholder="Search what you remember" value="${S.query.replace(/"/g,'&quot;')}">${S.query?`<button data-a="qclear">${ic('close',16,'var(--tx2)')}</button>`:''}</div><button data-a="sclose">Cancel</button></div><div class="body" id="body">${inner}</div></div>${tabbar('inbox')}`;
   }
+  if(S.htab==='chats') return chatsScreen();
   const topicSecs=S.topics.filter(t=>t.on).map(t=>section(t.n,'spark','Auto','auto')).join('');
   const listTile=l=>{ const items=l.ids.map(findRes).filter(Boolean); const cr=new Set(items.map(r=>r.by)).size;
     const k=Math.min(4,items.length), cells=items.slice(0,4).map(r=>`<i style="background:${col(r.color)}">${ic(r.type==='reel'?'play':'image',13,'rgba(255,255,255,.85)',r.type==='reel')}</i>`).join('')||'<i class="em"></i>';
     return `<button class="lt" data-a="seeall" data-v="${l.n}"><div class="mos c${k||1}">${cells}</div><div class="n">${l.n}</div><div class="m">${items.length} link${items.length===1?'':'s'} · ${cr} creator${cr===1?'':'s'}</div></button>`; };
   const listsRow=S.lists.length?`<div class="sh"><b>${ic('lists',16,'var(--tx)')}Your lists<span class="shs">Made by you</span></b></div><div class="hs">${S.lists.slice().reverse().map(listTile).join('')}</div>`:'';
   const topicHead=topicSecs?`<div class="tdiv">${ic('spark',14,'#B9A4FF')}<span>Topics, sorted by Muse from what's in each reel</span></div>`:'';
-  return `<div class="col">${status()}<div class="hdr"><button data-a="back">${ic('back')}</button><div class="t">Hauls</div><div class="sp"></div></div>
+  return `<div class="col">${status()}${hHead()}
   <div class="body" id="body"><button class="search" data-a="sopen">${ic('search',18,'var(--tx2)')}<span>Search what you remember</span></button>
   <button class="wait${d.requests.length+d.gated.length+d.pending.length>0?' act':''}" data-a="waiting">${ic('lock',18,'var(--tx)')}Waiting on you<span class="c">${d.requests.length+d.gated.length+d.pending.length}</span></button>${S.waiting?`<div class="rv" data-ov="waiton">${d.requests.map(requestItem).join('')+d.gated.map(lockedItem).join('')+d.pending.map(pendingItem).join('')}</div>`:''}
   <button class="wait" style="margin-top:8px" data-a="waitlink">${ic('clock',18,'var(--tx)')}Waiting for link<span class="c">${d.waiting.length}</span></button>${S.waitLink?`<div class="rv" data-ov="waitlink">${d.waiting.map(waitItem).join('')}</div>`:''}
@@ -928,6 +972,18 @@ function stuff(){
   <button class="custom" data-a="topics">Customize topics</button>
   <button class="tuck" data-a="tuck">${ic('check',16,'var(--tx2)')}<span><b>${noiseTotal()} messages after links</b> tucked away. Still in each chat.</span>${ic('right',16,'var(--tx2)')}</button></div></div>${tabbar('inbox')}`;
 }
+function hHead(){ const n=chatThreads().length;
+  return `<div class="hdr"><button data-a="back">${ic('back')}</button><div class="t">Hauls</div><button data-a="nset" aria-label="Notification settings">${ic('bell',22,'var(--tx)')}</button></div><div class="htabs"><button class="${S.htab!=='chats'?'on':''}" data-a="htab" data-v="links">Links</button><button class="${S.htab==='chats'?'on':''}" data-a="htab" data-v="chats">Chats<span>${n}</span></button></div>`; }
+function chatsScreen(){ const l=chatThreads();
+  const row=t=>`<button class="row crow ${t.unread?'unread':''}" data-id="${t.id}" data-a="chat" data-v="${t.id}">${av(t.name,t.c,48,true)}<div class="tx"><div class="nm">${t.name}</div><div class="pv">${t.pv||'Sent a message'} · ${t.t}</div><div class="ctg">${t.tags.map(([x,k])=>`<span class="${k}">${x}</span>`).join('')}</div></div>${t.unread?'<span class="dot"></span>':''}</button>`;
+  return `<div class="col">${status()}${hHead()}<div class="body" id="body"><div class="cnote">${ic('check',14,'var(--tx2)')}<span>Every automated creator chat lives here, out of your main inbox. Nothing is deleted. If a creator types to you by hand, that chat moves back to your inbox.</span></div>${l.map(row).join('')}</div></div>${tabbar('inbox')}`; }
+const NROWS=[['delivered','A link you asked for arrives','One push: "Your guide from @creator is in Hauls"'],['action','A creator needs a follow or a reply','One push, and at most one reminder'],['promo','Promos and follow-ups','Off: they only add to the Hauls badge'],['missing','A link never arrives','Off: it shows in Waiting for link'],['digest','Weekly digest of unopened links','Once a week']];
+function nsetScreen(){ const n=S.nset, tg=k=>`<button class="tgl ${n[k]?'on':''}" data-a="ntog" data-v="${k}" aria-label="Toggle"><i></i></button>`;
+  return `<div class="col">${status()}<div class="hdr"><button data-a="back">${ic('back')}</button><div class="t">Hauls notifications</div><div class="sp"></div></div><div class="body" id="body">
+  <div class="nsh">Push notifications</div>${NROWS.map(([k,t,d])=>`<div class="nsr"><div><b>${t}</b><span>${d}</span></div>${tg(k)}</div>`).join('')}
+  <div class="nsr"><div><b>A creator writes to you by hand</b><span>Moves to your main inbox and notifies like any message</span></div><span class="alw">Always on</span></div>
+  <div class="nsh">Inbox</div><div class="nsr fold"><div><b>Fold automated creator chats</b><span>Off puts every creator chat back in your main inbox</span></div>${tg('fold')}</div>
+  <div class="nsf">Messages from friends aren't affected by anything here.</div></div></div>${tabbar('inbox')}`; }
 function seeall(name){
   if(name==='Creators') return creatorsAll();
   let a=itemsFor(name); if(S.filter==='reel') a=a.filter(r=>r.type==='reel'); else if(S.filter==='post') a=a.filter(r=>r.type==='post');
@@ -940,7 +996,8 @@ function seeall(name){
 function chat(id,reqMode){
   const all=[...S.data.friends,...S.data.creators]; const th=all.find(x=>x.id===id)||{id,name:id,c:colorOf(id),pv:'',t:''};
   const creator=!S.data.friends.some(x=>x.id===id); const story=id==='fitwithtara';
-  const msgs=story?(reqMode?T0():S.msgs.length?S.msgs:T3()):(creator?buildThread(id):friendThread(th));
+  let msgs=story?(reqMode?T0():S.msgs.length?S.msgs:T3()):(creator?buildThread(id):friendThread(th));
+  if(S.typedIn&&id===TYPED.id) msgs=msgs.concat([{k:'date',t:'TODAY, 4:12 PM'},{k:'in',t:TYPED.t,typed:true}]);
   const lastBtn=msgs.map((m,i)=>m.b&&m.k==='in'?i:-1).reduce((a,b)=>Math.max(a,b),-1);
   const lastOut=msgs.map((m,i)=>m.k==='out'?i:-1).reduce((a,b)=>Math.max(a,b),-1);
   const key=(reqMode?'r:':'c:')+id, real=msgs.filter(x=>x.k!=='typing').length, prevN=S.chatKey===key?S.seenN:real; S.chatKey=key; S.seenN=real; S.pops=S.pops||{}; let ri=0;
@@ -959,7 +1016,7 @@ function chat(id,reqMode){
     const listOf=r?S.lists.find(l=>l.ids.includes(r.id)):null;
     const inLists=r?S.lists.filter(l=>l.ids.includes(r.id)):[];
     const inHauls=r&&S.mode==='after'&&inLists.length?`<div class="chips">${inLists.map(l=>`<button class="nt tag ls" data-a="seeall" data-v="${l.n}">${ic('lists',11,'currentColor')}<span>In list: ${l.n}</span></button>`).join('')}</div>`:'';
-    return `<div class="inr${pop}">${showAv?av(th.name,th.c,28):'<div class="sp"></div>'}<div class="stk"><div class="b ${hlOn?'hl':''} ${m.noise?'noise':''}" ${hlOn?'id="hlmsg"':''}>${body}${btns}</div>${m.noise&&S.mode==='after'?`<div class="nt">${ic('check',11,'var(--tx2)')}Tucked away in Hauls</div>`:''}${inHauls}</div></div>`;
+    return `<div class="inr${pop}">${showAv?av(th.name,th.c,28):'<div class="sp"></div>'}<div class="stk"><div class="b ${hlOn?'hl':''} ${m.noise?'noise':''}" ${hlOn?'id="hlmsg"':''}>${body}${btns}</div>${m.noise&&S.mode==='after'?`<div class="nt">${ic('check',11,'var(--tx2)')}Tucked away in Hauls</div>`:''}${m.typed?`<div class="nt typedn">${ic('compose',11,'var(--tx2)')}Typed by ${th.name}, not an automation. This chat moved to your inbox.</div>`:''}${inHauls}</div></div>`;
   }).join('');
   const fol=follows(id);
   const intro=creator?`<div class="intro">${av(th.name,th.c,84,true)}<b>${th.name}</b><div class="h">${th.name}</div><div class="h">7.5K followers · 53 posts</div><div class="h">${fol?'You follow this account':"You don't follow each other on Instagram"}</div><button class="fbtn ${fol?'on':''}" data-a="follow-t" data-v="@${id}">${fol?'Following':'Follow'}</button></div>`:'';
@@ -991,10 +1048,11 @@ const tuckSheet=()=>`<div class="scrim" data-a="close"></div><div class="sheet">
 /* ---------- render + events ---------- */
 function markup(){
   const c=cur(); let h=''; if(!c.startsWith('chat:')&&!c.startsWith('req:')) S.chatKey=null;
-  if(c==='feed')h=feed(); else if(c==='inbox')h=inbox(); else if(c==='stuff')h=stuff(); else if(c.startsWith('cat:'))h=seeall(c.slice(4)); else if(c.startsWith('cr:'))h=creatorScreen(c.slice(3)); else if(c.startsWith('chat:'))h=chat(c.slice(5)); else if(c.startsWith('req:'))h=chat(c.slice(4),true);
+  if(c==='feed')h=feed(); else if(c==='inbox')h=inbox(); else if(c==='stuff')h=stuff(); else if(c.startsWith('cat:'))h=seeall(c.slice(4)); else if(c.startsWith('cr:'))h=creatorScreen(c.slice(3)); else if(c.startsWith('chat:'))h=chat(c.slice(5)); else if(c.startsWith('req:'))h=chat(c.slice(4),true); else if(c==='nset')h=nsetScreen();
   const notif=S.notif==='reply'?`<div class="notif" data-a="opennotif">${av('fitwithtara','coral',40,true)}<div class="m"><b>fitwithtara</b> replied to your comment: ${VAR.reply[1]}<div class="n">now</div></div></div>`:'';
+  const pu=S.push; const push=pu?`<div class="notif push" data-a="openpush">${av(pu.by,pu.c,40,true)}<div class="m"><div class="pt"><span>Instagram</span><span>now</span></div><b>${pu.title}</b><div>${pu.body}</div></div></div>`:'';
   const ov=(k,html)=>`<div class="ovl" data-ov="${k}">${html}</div>`;
-  return `<div class="island"></div>${h}${S.comments?ov('comments',commentsSheet()):''}${S.sheet?ov('sheet:'+S.sheet,sheet()):''}${S.topicsSheet?ov('topics',topicsSheet()):''}${S.label?ov('label',labelSheet()):''}${S.listSheet?ov('lists',listSheet()):''}${S.profile?ov('profile',profileSheet()):''}${S.tuckSheet?ov('tuck',tuckSheet()):''}${S.browser?ov('browser',browserSheet()):''}${notif?ov('notif',notif):''}${S.toast?ov('toast:'+S.toast,`<div class="toast">${S.toast}</div>`):''}`;
+  return `<div class="island"></div>${h}${S.comments?ov('comments',commentsSheet()):''}${S.sheet?ov('sheet:'+S.sheet,sheet()):''}${S.topicsSheet?ov('topics',topicsSheet()):''}${S.label?ov('label',labelSheet()):''}${S.listSheet?ov('lists',listSheet()):''}${S.profile?ov('profile',profileSheet()):''}${S.tuckSheet?ov('tuck',tuckSheet()):''}${S.browser?ov('browser',browserSheet()):''}${notif?ov('notif',notif):''}${push?ov('push:'+pu.val,push):''}${S.toast?ov('toast:'+S.toast,`<div class="toast">${S.toast}</div>`):''}`;
 }
 function render(keep=true){
   const scr=document.getElementById('screen'); scr.dataset.t=THEME; document.body.classList.toggle('dk',THEME==='dark');
@@ -1034,7 +1092,7 @@ scr.addEventListener('click',e=>{
     if(S.cpost==='p3'&&/pasta/i.test(txt)&&!S.pastaHit){ S.pastaHit=true; later(()=>{S.pastaReplied=true;render();},900);
       later(()=>{ const c=S.data.creators.find(x=>x.id==='15minkitchen'); if(c){ c.pv='Sent ✨ Garlic pasta in 15 minutes, the recipe is below.'; c.t='now'; c.unread=1; c.ord=0; }
         const r=S.data.res.find(x=>x.id==='r5'); if(r&&S.mode==='after'){ r.ago=0; r.date='Today'; S.landed='r5'; }
-        toast(S.mode==='after'?'15minkitchen sent the recipe. It landed in Hauls.':'15minkitchen sent you a DM'); render(); },2400); } }
+        if(S.mode==='after'&&S.nset.delivered) pastaPush(); else toast(S.mode==='after'?'15minkitchen sent the recipe. It landed in Hauls.':'15minkitchen sent you a DM'); render(); },2400); } }
   else if(a==='post'){ if(!S.draft.trim()) return; S.postedText=S.draft.trim(); const hit=/guide/i.test(S.postedText); S.commented=true; S.draft='';
     if(hit){ S.msgs=T0(); later(()=>{S.replied=true;render();},900); later(()=>{S.notif='reply';render();},1800); later(()=>{S.dmIn=true;render();},3400); } else toast('Posted'); }
   else if(a==='opennotif'){ S.notif=null; S.comments=true; S.cpost='p1'; }
@@ -1086,6 +1144,10 @@ scr.addEventListener('click',e=>{
   else if(a==='open') openLink(v);
   else if(a==='gochat'){ const r=findRes(v); S.sheet=null; S.searchMode=false; S.stack=['inbox','stuff','chat:'+r.by.replace('@','')]; S.hl=true; S.hlId=r.id; if(r.by==='@fitwithtara') S.msgs=T3(); }
   else if(a==='follow') tapFollowing(v);
+  else if(a==='htab'){ S.htab=v; S.waiting=false; S.waitLink=false; }
+  else if(a==='nset') S.stack.push('nset');
+  else if(a==='ntog'){ S.nset[v]=S.nset[v]?0:1; if(v==='fold') toast(S.nset.fold?'Creator chats folded into Hauls':'Creator chats are back in your inbox'); }
+  else if(a==='openpush'){ const pu=S.push; S.push=null; if(pu){ if(pu.act==='card'){ S.stack=['inbox','stuff']; S.htab='links'; S.sheet=pu.val; } else if(pu.act==='chat'){ S.stack=['inbox','chat:'+pu.val]; } else if(pu.act==='wait'){ S.stack=['inbox','stuff']; S.htab='links'; S.waiting=true; } } }
   render();
 });
 scr.addEventListener('input',e=>{
@@ -1148,6 +1210,14 @@ const EXTRA=[
   ['·','Link in message text',()=>A({stack:['inbox','stuff'],sheet:'r7'})],
   ['·','Link per bullet',()=>A({stack:['inbox','stuff'],sheet:'r19'})],
   ['·','Pin to top (double-tap a card)',()=>{ A({stack:['inbox','stuff']}); S.data.res.find(r=>r.id==='r3').pinned=true; toast("Pinned. It'll stay at the top."); }]],'v1'],
+ ['Routing and notifications',[
+  ['·','Hauls: Chats tab',()=>A({stack:['inbox','stuff'],htab:'chats'})],
+  ['·','Creator typed by hand: back in inbox',()=>{ A({stack:['inbox']}); S.typedIn=true; }],
+  ['·','Typed message in the thread',()=>{ A({stack:['inbox','chat:bookshelfbeth']}); S.typedIn=true; }],
+  ['·','Push: a link arrived',()=>{ A({stack:['inbox']}); pastaPush(60000); }],
+  ['·','Waiting for link: missing and expired',()=>A({stack:['inbox','stuff'],waitLink:true})],
+  ['·','Notification settings',()=>A({stack:['inbox','stuff','nset']})],
+  ['·','Folding turned off',()=>{ A({stack:['inbox']}); S.nset.fold=0; }]],'v1'],
  ['Creators, aliases and lists',[
   ['·','Creators you engaged with: See all',()=>A({stack:['inbox','stuff','cat:Creators']})],
   ['·','Creator page, 3 resources',()=>A({stack:['inbox','stuff','cr:@15minkitchen']})],
@@ -1291,6 +1361,22 @@ const BEATS=[
   go:async()=>{ if(cur().startsWith('chat:')) await tap('[data-a=back]'); await tsleep(500);
     await tap('[data-a=sopen]'); await typeInto('query','pasta'); S.step=16; await tsleep(3400); }},
  // 12
+ {ch:'Every chat has a home',ln:'Links is the default. Chats holds every folded creator thread, with or without a link, so nothing gets lost.',
+  aim:()=>qs('.htabs [data-v=chats]'),
+  set:()=>{ AT({stack:['inbox','stuff']}); S.step=13; },
+  go:async()=>{ await tap('.htabs [data-v=chats]'); await tsleep(2400); await glide(99999,2200); await tsleep(500); await glide(0,900); await tap('.htabs [data-v=links]'); }},
+ // 13
+ {ch:'One push per link',ln:'The pasta recipe Nora asked for arrives with one push. Promos after it only add to the badge.',
+  aim:()=>qs('.notif')||qs('.float'),
+  set:()=>{ AT({stack:['inbox']}); S.step=12; },
+  go:async()=>{ pastaPush(20000); render(); await tsleep(2600); await tap('.notif'); await tsleep(2800); }},
+ // 14
+ {ch:'Real messages surface',ln:'A creator types to Nora by hand. That chat goes to her main inbox, not into Hauls.',
+  us:'As Nora: a person actually writing to me never gets filed away.',
+  aim:()=>qs('.float'),
+  set:()=>{ AT({stack:['inbox']}); S.step=12; },
+  go:async()=>{ S.typedIn=true; showPush(typedPush(),20000); render(); await tsleep(2600); S.push=null; S.flash=TYPED.id; render(); await tsleep(2800); S.flash=null; render(); }},
+ // 15
  {ch:'Your turn',ln:"That's Hauls. Tap anything on the phone, or pick a screen from Explore.",
   aim:()=>qs('.tabbar'),
   set:()=>{ AT({stack:['inbox','stuff']}); S.step=13; },
@@ -1299,7 +1385,7 @@ const BEATS=[
 
 /* Features tab: Watch it plays the demo; Try it sets up the screen and gives a loose hint */
 let FTMODE='watch', DIYCUR=-1;
-const CAN=['See your friends first, with creator DMs folded into one row','Spot each link by the reel you commented on','Open a creator\'s link straight from its card','Get links even when they came as plain text','Open each link in a multi-link message on its own','Jump back to the exact message in the chat','Go from the chat to the list you saved a link in','Handle follow-first and reply-first asks in one place','Rename your resources as something you\'ll remember','Group resources and links together in your own lists','Search by what you remember about the reel','Pin the ones you use most to the top','Know what a link is before you tap it'];
+const CAN=['See your friends first, with creator DMs folded into one row','Spot each link by the reel you commented on','Open a creator\'s link straight from its card','Get links even when they came as plain text','Open each link in a multi-link message on its own','Jump back to the exact message in the chat','Go from the chat to the list you saved a link in','Handle follow-first and reply-first asks in one place','Rename your resources as something you\'ll remember','Group resources and links together in your own lists','Search by what you remember about the reel','Pin the ones you use most to the top','Know what a link is before you tap it','See every creator chat in Hauls Chats, even ones with no link','Get real creator messages in your main inbox','Get one push when a link arrives','Know when a link never came','Choose which Hauls alerts reach you'];
 const DIY=[
  {s:()=>AT({stack:['inbox']}),t:'Emily is 4th again. Tap the Hauls row to see where the creator threads went.'},
  {t:'Scroll Hauls. Find a creator tile holding three links, then a Muse topic row.'},
@@ -1314,6 +1400,11 @@ const DIY=[
  {t:'Tap search and type pasta. Then try olive oil.'},
  {t:'Double-tap any card. It moves up to Pinned.'},
  {t:'Read What\'s inside. Then search olive oil, or open "Summer reading list" to see a dead link.'},
+ {s:()=>A({stack:['inbox','stuff']}),t:'Tap Chats at the top of Hauls. Open a chat that says "No link yet".'},
+ {s:()=>{ A({stack:['inbox']}); S.typedIn=true; },t:'bookshelfbeth typed to you by hand. Find the chat in your inbox and open it.'},
+ {s:()=>{ A({stack:['inbox']}); pastaPush(30000); },t:'Tap the notification at the top. It opens the card for the recipe.'},
+ {s:()=>A({stack:['inbox','stuff']}),t:'Tap Waiting for link. Read why each link is missing.'},
+ {s:()=>A({stack:['inbox','stuff']}),t:'Tap the bell in Hauls. Turn off folding, then go back to your inbox.'},
 ];
 function diyStart(i){ MGEN++; spotOff(); tapDot().classList.remove('on'); MINI_RUN.on=false; DIYCUR=i;
   if(DIY[i]&&DIY[i].s){ DIY[i].s(); render(); } else { BEAT.k=0; BEAT.n=MINI[i].n; MINI[i].run().catch(()=>{}); MGEN++; spotOff(); }
@@ -1551,6 +1642,58 @@ const MINI=[
    spotOff(); S.sheet=null; S.searchMode=true; S.query=''; render(); await msleep(300);
    spotOn('.sbar .search'); await miniType('query','olive oil',120);
    await beat("Search reads the reel too: \"olive oil\" finds the pasta reel.",'#body [data-a=card][data-v=r5]');
+ }},
+ // 14 Every chat has a home
+ {name:'Every chat has a home',run:async()=>{
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await beat('Links is the default view in Hauls.','.htabs [data-v=links]');
+   S.htab='chats'; render(); top0(); await msleep(300);
+   await beat('Chats keeps every folded creator thread, even ones with no link.','#body .cnote');
+   await beat('Tags show what each chat holds: links, a request, or nothing yet.',()=>qsa('#screen #body .crow').slice(0,3));
+   await tapOn('[data-a=chat][data-v=slowmornings]');
+   await beat('Every message is still in its chat. Nothing is deleted.','#body .msgs');
+ }},
+ // 15 Real messages surface
+ {name:'Real messages surface',run:async()=>{
+   AT({stack:['inbox']}); render(); top0();
+   await beat('Automated creator chats are folded. Friends are on top.','[data-a=go][data-v=stuff]');
+   S.typedIn=true; showPush(typedPush(),20000); render(); top0(); await msleep(300);
+   await beat('A creator types you a real message. It notifies like any DM.','.notif');
+   S.push=null; render(); top0(); await msleep(300);
+   await beat('That chat moves to your main inbox, not into Hauls.','[data-id=bookshelfbeth]');
+   await tapOn('[data-a=chat][data-v=bookshelfbeth]');
+   await beat('The thread marks it as typed by the creator.','#body .typedn');
+ }},
+ // 16 One push per link
+ {name:'One push per link',run:async()=>{
+   AT({stack:['inbox']}); render(); top0();
+   pastaPush(20000); render(); await msleep(300);
+   await beat('The link you asked for arrives with one push.','.notif');
+   await tapOn('.notif');
+   await beat('Tapping it opens the card, not the thread.','.sheet');
+   spotOff(); S.sheet=null; S.stack=['inbox']; render(); top0(); await msleep(300);
+   await beat('Promos and follow-ups after it only add to the Hauls badge.','.float .badge');
+ }},
+ // 17 When the link never comes
+ {name:'When the link never comes',run:async()=>{
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await tapOn('[data-a=waitlink]');
+   await beat('No DM after 30 minutes: the automation may not have sent it.',()=>qsa('#screen [data-ov=waitlink] .lk')[0]);
+   await beat('If the reply window closed, Hauls tells you to comment again.',()=>qsa('#screen [data-ov=waitlink] .lk')[1]);
+   await tapOn('[data-a=waitlink]');
+   await tapOn('[data-a=waiting]');
+   await beat('A message request stays unaccepted. Opening it here sends no read receipt.','[data-ov=waiton] .pv2');
+ }},
+ // 18 Notification settings
+ {name:'Notification settings',run:async()=>{
+   AT({stack:['inbox','stuff']}); render(); top0();
+   await tapOn('[data-a=nset]');
+   await beat('Each kind of alert has its own switch.',()=>qsa('#screen #body .nsr').slice(0,2));
+   await beat('Promos and missing links stay quiet by default.',()=>qsa('#screen #body .nsr').slice(2,4));
+   await beat('Folding can be turned off. Nothing is forced.','#body .nsr.fold');
+   await tapOn('[data-a=ntog][data-v=fold]');
+   S.stack=['inbox']; render(); top0(); await msleep(300);
+   await beat('With folding off, creator chats are back in your inbox.','[data-a=chat][data-v=fitwithtara]');
  }},
 ];
 MINI.forEach(m=>{ m.n=(m.run.toString().match(/await beat\(/g)||[]).length; });
