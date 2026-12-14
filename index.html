@@ -60,6 +60,8 @@ h1{font-size:clamp(38px,6.4vw,60px);line-height:1.02;letter-spacing:-.025em;marg
 .ir .av,.dm .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
 .ir b{display:block;font-size:13.5px;line-height:16px}
 .ir div span{display:block;font-size:12px;color:var(--mute);line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ir>div{flex:1;min-width:0}
+.ir i.btn{flex:none;font-style:normal;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 8px;color:var(--ink)}
 .ir.fr b em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1F9D8A;margin-left:4px}
 .ib-gap{text-align:center;color:var(--mute);letter-spacing:.3em;font-size:12px;padding:4px 0 6px}
 .ir.self{position:relative;background:var(--acc-soft);border-radius:14px;border:1px solid var(--acc)}
@@ -897,14 +899,14 @@ addEventListener('scroll',trk,{passive:true});trk();
 (function(){
   var L=document.getElementById('ibl'),R=document.getElementById('rk');if(!L||!R)return;
   /* same 17 chats that sit above Emily in the demo, oldest first: 14 creators and 3 friends */
-  var N=[['styleby_sam','FALL','#A0522D'],['moneywithmolly','BUDGET','#3B4FD8'],['breadbyben','BREAD','#2F8F5B'],['bookshelfbeth','READ','#7C4DEB'],['mealprepmandy','PREP','#2F8F5B'],['glowbymia','GLOW','#7C4DEB'],['bakerlab','BAKE','#A0522D'],
-    ['jessica','did you see what Emily posted lol','#8B5A3C',1],['aiwithnate','TOOLS','#3B4FD8'],['slowmornings','MORNING','#A0522D'],['notionwithmike','NOTION','#2F8F5B'],
-    ['brandon','what was that resume template again?','#2F8F5B',1],['resumewithrachel','RESUME','#1F9D8A'],['pmwithjay','PRD','#3B4FD8'],
-    ['tyler','you around tonight?','#2A3A6B',1],['15minkitchen','PASTA','#F28C28'],['fitwithtara','GUIDE','#F4515F']];
+  var N=[['styleby_sam','Sent you the link! ✅','Get the list','#A0522D'],['moneywithmolly','Done! Your budget sheet is below','Get the sheet','#3B4FD8'],['breadbyben','Your 7-day schedule is here 🍞','Open','#2F8F5B'],['bookshelfbeth','Twelve books, grouped by mood 📚','Get the list','#7C4DEB'],['mealprepmandy','Reply with your email and I\'ll send it 📩','','#2F8F5B'],['glowbymia','Just sent it over! 🙌','Get the routine','#7C4DEB'],['bakerlab','Follow me first and I\'ll send it 🙏','Visit profile','#A0522D'],
+    ['jessica','did you see what Emily posted lol','','#8B5A3C',1],['aiwithnate','Done ✅ Your workflows are below','Get the workflows','#3B4FD8'],['slowmornings','Thanks! Your link is on the way ⏳','','#A0522D'],['notionwithmike','Hey! Looks like you\'re not following yet','Visit profile','#2F8F5B'],
+    ['brandon','what was that resume template again?','','#2F8F5B',1],['resumewithrachel','Here\'s the template!','Get the template','#1F9D8A'],['pmwithjay','Here you go! 🎉','Get the template','#3B4FD8'],
+    ['tyler','you around tonight?','','#2A3A6B',1],['15minkitchen','Sent ✨ the recipe is below','Get the recipe','#F28C28'],['fitwithtara','Thanks for following! Tap below to open it','Get the kit','#F4515F']];
   var SLOTS=5,H=44,rows=[],rank=1,k=0,timer=null;
   function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
-  function mk(i){var c=N[i%N.length],d=document.createElement('div');d.className='ir'+(c[3]?' fr':'');
-    d.innerHTML='<span class="av" style="background:'+c[2]+'">'+c[0].charAt(0).toUpperCase()+'</span><div><b>'+c[0]+(c[3]?' <em>friend</em>':'')+'</b><span>'+(c[3]?c[1]:'Here\'s your link · '+c[1])+'</span></div>';return d;}
+  function mk(i){var c=N[i%N.length],d=document.createElement('div');d.className='ir'+(c[4]?' fr':'');
+    d.innerHTML='<span class="av" style="background:'+c[3]+'">'+c[0].charAt(0).toUpperCase()+'</span><div><b>'+c[0]+(c[4]?' <em>friend</em>':'')+'</b><span>'+c[1]+'</span></div>'+(c[2]?'<i class="btn">'+c[2]+'</i>':'');return d;}
   function layout(){rows.forEach(function(r,i){r.style.transform='translateY('+(i*H)+'px)';r.style.opacity=i>=SLOTS?0:1;});}
   function add(){
     var d=mk(k++);d.style.transform='translateY(-'+H+'px)';d.style.opacity=0;L.appendChild(d);rows.unshift(d);
