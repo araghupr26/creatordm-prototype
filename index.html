@@ -217,6 +217,40 @@ li b{font-weight:700}
 .fcta a.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute);margin-left:8px;vertical-align:middle}
 
+
+/* jobs */
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.job{border:1px solid var(--line);border-top:3px solid var(--jc);border-radius:14px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column}
+.job .jh span{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--jc)}
+.job .jh small{display:block;color:var(--mute);font-size:13px;margin:2px 0 8px}
+.job li{font-size:14.5px;line-height:1.45}
+.job li::before{background:var(--jc)}
+.job .jf{margin-top:auto;padding-top:12px;font-size:12px;color:var(--mute);font-family:var(--mono)}
+/* feature rows */
+.slide#how{text-align:center}
+.slide#how .n{justify-content:center}
+.slide#how .sub{max-width:560px;margin:0 auto}
+.frow{margin-top:34px}
+.fh{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:16px}
+.fh h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.fh span{font-size:14px;color:var(--mute)}
+.fcards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.fcards .card{width:260px;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:left;cursor:pointer;transition:border-color .2s}
+.fcards .card.playing{border-color:var(--acc)}
+.fcards .shot{position:relative;background:radial-gradient(ellipse at 50% 50%,#262433 0%,#121117 75%);height:500px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.fcards .shot iframe{width:422px;height:894px;border:0;pointer-events:none;transform:scale(.5);transform-origin:center center;flex:none;background:transparent}
+.fcards .shot .live{position:absolute;top:8px;left:8px;z-index:2;background:rgba(10,10,20,.6);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center}
+.fcards .shot .live i{width:6px;height:6px;border-radius:50%;background:#8E8A9C}
+.fcards .card.playing .live i{background:#2FBF71;animation:pulse 1.5s infinite}
+.fcards .body{padding:14px 16px 16px;min-height:118px}
+.fcards .num{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--acc)}
+.fcards .body h3{font-size:16px;margin:2px 0 4px;font-weight:800}
+.fcards .body p{font-size:13.5px!important;color:var(--mute);line-height:1.45!important}
+.fcards .body p.cap{color:var(--ink);background:var(--acc-soft);border-left:3px solid var(--acc);margin:0 -6px;padding:8px 10px;border-radius:0 10px 10px 0}
+.fcards .body p.cap .stp{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--acc)}
+.slide#how .fcta{justify-content:center;margin-top:30px}
+@media (max-width:900px){.jobs{grid-template-columns:1fr}}
+
 /* value */
 .vs{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px}
 .vs .ln h3{display:flex;align-items:center;gap:8px}
@@ -309,7 +343,7 @@ details.more[open]>summary{margin-bottom:12px}
     </div>
   </div>
   <div class="ib" aria-hidden="true">
-    <div class="ib-h">Messages <small>more keep arriving</small></div>
+    <div class="ib-h">Messages <small>creators keep arriving</small></div>
     <div class="ibl" id="ibl"></div>
     <div class="ib-gap">· · ·</div>
     <div class="ir self"><span class="av" style="background:#1F9D8A">E</span><div><b>emily</b><span>wait what were the Lisbon spots??</span></div><span class="rank" id="rk">1st</span></div>
@@ -326,12 +360,12 @@ details.more[open]>summary{margin-bottom:12px}
 
 <!-- ACT 1 -->
 <div style="--c:#8E8A9C">
-<div class="act" id="a1"><div class="an">01</div><div><div class="al">Context</div><h2>Creators now hand out links in the comments.</h2><p>Creators in every niche DM a resource to anyone who comments a keyword. The inbox was built for friends, not for that.</p></div></div>
+<div class="act" id="a1"><div class="an">01</div><div><div class="al">Context</div><h2>Instagram now hands out links in the comments.</h2><p>Creators in every niche DM a resource to anyone who comments a keyword. The inbox was built for friends.</p></div></div>
 
 <section class="slide rv">
   <div class="n">Why it's everywhere</div>
   <h2>Everyone and their mama is <span class="pop">commenting for links.</span></h2>
-  <p>A lot of people shop and learn on Instagram now, so creators send links to anyone who comments a keyword.</p>
+  <p>Instagram is where a lot of people shop and learn now. So creators DM links and resources to anyone who comments a keyword.</p>
   <div class="sig">
     <div class="sg rv"><div class="n2"><span class="cnt" data-to="26">26</span>%</div><div class="lb">Of social users turn to Instagram to discover products.<sup class="ast"><a href="#n1">*1</a></sup></div><div class="sr"><a href="https://sproutsocial.com/insights/instagram-trends/">Sprout Social, 2026</a></div></div>
     <div class="sg rv"><div class="n2"><span class="cnt" data-to="3">3</span>B</div><div class="lb">Monthly active Instagram users.</div><div class="sr"><a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds">TechCrunch, Sep 2025</a></div></div>
@@ -344,7 +378,7 @@ details.more[open]>summary{margin-bottom:12px}
 
 <!-- ACT 2 -->
 <div style="--c:#F2994A">
-<div class="act" id="a2"><div class="an">02</div><div><div class="al">What I tested and what broke</div><h2>One comment, and three weeks later she can't find the link or her friend.</h2><p>I walked through one scenario, then checked who else has run into this.</p></div></div>
+<div class="act" id="a2"><div class="an">02</div><div><div class="al">Teardown · what I tested and what broke</div><h2>One comment. Three weeks. A friend lost in the pile.</h2><p>I ran a single scenario end to end, then checked who else has hit the same wall.</p></div></div>
 
 <section class="slide rv">
   <div class="n">The user</div>
@@ -381,9 +415,9 @@ details.more[open]>summary{margin-bottom:12px}
     <div class="dmq">Same words, same button, two strangers. Which one had the skincare routine?</div>
   </div>
   <div class="tiles">
-    <div class="tl rv"><h3>She doesn't follow these creators</h3><p>Reels show her people she's never heard of. Their handles mean nothing to her.</p></div>
-    <div class="tl rv"><h3>Nothing says what the reel was about</h3><p>Neither the handle nor the link tells her. Was it hair, skin or a recipe?</p></div>
-    <div class="tl rv"><h3>The link is buried in one of six chats</h3><p>One creator sent three links, or three creators sent similar ones. She scrolls through all of them.</p></div>
+    <div class="tl rv"><h3>She doesn't follow these creators</h3><p>Reels surface people she's never heard of. Their handles are meaningless to her.</p></div>
+    <div class="tl rv"><h3>Nothing says what the reel was about</h3><p>The handle doesn't help. The link doesn't help. Was it hair, skin, or a recipe?</p></div>
+    <div class="tl rv"><h3>The link is buried in one of six chats</h3><p>One creator sent three links. Or three creators sent similar ones. She's scrolling through all of them.</p></div>
   </div>
 </section>
 
@@ -392,19 +426,19 @@ details.more[open]>summary{margin-bottom:12px}
   <h2>Nora comments GUIDE for a fermentation kit.</h2>
   <div class="tline">
     <div class="ts rv"><i></i><b>Day 0</b><p>Comments GUIDE under the reel.</p></div>
-    <div class="ts rv"><i></i><b>Day 1</b><p>The DM arrives as a message request. It takes four steps, one of them a follow, before the link shows.</p></div>
-    <div class="ts rv"><i></i><b>Week 3</b><p>She can't find the kit or her friend.</p></div>
+    <div class="ts rv"><i></i><b>Day 1</b><p>The DM lands as a request. Four steps, one a follow gate, before the link shows.</p></div>
+    <div class="ts rv"><i></i><b>Week 3</b><p>She can't find the kit, or her friend.</p></div>
   </div>
   <div class="lanes">
     <div class="ln"><h3>What she wants</h3><ul>
-      <li>Her friends back where they were</li>
-      <li>To find the link by the reel, not the sender</li>
-      <li>To stop opening six chats for one recipe</li>
+      <li>Friends where they were before</li>
+      <li>The link found by the reel, not the sender</li>
+      <li>Never opening six chats for one recipe</li>
     </ul></div>
     <div class="ln"><h3>What breaks</h3><ul>
-      <li><b>Friends sink</b> under automated replies and follow-up messages</li>
-      <li><b>Search only reads names, not the reel.</b> A link behind a button isn't in the message text at all.</li>
-      <li><b>Some creators hold the link until you follow them.</b> ManyChat's flow <a href="https://help.manychat.com/hc/en-us/articles/20310878273692-Quick-Automation-Grow-followers-from-comments">asks you to follow before it sends the link</a>. Until you do, the link waits, and nothing tells you.</li>
+      <li><b>Friends sink</b> under automated replies and follow-ups</li>
+      <li><b>Search looks at names, not the reel.</b> A link behind a CTA button isn't in the message text at all.</li>
+      <li><b>Follow gates hold the link.</b> ManyChat's flow <a href="https://help.manychat.com/hc/en-us/articles/20310878273692-Quick-Automation-Grow-followers-from-comments">asks you to follow before it sends the link</a>. Until you do, the link waits, and nothing tells you it's waiting.</li>
     </ul></div>
   </div>
 </section>
@@ -419,7 +453,7 @@ details.more[open]>summary{margin-bottom:12px}
 </section>
 
 <section class="slide rv">
-  <div class="n">Other people's complaints</div>
+  <div class="n">Frustration</div>
   <h2>People already complain about this.</h2>
   <div class="snaps">
 
@@ -427,7 +461,7 @@ details.more[open]>summary{margin-bottom:12px}
       <div class="snap-head"><div class="ico" style="background:#E1306C;color:#fff">IG</div><div class="src">Adam Mosseri</div><div class="typ">Head of Instagram</div></div>
       <div class="snap-body">
         <div class="qt">...when you go to the requests inbox, sometimes it can be really overwhelming.</div>
-        <div class="ctx">Instagram's fix lets you sort and filter requests by sender type and follower count. <b>It doesn't touch the automated replies a commenter gets.</b><sup class="ast"><a href="#n2">*2</a></sup></div>
+        <div class="ctx">Instagram's fix: sort and filter requests by sender type and follower count. <b>It doesn't touch the automated replies a commenter gets.</b><sup class="ast"><a href="#n2">*2</a></sup></div>
       </div>
       <a class="snap-link" href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/" target="_blank" rel="noopener">TechCrunch, Nov 2024 →</a>
     </div>
@@ -501,115 +535,134 @@ details.more[open]>summary{margin-bottom:12px}
 </section>
 
 <section class="slide rv">
-  <div class="n">Why Instagram's numbers miss it</div>
-  <h2>Instagram's own numbers read this wrong.</h2>
-  <p>A comment-to-DM message is a request, not a conversation. Four common numbers mislead, and each has a fix.</p>
+  <div class="n">Why Instagram doesn't see it</div>
+  <h2>Its own numbers read this wrong.</h2>
+  <p>Comment-to-DM is a request flow, not a conversation. Four common numbers mislead, and each has a fix.</p>
   <div class="mt">
-    <div class="m rv"><h3>Opens</h3><dl><dt>Reads as</dt><dd>Interest</dd><dt>Really</dt><dd>Nora hunting for a buried link</dd><dt>Fix</dt><dd class="fx">Count opens of friends' chats separately.</dd></dl></div>
-    <div class="m rv"><h3>Message volume</h3><dl><dt>Reads as</dt><dd>A busier inbox</dd><dt>Really</dt><dd>Automated messages padding the count</dd><dt>Fix</dt><dd class="fx">Lead with messages between people.</dd></dl></div>
-    <div class="m rv"><h3>Keyword comments</h3><dl><dt>Reads as</dt><dd>A reply</dd><dt>Really</dt><dd>"GUIDE" is a request for something</dd><dt>Fix</dt><dd class="fx">Count them as requests. Track whether the link arrived and got reopened.</dd></dl></div>
-    <div class="m rv"><h3>Time in inbox</h3><dl><dt>Reads as</dt><dd>People like the app</dd><dt>Really</dt><dd>Hunting</dd><dt>Fix</dt><dd class="fx">Measure time to open a friend's chat. Shorter is better.</dd></dl></div>
+    <div class="m rv"><h3>Opens</h3><dl><dt>Reads as</dt><dd>Engagement</dd><dt>Really</dt><dd>Nora hunting for a buried link</dd><dt>Fix</dt><dd class="fx">Count person-to-person opens separately.</dd></dl></div>
+    <div class="m rv"><h3>Message volume</h3><dl><dt>Reads as</dt><dd>A busier inbox</dd><dt>Really</dt><dd>Automation inflating the count</dd><dt>Fix</dt><dd class="fx">Make person-to-person the headline.</dd></dl></div>
+    <div class="m rv"><h3>Keyword comments</h3><dl><dt>Reads as</dt><dd>A reply</dd><dt>Really</dt><dd>"GUIDE" is a request. It's intent.</dd><dt>Fix</dt><dd class="fx">Tag as requests. Track delivery and revisit.</dd></dl></div>
+    <div class="m rv"><h3>Time in inbox</h3><dl><dt>Reads as</dt><dd>Attention</dd><dt>Really</dt><dd>Hunting</dd><dt>Fix</dt><dd class="fx">Time to open a friend's chat. Shorter wins.</dd></dl></div>
   </div>
-  <p class="small">This is an outsider's view of their metrics.</p>
+  <p class="small">An outsider's perspective on the KPIs.</p>
 </section>
 </div>
 
 <!-- ACT 3 -->
 <div style="--c:#9B7BFF">
-<div class="act" id="a3"><div class="an">03</div><div><div class="al">The fix</div><h2>Hauls: find every link a creator sent you by the reel.</h2><p>Treat a comment-to-DM message as something you save, not a conversation. Keep the DM and add a list of what came in.</p></div></div>
+<div class="act" id="a3"><div class="an">03</div><div><div class="al">The fix</div><h2>Hauls: every link a creator sends, found by the reel.</h2><p>Treat comment-to-DM as a save, not a conversation. Keep the DM. Add an index.</p></div></div>
 
 <section class="slide prop rv">
   <div class="n">The idea</div>
   <h2>Saves keep the post. <span class="pop">Hauls keeps what you asked for.</span></h2>
   <ul>
     <li>Keep the DM. Nothing is deleted or hidden from the creator.</li>
-    <li>List every link you received under the reel it came from, not the handle.</li>
-    <li>Muse <a href="https://macrumors.com/2026/11/24/meta-muse-instagram-dms">now sorts saves and answers inside DMs</a> when you ask. With Hauls the link is already there.</li>
+    <li>Index every delivered link by the reel, not the handle.</li>
+    <li>Muse <a href="https://macrumors.com/2026/11/24/meta-muse-instagram-dms">now sorts saves and answers inside DMs</a> when asked. Hauls has the link ready before you ask.</li>
   </ul>
 </section>
 
 <section class="slide rv">
-  <div class="n">The job</div>
-  <h2>What Nora wants Hauls to do.</h2>
+  <div class="n">The job to be done</div>
+  <h2>What Nora hires Hauls to do.</h2>
   <p class="jtbd">When I comment a keyword for a creator's resource, I want to <span>find it again by what it was</span>, so I can use it without digging through chats or losing my friends' messages.</p>
-  <div class="tiles four">
-    <div class="tl rv"><div class="lbl">Find</div><p><b>Search by the reel,</b> not the handle.</p></div>
-    <div class="tl rv"><div class="lbl">Open</div><p><b>Get to the link</b> whether it's in a button, in text, or waiting on a follow.</p></div>
-    <div class="tl rv"><div class="lbl">Keep</div><p><b>Friends stay on top,</b> not under 14 creator chats.</p></div>
-    <div class="tl rv"><div class="lbl">Know</div><p><b>See what a link is</b> before you tap.</p></div>
+  <div class="jobs">
+    <div class="job rv" style="--jc:#9B7BFF">
+      <div class="jh"><span>Functional</span><small>The core. What it has to do.</small></div>
+      <ul>
+        <li><b>Find</b> a link by the reel it came from, not the handle</li>
+        <li><b>Open</b> it, whether it sits in a button, in text, or behind a follow</li>
+        <li><b>Know</b> what a link is before tapping it</li>
+        <li><b>Get back</b> to the original chat when needed</li>
+      </ul>
+      <div class="jf">Features 02 to 05, 08, 11, 13</div>
+    </div>
+    <div class="job rv" style="--jc:#2FBF71">
+      <div class="jh"><span>Emotional</span><small>What it spares her from.</small></div>
+      <ul>
+        <li>Not worrying that a link she asked for is gone</li>
+        <li>Not feeling buried by chats she never started</li>
+        <li>Trusting that nothing was deleted or hidden from her</li>
+        <li>Being in control of what gets folded</li>
+      </ul>
+      <div class="jf">Features 01, 06, 07, 09</div>
+    </div>
+    <div class="job rv" style="--jc:#F2994A">
+      <div class="jh"><span>Social</span><small>How she shows up to other people.</small></div>
+      <ul>
+        <li>Stay reachable: a friend's message doesn't sit unseen under 14 creator chats</li>
+        <li>Answer "what was that link?" without scrolling</li>
+        <li>Keep her own names and lists, so sharing is possible later</li>
+      </ul>
+      <div class="jf">Features 01, 10, 12, plus shareable lists in V2</div>
+    </div>
   </div>
-  <p class="small">How it feels is a side effect of those four. The goal is that the link gets found.</p>
+  <p class="small">The job statement and the three layers are my framing of the problem, not interview results. Functional comes first because it is what we can build and measure.</p>
 </section>
 
 <section class="slide rv" id="how">
   <div class="n">How it works</div>
-  <h2>Thirteen features. Pick one and watch it play.</h2>
-  <p class="sub">Each one is the real prototype, on a loop.</p>
-  <div class="fs">
-    <div class="fl" id="fl"></div>
-    <div class="fp">
-      <div class="ph"><span class="live" id="live"><i></i><b>Loading</b></span><iframe id="fi" title="Hauls feature demo" loading="lazy"></iframe></div>
-      <div class="fcap" id="fcap"></div>
-    </div>
-  </div>
+  <h2>Thirteen features, grouped by what they do.</h2>
+  <p class="sub">Each phone is the real prototype. Hover to play (tap on a phone).</p>
+  <div class="frow rv"><div class="fh"><h3>Find it</h3><span>Get to any link by the reel you remember.</span></div><div class="fcards"><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=1&hover&v=1214" scrolling="no" title="Resources as reels"></iframe></div><div class="body"><div class="num">02</div><h3>Resources as reels</h3><p>What you commented on, as thumbnails. Recognition over recall.</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=10&hover&v=1214" scrolling="no" title="Search by reel"></iframe></div><div class="body"><div class="num">11</div><h3>Search by reel</h3><p>"pasta" finds the pasta reel, even without the creator's handle.</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=11&hover&v=1214" scrolling="no" title="Pin to top"></iframe></div><div class="body"><div class="num">12</div><h3>Pin to top</h3><p>Double-tap any card. Pinned cards stay at the top of Hauls.</p></div></article></div></div><div class="frow rv"><div class="fh"><h3>Open it</h3><span>One tap to the link, however the creator sent it.</span></div><div class="fcards"><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=2&hover&v=1214" scrolling="no" title="Link in a button"></iframe></div><div class="body"><div class="num">03</div><h3>Link in a button</h3><p>Resource card: the promise, the link, a way back to the chat.</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=3&hover&v=1214" scrolling="no" title="Link in message text"></iframe></div><div class="body"><div class="num">04</div><h3>Link in message text</h3><p>Inline URLs picked up without a button and surfaced on the card.</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=4&hover&v=1214" scrolling="no" title="Link per bullet"></iframe></div><div class="body"><div class="num">05</div><h3>Link per bullet</h3><p>Multi-link messages (five tools, one link each) stay structured.</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=7&hover&v=1214" scrolling="no" title="Waiting on you"></iframe></div><div class="body"><div class="num">08</div><h3>Waiting on you</h3><p>Follow-first and reply-required items wait together; the creator's buttons stay.</p></div></article></div></div><div class="frow rv"><div class="fh"><h3>Friends stay on top</h3><span>Automated chats fold away. Nothing is deleted.</span></div><div class="fcards"><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=0&hover&v=1214" scrolling="no" title="Friends first"></iframe></div><div class="body"><div class="num">01</div><h3>Friends first</h3><p>Automated DMs fold into a single row. Friends stay on top.</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=5&hover&v=1214" scrolling="no" title="Jump to the message"></iframe></div><div class="body"><div class="num">06</div><h3>Jump to the message</h3><p>Tap "Go to chat" and the thread opens at the message with the link.</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=6&hover&v=1214" scrolling="no" title="Shows up in the chat"></iframe></div><div class="body"><div class="num">07</div><h3>Shows up in the chat</h3><p>A chip under the delivered link shows the list you saved it to.</p></div></article></div></div><div class="frow rv"><div class="fh"><h3>Make it yours, and know it</h3><span>Your names, your lists, and a label before you tap.</span></div><div class="fcards"><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=8&hover&v=1214" scrolling="no" title="Rename to what you remember"></iframe></div><div class="body"><div class="num">09</div><h3>Rename to what you remember</h3><p>"client email prompts" instead of "ChatGPT prompts for freelancers."</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=9&hover&v=1214" scrolling="no" title="Lists across creators"></iframe></div><div class="body"><div class="num">10</div><h3>Lists across creators</h3><p>Name a list anything. It becomes an option on every link, from any creator.</p></div></article><article class="card"><div class="shot"><span class="live"><i></i><b>Hover to play</b></span><iframe data-src="demo.html?mini=12&hover&v=1214" scrolling="no" title="Muse knows what the link is"></iframe></div><div class="body"><div class="num">13</div><h3>Muse knows what the link is</h3><p>Muse reads the reel and checks where the link goes: "free 9-page PDF", "link no longer works". Level 1 is shared and cheap; DM reading is opt-in later.</p></div></article></div></div>
   <div class="fcta"><a class="p" href="demo.html?play">Watch the 90s walkthrough</a><a href="demo.html">Try it yourself</a></div>
 </section>
 
 <section class="slide rv">
   <div class="n">Saves, joined up <span class="tag">Concept · not in the prototype</span></div>
   <h2>Open a saved reel, find its link.</h2>
-  <p>A save holds the post, but the link sits in the DM chat, so the save doesn't lead to it. Hauls attaches the link to the reel you saved, and marks a Hauls card "also saved" when you saved its reel.</p>
-  <p class="small">Why: the Substack author above had 2,815 saves and says the useful parts were stuck in the caption or the reel.</p>
+  <p>A save holds the post. The link lives in the DM thread, so the save never leads anywhere. Hauls attaches the delivered link to the reel you saved, and marks a Hauls card "also saved" when you saved its reel. One place, two ways in.</p>
+  <p class="small">Evidence: the Substack author above had 2,815 saves and says the useful parts were stuck in the caption or the reel.</p>
 </section>
 
 <section class="slide rv">
-  <div class="n">The AI part</div>
-  <h2>Muse reads, learns and does the legwork.</h2>
-  <p class="sub">Meta AI runs on Muse Spark. Spark 1.1 describes video in detail and reads both picture and sound, so it can tell what a reel is about and what a link opens to.</p>
+  <div class="n">Under the hood</div>
+  <h2>Muse understands, predicts and acts.</h2>
+  <p class="sub">Meta AI runs on Muse Spark. Spark 1.1 captions video in detail and reads both picture and audio, so it can pull the topics and themes out of a reel and label what a link opens to.</p>
   <div class="lanes three">
-    <div class="ln"><div class="lv">Reads · cheap, shared</div><h3>Reads the reel and the link</h3><ul>
-      <li>Reads each public reel or link once and reuses it for everyone who commented</li>
-      <li>A short summary like "3-step routine for oily skin" instead of a handle</li>
-      <li>A label on the link: free PDF, paid, code, or broken</li>
-      <li>Search finds what's said in the reel</li>
+    <div class="ln"><div class="lv">Understand · shared, cheap</div><h3>Read the reel and the link</h3><ul>
+      <li>Once per public reel or URL, reused by every commenter</li>
+      <li>Summary: "3-step routine for oily skin," not a handle</li>
+      <li>Link label: free PDF, paid, code, dead</li>
+      <li>Search by what's in the reel</li>
     </ul></div>
-    <div class="ln hi"><div class="lv">Learns · machine learning</div><h3>Learns what matters to you</h3><ul>
-      <li><b>Tells automated chats from real ones</b> using who sent it and how it was sent, and flags when a tool's messages start looking different</li>
-      <li><b>Spots the same resource from many creators</b> and groups them by what's in them, not by handle</li>
-      <li><b>Brings links back when you need them</b>, based on topic, timing and what you reopened</li>
-      <li><b>Warns you about links</b> that are broken, expired or risky before you tap</li>
+    <div class="ln hi"><div class="lv">Predict · an ML system</div><h3>Learn what matters to you</h3><ul>
+      <li><b>Request classifier:</b> automated creator thread or conversation, from sender and API signals, with drift alerts per tool</li>
+      <li><b>Same resource, many senders:</b> group near-duplicates by content, not by handle</li>
+      <li><b>Resurface at the right moment:</b> rank links by topic, timing and what you reopened</li>
+      <li><b>Link safety:</b> flag dead, expired or risky destinations before the tap</li>
     </ul></div>
-    <div class="ln"><div class="lv">Does the legwork · with your OK</div><h3>Does the heavy lifting</h3><ul>
-      <li><b>Turns saved links into a plan:</b> three recipe links become this week's grocery list</li>
-      <li><b>A weekly list</b> of links you never opened, with what each one is</li>
+    <div class="ln"><div class="lv">Act · Muse, with your OK</div><h3>Do the heavy lifting</h3><ul>
+      <li><b>Turn saved resources into a plan:</b> three recipe links become this week's grocery list</li>
+      <li><b>Weekly digest</b> of unopened links, naming what each one is</li>
       <li><b>Ask your Hauls</b> (opt-in): "what did creators send me for dinner?"</li>
-      <li>Pulls codes, deadlines and "follow me first" asks out of DMs (opt-in)</li>
+      <li>Pull out codes, deadlines and follow-first asks from DMs (opt-in)</li>
     </ul></div>
   </div>
-  <p class="small">Muse <a href="https://macrumors.com/2026/11/24/meta-muse-instagram-dms">acts only with permission</a> today, and Hauls keeps that rule. Images are optional: covers for lists, and a marked AI stand-in when a reel is deleted. Meta pulled Muse Image's @-mentions of Instagram accounts after three days, so that stays opt-in. Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
+  <p class="small">Muse <a href="https://macrumors.com/2026/11/24/meta-muse-instagram-dms">acts only with permission</a> today, and Hauls keeps that rule. Images are optional: list covers, and an AI-marked stand-in when a reel is deleted. Meta pulled Muse Image's @-mentions of Instagram accounts after three days, so that stays opt-in. Sources: <a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/">Muse Spark 1.1</a>, <a href="https://about.fb.com/news/2026/04/introducing-muse-spark/">Muse Spark</a>, <a href="https://about.fb.com/news/2026/07/introducing-muse-image-meta-ai/">Muse Image</a>, <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/?hl=en-US">Muse Wonder</a>.</p>
 </section>
 </div>
 
 <!-- ACT 4 -->
 <div style="--c:#2FBF71">
-<div class="act" id="a4"><div class="an">04</div><div><div class="al">Value</div><h2>Good for people, and good for Instagram.</h2><p>What each side gets, what it costs, and why this option over the others.</p></div></div>
+<div class="act" id="a4"><div class="an">04</div><div><div class="al">Value</div><h2>Better for people, and better for Instagram.</h2><p>What each side gets, what it costs, and why this option over the others.</p></div></div>
 
 <section class="slide rv">
   <div class="n">Who gains</div>
-  <h2>What each side gets.</h2>
+  <h2>Two sides, one fix.</h2>
   <div class="vs">
     <div class="ln hi"><h3>Instagram gets</h3><ul>
-      <li><b>Friends back on top.</b> That's where people send each other posts, and Instagram ranks posts partly on <a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">sends per reach</a>.</li>
-      <li><b>Creators lose nothing.</b> The comment, DM, follow and link all work as before, and a link that's easy to find gets opened again. Test: links reopened within 7 days.</li>
-      <li><b>Cleaner numbers.</b> Requests are counted apart from conversations.</li>
-      <li><b>Better material for Muse.</b> With reels and links in one place, Muse can do more than answer questions.</li>
-      <li><b>Safer links.</b> A broken or risky link gets flagged before the tap.</li>
+      <li><b>Friends back on top.</b> That's where people send each other posts, and Instagram ranks posts on <a href="https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/">sends per reach</a>.</li>
+      <li><b>A creator funnel that keeps paying.</b> The comment, DM, follow gate and link all work as before, and a delivered link gets opened again. Test: 7-day link revisit.</li>
+      <li><b>Cleaner numbers.</b> Requests counted apart from conversations.</li>
+      <li><b>A structured index for Muse.</b> Reels, links and intent in one place let Muse do more than answer when asked.</li>
+      <li><b>Safer links.</b> A dead or risky destination is flagged before the tap.</li>
     </ul></div>
     <div class="ln"><h3>The person gets</h3><ul>
       <li>Any link, found by the reel</li>
-      <li>One tap to the link, whether it's in a button, in text or waiting on a follow</li>
-      <li>Friends back on top</li>
-      <li>A label on every link before they tap it</li>
+      <li>One tap to it, even when it's gated or in plain text</li>
+      <li>Friends where they were</li>
+      <li>A label on every link before they open it</li>
       <li>Nothing deleted</li>
     </ul></div>
   </div>
@@ -617,48 +670,48 @@ details.more[open]>summary{margin-bottom:12px}
 
 <section class="slide rv">
   <div class="n">Privacy</div>
-  <h2>It only touches what it has to.</h2>
-  <p class="sub">Hauls reads as little as it can, and only in chats Instagram already knows are automated.</p>
+  <h2>Private by scope.</h2>
+  <p class="sub">Hauls reads as little as it can, and only where Instagram already knows the sender is automated.</p>
   <div class="tiles two">
-    <div class="tl rv"><h3>Only automated creator chats</h3><p>Only business accounts that send through Instagram's messaging API are sorted. <a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta's private replies</a> already tie the first DM to the comment. Chats between people are never read.</p></div>
-    <div class="tl rv"><h3>Public stuff first</h3><p>The basic version reads public reels and links only. Reading your own DMs is opt-in and off by default.</p></div>
-    <div class="tl rv"><h3>Creators see nothing new</h3><p>They never learn what you saved, renamed or put in a list.</p></div>
-    <div class="tl rv"><h3>Nothing is deleted</h3><p>Every message stays in the chat, and you can turn the folding off.</p></div>
+    <div class="tl rv"><h3>Only automated creator threads</h3><p>Business accounts on the Messaging API get classified. <a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta's private replies</a> already tie the first DM to the comment. Chats between people are never read.</p></div>
+    <div class="tl rv"><h3>Public first</h3><p>Level 1 reads public reels and links only. Reading your own DMs is opt-in and off by default.</p></div>
+    <div class="tl rv"><h3>Creators see nothing new</h3><p>They never learn what you saved, renamed or grouped.</p></div>
+    <div class="tl rv"><h3>Nothing is deleted</h3><p>Every message stays in the chat, and the folding can be switched off.</p></div>
   </div>
-  <p class="small">How opt-in DM reading fits with Instagram's encryption plans isn't public.</p>
+  <p class="small">How opt-in DM parsing fits Instagram's encryption plans isn't public.</p>
 </section>
 
 <section class="slide rv">
   <div class="n">The tradeoff</div>
-  <h2>What it costs and who pays.</h2>
+  <h2>What we trade, and who pays.</h2>
   <div class="tiles">
-    <div class="tl rv"><h3>What we give up</h3>
-      <p>Hauls folds automated chats into one row. Nothing is deleted, and every message stays in the chat.</p>
-      <p style="margin-top:6px">Promo follow-ups no longer sit at the top of the inbox. They're rare: Meta allows a follow-up only after the person replies, within 24 hours (<a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta docs</a>). So the cost is small.</p></div>
-    <div class="tl rv"><h3>What we get</h3>
+    <div class="tl rv"><h3>We give up</h3>
+      <p>Hauls folds automated threads into one row. Nothing is deleted, and every message stays in the chat.</p>
+      <p style="margin-top:6px">Promo follow-ups slip out of the top of the inbox. They're rare: Meta allows a follow-up only after the person replies, within 24 hours (<a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">Meta docs</a>). So the cost is small.</p></div>
+    <div class="tl rv"><h3>We get</h3>
       <p>People ask for this. <a href="https://www.producthunt.com/p/inboxjoy/inboxjoy-filter-noise-from-social-dms">One wants</a> "a dedicated inbox view of all those links / resources." <a href="https://farrisgreen.substack.com/p/instagram-saves-claude">Another</a> saved 2,815 posts and says the useful parts were "stuck in the caption or spoken in the reel."</p>
-      <p style="margin-top:6px">Links get opened again. <b>Test:</b> links reopened within 7 days, against a group without Hauls.</p></div>
+      <p style="margin-top:6px">Delivered links get opened again. <b>Test:</b> 7-day link revisit against a control group.</p></div>
     <div class="tl rv"><h3>Who pays</h3>
-      <p><b>Creators:</b> only the occasional promo follow-up. The comment, the DM, the follow and the link all work as before.</p>
-      <p style="margin-top:6px"><b>Instagram:</b> the cost of building it. Hauls doesn't touch the comment step, so comments shouldn't drop. <b>Check:</b> comment-to-DM use stays flat or goes up.</p></div>
+      <p><b>Creators:</b> only the occasional promo follow-up. The comment, the DM, the follow gate and the link all work as before.</p>
+      <p style="margin-top:6px"><b>Instagram:</b> the build. Hauls doesn't touch the comment step, so comments don't drop. <b>Guardrail:</b> comment-to-DM participation stays flat or up.</p></div>
   </div>
   <details class="acc">
-    <summary>Other options I weighed <small>and why Hauls</small></summary>
+    <summary>Options I weighed <small>and why Hauls</small></summary>
     <div class="inner"><div class="tiles two">
-      <div class="tl"><h3>Filter the requests inbox</h3><p>Instagram did this in <a href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/">Nov 2024</a>, sorting by sender type and follower count. But Nora remembers the reel, not the sender.</p></div>
-      <div class="tl"><h3>Cap automated DMs per person</h3><p>Meta already allows only <a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">one private reply per commenter</a>. A tighter cap hurts creators, who use keyword comments to grow.</p></div>
-      <div class="tl"><h3>Improve Saves</h3><p>A save holds the post, but the link lives in the DM chat. Hauls connects the two and leaves Saves as it is.</p></div>
-      <div class="tl"><h3>Hauls: a separate list next to the inbox</h3><p><b>Why this one:</b> it changes nothing for creators and gives receivers a way back to their links. <b>The bet:</b> people use it. The "opens from Hauls" number will tell us.</p></div>
+      <div class="tl"><h3>Filter the requests inbox</h3><p>Instagram did this in <a href="https://techcrunch.com/2024/11/01/instagram-upgrades-dms-with-focus-on-creators/">Nov 2024</a>, sorting by sender type and follower count. It sorts by sender, and Nora remembers the reel.</p></div>
+      <div class="tl"><h3>Cap automated DMs per person</h3><p>Meta already allows only <a href="https://developers.facebook.com/documentation/instagram-platform/private-replies">one private reply per commenter</a>. A tighter cap works against creators, who rely on the keyword funnel to grow.</p></div>
+      <div class="tl"><h3>Improve Saves</h3><p>A save holds the post, but the link lives in the DM thread. Hauls joins the two instead of replacing Saves.</p></div>
+      <div class="tl"><h3>Hauls: a parallel index</h3><p><b>Why this one:</b> it changes nothing in the creator's funnel and adds a way back to the receiver's links. <b>The bet:</b> people use it. The % opens from Hauls metric tells us.</p></div>
     </div></div>
   </details>
   <details class="acc">
-    <summary>Risks <small>and what covers each one</small></summary>
+    <summary>Risks <small>and how Hauls catches up</small></summary>
     <div class="inner"><div class="tiles two">
-      <div class="tl"><h3>Fewer people see promos</h3><p><b>Cover:</b> every message stays in the chat, one tap away.</p></div>
-      <div class="tl"><h3>Follow-first links get missed</h3><p><b>Cover:</b> Waiting on you keeps the creator's buttons and the follow check.</p></div>
-      <div class="tl"><h3>A friend gets tucked by mistake</h3><p><b>Cover:</b> only business accounts sending through the messaging API get sorted.</p></div>
-      <div class="tl"><h3>AI reading DMs</h3><p><b>Cover:</b> the basic version reads only public reels and links. DM reading is opt-in.</p></div>
-      <div class="tl"><h3>Sounds like an email filter</h3><p><b>Cover:</b> it sorts itself. Names and lists are optional.</p></div>
+      <div class="tl"><h3>Fewer promo impressions</h3><p><b>Catch-up:</b> every message stays in the chat, one tap away.</p></div>
+      <div class="tl"><h3>Gates lose visibility</h3><p><b>Catch-up:</b> Waiting on you keeps the creator's buttons and the follow check.</p></div>
+      <div class="tl"><h3>A friend gets tucked by mistake</h3><p><b>Catch-up:</b> only business accounts on the Messaging API get classified.</p></div>
+      <div class="tl"><h3>AI reading DMs</h3><p><b>Catch-up:</b> Level 1 reads only public reels and links. DM parsing is opt-in.</p></div>
+      <div class="tl"><h3>Sounds like a Gmail filter</h3><p><b>Catch-up:</b> it sorts itself. Names and lists are optional.</p></div>
     </div></div>
   </details>
 </section>
@@ -666,29 +719,29 @@ details.more[open]>summary{margin-bottom:12px}
 
 <!-- ACT 5 -->
 <div style="--c:#4DA3FF">
-<div class="act" id="a5"><div class="an">05</div><div><div class="al">Plan</div><h2>Build V1, then watch four numbers.</h2><p>What goes in first, what waits, and how we'd know it's working.</p></div></div>
+<div class="act" id="a5"><div class="an">05</div><div><div class="al">Plan</div><h2>Ship V1, measure four things.</h2><p>What goes in first, what waits for data, and how we'd know it's working.</p></div></div>
 
 <section class="slide rv">
   <div class="n">Scope</div>
   <h2>What ships, what waits.</h2>
   <div class="scope">
-    <div class="sc"><h3>V1 (can be measured now)</h3><ul>
-      <li>Folded creator chats and a Hauls row</li>
-      <li>A grid of reels, one per link received</li>
-      <li>Finding the link in a button, in text, or as a short link</li>
-      <li>Reel summary and link label (Muse, public only)</li>
+    <div class="sc"><h3>V1 (instrumentable)</h3><ul>
+      <li>Inbox fold + Hauls row</li>
+      <li>Reel grid of delivered links</li>
+      <li>Link extraction: button, text, short links</li>
+      <li>Reel summary + link label (Muse, public only)</li>
       <li>Waiting on you</li>
-      <li>Telling automated chats from real ones</li>
-      <li>Your own names and lists</li>
+      <li>Request classifier (Messaging API)</li>
+      <li>Names and lists</li>
     </ul></div>
-    <div class="sc"><h3>V2 (needs data or machine learning)</h3><ul>
-      <li>Better search, tuned on real searches</li>
-      <li>Reading DMs and "Ask your Hauls" (opt-in)</li>
-      <li>Automatic lists, bringing links back, link safety</li>
-      <li>A weekly list of unopened links</li>
-      <li>Saves connected to links</li>
-      <li>Creator view: requests vs. conversations</li>
-      <li>Lists you can share</li>
+    <div class="sc"><h3>V2 (needs data or ML)</h3><ul>
+      <li>Search ranking on real queries</li>
+      <li>DM parsing + Ask your Hauls (opt-in)</li>
+      <li>Smart collections, resurfacing, link safety</li>
+      <li>Weekly digest of unopened links</li>
+      <li>Saves joined to links</li>
+      <li>Creator read: requests vs. conversations</li>
+      <li>Shareable lists</li>
     </ul></div>
   </div>
 </section>
@@ -697,25 +750,25 @@ details.more[open]>summary{margin-bottom:12px}
   <div class="n">Launch metrics</div>
   <h2>How we'd know V1 is working.</h2>
   <div class="kpi">
-    <div class="k rv"><h3>Time to a friend's chat</h3><p>For the 10% who comment for links most.</p><p class="t">Target: -50% median</p></div>
-    <div class="k rv"><h3>Links reopened in 7 days</h3><p>Did the link get opened again?</p><p class="t">Target: 2x baseline</p></div>
-    <div class="k rv"><h3>Comment-to-DM use</h3><p>A safety check. Creators can't lose out.</p><p class="t">Target: flat or up</p></div>
-    <div class="k rv"><h3>% of opens from Hauls</h3><p>Are people choosing the new screen?</p><p class="t">Target: >60% at week 4</p></div>
+    <div class="k rv"><h3>Time to friend's chat</h3><p>The 10% of users who comment for links most.</p><p class="t">Target: -50% median</p></div>
+    <div class="k rv"><h3>7-day link revisit</h3><p>Did the delivered link get opened again?</p><p class="t">Target: 2x baseline</p></div>
+    <div class="k rv"><h3>Comment-to-DM participation</h3><p>Guardrail. The creator funnel can't shrink.</p><p class="t">Target: flat or up</p></div>
+    <div class="k rv"><h3>% opens from Hauls</h3><p>Are people choosing the new surface?</p><p class="t">Target: >60% at week 4</p></div>
   </div>
-  <p class="small">These targets are my placeholders. I set them without Meta's internal data.</p>
+  <p class="small">My placeholder benchmarks for success, set without Meta's internal analytics.</p>
   <details class="acc">
-    <summary>Running it <small>what I'd check weekly, and what could help it grow</small></summary>
+    <summary>Operations <small>what I'd watch weekly, and what I'd ship to grow it</small></summary>
     <div class="inner"><div class="lanes">
-      <div class="ln"><h3>Weekly checks</h3><ul>
-        <li>How often automated chats are sorted correctly, by tool (ManyChat, Chatfuel, native)</li>
-        <li>How often the link is found: button, text, short link</li>
-        <li>Messages accepted but never delivered</li>
-        <li>Friend chats folded by mistake: keep it near zero (limit to be set from real data)</li>
+      <div class="ln"><h3>Live-ops</h3><ul>
+        <li>Classifier accuracy by tool (ManyChat, Chatfuel, native), weekly drift alerts</li>
+        <li>Link extraction coverage: button, text, short links</li>
+        <li>Delivery success, watching "accepted but not delivered"</li>
+        <li>Friend threads tucked by mistake: keep it near zero (cap to be set from real data)</li>
       </ul></div>
-      <div class="ln"><h3>Ways it could grow</h3><ul>
-        <li>A weekly list of unopened links</li>
-        <li>Lists you can share</li>
-        <li>Creators opting in to show a Hauls card on their reels</li>
+      <div class="ln"><h3>Growth loops</h3><ul>
+        <li>Weekly digest of unopened links</li>
+        <li>Shareable lists</li>
+        <li>Creator opt-in Hauls cards on reels</li>
         <li>A Hauls card in Explore when friends share lists</li>
       </ul></div>
     </div></div>
@@ -724,13 +777,13 @@ details.more[open]>summary{margin-bottom:12px}
     <summary>Assumptions <small>and one open question</small></summary>
     <div class="inner">
       <ul>
-        <li>Automated DMs can be identified: they come from business accounts through the messaging API.</li>
-        <li>The first DM is a private reply tied to the comment, so it traces back to the reel.</li>
-        <li>"Delivered" means the first outside link in the automated reply.</li>
-        <li>Files behind a login are never opened.</li>
-        <li>It ships to everyone, regardless of follower count.</li>
+        <li>Automated DMs are identifiable: they come from business accounts via the Messaging API.</li>
+        <li>The first DM is a Private Reply tied to the comment, so it links back to the reel.</li>
+        <li>Delivered = first outside link in the automated reply.</li>
+        <li>Login-gated files are never fetched.</li>
+        <li>Ships to everyone, not gated by follower count.</li>
       </ul>
-      <div class="note"><b>For Meta's data team:</b> how reliably can messages that are still waiting on a follow be told apart from delivered ones, across automation tools?</div>
+      <div class="note"><b>Open for Meta's data team:</b> how reliably can gated messages be told apart from delivered ones across automation tools?</div>
     </div>
   </details>
 </section>
@@ -818,46 +871,36 @@ addEventListener('scroll',trk,{passive:true});trk();
   setTimeout(loop,700);
 })();
 
-/* feature stage: one phone, many demos */
-var F=[
- ['Friends first',[[0,'01','Friends first','Automated chats fold into one row. Friends stay on top.']]],
- ['Find it',[[1,'02','Resources as reels','What you commented on, shown as reels you can recognize.'],[10,'11','Search by reel','"pasta" finds the pasta reel, even without the sender\'s handle.'],[11,'12','Pin to top','Double-tap any card. Pinned cards stay at the top of Hauls.']]],
- ['Open it',[[2,'03','Link in a button','A card with what the creator promised, the link, and a way back to the chat.'],[3,'04','Link in message text','Links written in the message text, with no button, still show up on the card.'],[4,'05','Link per bullet','A message with five tools and five links keeps each link next to its tool.'],[7,'08','Waiting on you','Links waiting on a follow or a reply sit together, and the creator\'s buttons still work.']]],
- ['Get back to it',[[5,'06','Jump to the message','Tap "Go to chat" and the original thread opens, scrolled to the message with the link.'],[6,'07','Shows up in the chat','A chip under the delivered link shows the list you saved it to. Tap it to open the list.']]],
- ['Make it yours',[[8,'09','Rename to what you remember','"client email prompts" instead of "ChatGPT prompts for freelancers." A private name for one link.'],[9,'10','Lists across creators','Name a list anything. Once it exists, you can add any link from any creator to it.']]],
- ['Know it',[[12,'13','Knows what the link is','Muse watches the reel and checks where the link goes, so the card says "free 9-page PDF" or "link no longer works" before you tap. Search covers what\'s said in the reel too: "olive oil" finds the pasta reel.']]]
-];
-var fl=document.getElementById('fl'),fi=document.getElementById('fi'),cap=document.getElementById('fcap'),live=document.getElementById('live'),stage=document.getElementById('how');
-if(fl&&fi){
-  var cur=-1,inView=false,idle=null,btns={};
-  F.forEach(function(g){
-    var h=document.createElement('div');h.className='fg';h.textContent=g[0];fl.appendChild(h);
-    g[1].forEach(function(f){
-      var b=document.createElement('button');b.className='fb';b.type='button';b.innerHTML='<b>'+f[1]+'</b><span>'+f[2]+'</span>';
-      b.addEventListener('click',function(){pick(f[0],true);});fl.appendChild(b);btns[f[0]]={b:b,f:f};
-    });
+/* feature rows: load phones near the viewport, play on hover or tap */
+(function(){
+  var TOUCH=matchMedia('(hover:none)').matches,IDLE=TOUCH?'Tap to play':'Hover to play';
+  var cards=[].slice.call(document.querySelectorAll('.fcards .card'));
+  cards.forEach(function(c){
+    var f=c.querySelector('iframe'),lb=c.querySelector('.live b'),p=c.querySelector('.body p');
+    lb.textContent=IDLE;p.dataset.idle=p.innerHTML;
+    function send(m){try{f.contentWindow.postMessage({mini:m},'*');}catch(e){}}
+    var t=null;
+    if(!TOUCH){c.addEventListener('mouseenter',function(){clearTimeout(t);send('play');});
+      c.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){send('stop');},200);});}
+    c.addEventListener('click',function(){send('play');});
+    c._send=send;
   });
-  function setCap(f){idle='<h4>'+f[2]+'</h4>'+f[3];cap.innerHTML=idle;}
-  function setLive(on,txt){live.classList.toggle('on',on);live.querySelector('b').textContent=txt;}
-  function pick(i,user){
-    if(i===cur&&!user)return;cur=i;
-    Object.keys(btns).forEach(function(k){btns[k].b.classList.toggle('on',+k===i);});
-    setCap(btns[i].f);setLive(false,'Loading');
-    fi.src='demo.html?mini='+i+'&hover&v=1214';
-  }
-  function send(m){try{fi.contentWindow.postMessage({mini:m},'*');}catch(e){}}
+  var lio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){var f=e.target.querySelector('iframe');if(!f.src)f.src=f.dataset.src;lio.unobserve(e.target);}
+  });},{rootMargin:'700px 0px'});
+  cards.forEach(function(c){lio.observe(c);});
   addEventListener('message',function(e){
-    if(e.source!==fi.contentWindow)return;var d=e.data;if(!d)return;
-    if(d.miniState==='idle'){setLive(false,'Ready');if(inView)send('play');}
-    else if(d.miniState==='playing'){setLive(true,'Playing');}
-    else if(d.miniCap){cap.innerHTML='<span class="stp">Step '+d.k+' of '+d.n+'</span>'+d.miniCap;}
+    var d=e.data;if(!d)return;
+    var c=cards.filter(function(x){return x.querySelector('iframe').contentWindow===e.source;})[0];if(!c)return;
+    var p=c.querySelector('.body p'),lb=c.querySelector('.live b');
+    if(d.miniState){var on=d.miniState==='playing';c.classList.toggle('playing',on);lb.textContent=on?'Playing':IDLE;
+      if(!on){p.innerHTML=p.dataset.idle;p.classList.remove('cap');}}
+    else if(d.miniCap&&c.classList.contains('playing')){p.classList.add('cap');p.innerHTML='<span class="stp">'+d.k+' / '+d.n+'</span>'+d.miniCap;}
   });
-  new IntersectionObserver(function(es){es.forEach(function(e){
-    inView=e.isIntersecting;
-    if(inView){ if(cur<0)pick(0); else send('play'); }
-    else if(cur>=0){send('stop');setLive(false,'Paused');if(idle)cap.innerHTML=idle;}
-  });},{threshold:.25}).observe(document.querySelector('#how .fp'));
-}
+  /* on touch screens there is no hover, so play whichever phone is centered */
+  if(TOUCH){var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.8)e.target._send('play');else e.target._send('stop');});},{threshold:[0,.8]});
+    cards.forEach(function(c){tio.observe(c);});}
+})();
 })();
 </script>
 </body>
