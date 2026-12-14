@@ -343,6 +343,8 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tlist button.done{color:#9A98A3}
 @media (hover:hover) and (pointer:fine){.tlist button:hover{background:#EFEFEF}}
 .shout{margin:14px 6px 12px;padding:10px 14px 11px;background:#FFD84D;color:#1A1400;border:2.5px solid #1A1400;border-radius:12px;box-shadow:4px 4px 0 #1A1400;transform:rotate(-1.8deg);text-align:center;animation:shoutwig 2.4s ease-in-out infinite}
+.phase{margin:2px 2px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#737373}
+body.dk .phase{color:#A6A3B3}
 .shout b{display:block;font-size:19px;line-height:22px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
 .shout span{display:block;font-size:12px;line-height:16px;font-weight:600;margin-top:2px}
 @keyframes shoutwig{0%,100%{transform:rotate(-1.8deg) scale(1)}50%{transform:rotate(-1deg) scale(1.03)}}
@@ -537,6 +539,8 @@ body.dk .cannow{color:#F2F1F6}
 .dnav .br{display:flex;flex-direction:column;line-height:1}
 .dnav .br b{font-size:24px;font-weight:900;letter-spacing:-.03em}
 .dnav .br span{margin:3px 0 0!important;font-size:11px!important;font-weight:600!important;letter-spacing:.04em;text-transform:uppercase}
+.dnav a.br{padding:0;background:none;color:#141218;border-radius:0}
+body.dk .dnav a.br{color:#F2F1F6}
 @media (max-width:820px){.dnav .br b{font-size:19px}}
 @media (min-width:1600px){.dnav .in{max-width:1440px}}
 .author{position:fixed;bottom:16px;left:250px;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:8px 14px 8px 8px;background:rgba(28,27,35,.85);backdrop-filter:blur(12px);border:1px solid #2C2A36;border-radius:14px;transition:opacity .2s}
@@ -553,7 +557,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <body class="dk">
 <aside class="panel" id="panel"></aside>
 <main class="stage"><div class="scaler" id="scaler"><div class="phone"><div class="screen" id="screen" data-t="dark"></div></div></div></main>
-<nav class="dnav"><div class="in"><div class="br"><b>Hauls</b><span>Instagram DMs concept</span></div><div class="sp"></div><a href="./">Pitch</a><a href="demo.html" class="cur">Demo</a><a href="features.html">Features</a></div></nav>
+<nav class="dnav"><div class="in"><a class="br" href="./" aria-label="Hauls home"><b>Hauls</b><span>Instagram DMs concept</span></a><div class="sp"></div><a href="./">Pitch</a><a href="demo.html" class="cur">Demo</a><a href="features.html">Features</a></div></nav>
 <a class="author" href="./#bio"><img src="archana.jpg" alt="Archana Raghu Prasad"><div class="ai"><span class="al">Author</span><span class="an">Archana Raghu Prasad</span><span class="ad">Educational concept only. Not affiliated with Meta. Handles and people are invented.</span></div></a>
 <div class="mbar" id="mbar"><button data-mm="menu">Menu</button><button class="wt" data-mm="watch">Play</button><button class="nx" data-mm="next">Start</button></div>
 <div class="tcap" id="tcap" aria-live="polite"></div>
@@ -1331,7 +1335,7 @@ function watchTab(){ const i=Math.min(TOUR.i,BEATS.length-1), pct=Math.round((TO
   return `<div class="tw"><p class="lead">A narrated walkthrough. Tooltips appear next to each action on the phone. Tap the phone to take over.</p>
   <button class="tplay ${TOUR.on?'pause':''}" data-tour="toggle">${label}</button>
   <div class="tnow"><div class="ch">${i+1} / ${BEATS.length} · ${BEATS[i].ch||''}</div><div class="ac ${TOUR.on?'':'idle'}"><i></i>${status}</div><div class="tbar"><i style="width:${pct}%"></i></div></div>
-  <div class="tlist">${BEATS.map((x,k)=>`${k===5?'<div class="shout"><b>Now add Hauls!</b><span>Same Nora, same inbox. Everything below is the fix.</span></div>':''}<button data-tour="${k}" class="${k===i&&TOUR.started?'cur':k<i||TOUR.done?'done':''}"><b>${k+1}</b>${x.ch||x.ln.slice(0,38)}</button>`).join('')}</div>
+  <div class="tlist">${BEATS.map((x,k)=>`${k===0?'<div class="phase">Navigating your inbox today</div>':''}${k===5?'<div class="shout"><b>What you can do with Hauls</b></div>':''}<button data-tour="${k}" class="${k===i&&TOUR.started?'cur':k<i||TOUR.done?'done':''}"><b>${k+1}</b>${x.ch||x.ln.slice(0,38)}</button>`).join('')}</div>
   <p class="foot">Educational concept by Archana Raghu Prasad. Not affiliated with Meta. Handles and people are invented.</p></div>`; }
 
 async function runTour(from){ if(typeof diyEnd==='function') diyEnd(); TOUR.run++; const r=TOUR.run; TOUR.on=true; TOUR.started=true; TOUR.done=false; document.body.classList.add('touring'); document.body.classList.remove('menu-open');
