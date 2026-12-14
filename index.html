@@ -276,6 +276,11 @@ details.more[open]>summary{margin-bottom:12px}
 .sc li{font-size:14.5px}
 .sc li::before{width:5px;height:5px;top:.75em}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.slide,.notes li{scroll-margin-top:calc(var(--navh) + 64px)}
+.asm .sc:last-child:nth-child(odd){grid-column:1/-1}
+.asm h3 .own{font-family:inherit;text-transform:none;letter-spacing:0;color:var(--mute);font-weight:500;margin-left:6px}
+.asm li{font-size:14px}
+.bk{font-size:11.5px;font-weight:600;text-decoration:none;white-space:nowrap;margin-left:4px}
 .k{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .k h3{font-size:14px;margin-bottom:2px;font-weight:700}
 .k p{font-size:13.5px;color:var(--mute);line-height:1.45}
@@ -536,7 +541,7 @@ details.more[open]>summary{margin-bottom:12px}
   <p class="small">Eight sources, one pattern: things land in DMs and are hard to find again.</p>
 </section>
 
-<section class="slide rv">
+<section class="slide rv" id="s-metrics">
   <div class="n">Why Instagram doesn't see it</div>
   <h2>Its own numbers read this wrong.</h2>
   <p>A comment-to-DM exchange is a request flow with one reply. Four common numbers mislead, and each has a fix.</p>
@@ -564,7 +569,7 @@ details.more[open]>summary{margin-bottom:12px}
   </ul>
 </section>
 
-<section class="slide rv">
+<section class="slide rv" id="s-jtbd">
   <div class="n">The job to be done</div>
   <h2>What Nora hires Hauls to do.</h2>
   <p class="jtbd">When I comment a keyword for a creator's resource, I want to <span>retrieve it by what it was</span>, so I can use it without digging through chats or losing my friends' messages.</p>
@@ -611,7 +616,7 @@ details.more[open]>summary{margin-bottom:12px}
   <div class="fcta"><a class="p" href="demo.html?play">Watch the 90s walkthrough</a><a href="demo.html">Try it yourself</a></div>
 </section>
 
-<section class="slide rv">
+<section class="slide rv" id="s-routing">
   <div class="n">Routing and storage</div>
   <h2>One copy of every message. Hauls is a view.</h2>
   <p class="sub">Threads stay in the DM store, as they do today. Hauls filters them out of the main inbox, the way Requests and General already do, and indexes the links inside. A card points at a message. It holds no copy.</p>
@@ -647,14 +652,14 @@ details.more[open]>summary{margin-bottom:12px}
   <p class="small">Each category has its own switch, and folding can be turned off. Friends' notifications don't change.</p>
 </section>
 
-<section class="slide rv">
+<section class="slide rv" id="s-saves">
   <div class="n">Saves, joined up <span class="tag">Concept · not in the prototype</span></div>
   <h2>Open a saved reel, retrieve its link.</h2>
   <p>Saves index posts, while the link sits in the DM thread. Hauls attaches each delivered link to the reel you saved and marks the Hauls card "also saved". The same resource is reachable from either place.</p>
   <p class="small">Evidence: the Substack author above had 2,815 saves and says the useful parts were stuck in the caption or the reel.</p>
 </section>
 
-<section class="slide rv">
+<section class="slide rv" id="s-ai">
   <div class="n">Under the hood</div>
   <h2>Muse understands, predicts and acts.</h2>
   <p class="sub">Meta AI runs on Muse Spark. Spark 1.1 describes video in detail and processes picture and audio together, so the context of a reel and the destination of a link can both be summarized.</p>
@@ -707,7 +712,7 @@ details.more[open]>summary{margin-bottom:12px}
   </div>
 </section>
 
-<section class="slide rv">
+<section class="slide rv" id="s-privacy">
   <div class="n">Privacy</div>
   <h2>Private by scope.</h2>
   <p class="sub">Hauls reads as little as it can, and only where Instagram already knows the sender is automated.</p>
@@ -760,7 +765,7 @@ details.more[open]>summary{margin-bottom:12px}
 <div style="--c:#4DA3FF">
 <div class="act" id="a5"><div class="an">05</div><div><div class="al">Plan</div><h2>Ship V1, measure four things.</h2><p>What goes in first, what waits for data, and how we'd know it's working.</p></div></div>
 
-<section class="slide rv">
+<section class="slide rv" id="s-scope">
   <div class="n">Scope</div>
   <h2>What ships, what waits.</h2>
   <div class="scope">
@@ -789,7 +794,7 @@ details.more[open]>summary{margin-bottom:12px}
   </div>
 </section>
 
-<section class="slide rv">
+<section class="slide rv" id="s-launch">
   <div class="n">Launch metrics</div>
   <h2>How we'd know V1 is working.</h2>
   <div class="kpi">
@@ -818,19 +823,14 @@ details.more[open]>summary{margin-bottom:12px}
       </ul></div>
     </div></div>
   </details>
-  <details class="acc">
-    <summary>Assumptions <small>and one open question</small></summary>
-    <div class="inner">
-      <ul>
-        <li>Automated DMs are identifiable: they come from business accounts via the Messaging API.</li>
-        <li>The first DM is a Private Reply tied to the comment, so it links back to the reel.</li>
-        <li>Delivered = first outside link in the automated reply.</li>
-        <li>Login-gated files are never fetched.</li>
-        <li>Ships to everyone, not gated by follower count.</li>
-      </ul>
-      <div class="note"><b>Open for Meta's data team:</b> how reliably can gated messages be told apart from delivered ones across automation tools?</div>
-    </div>
-  </details>
+</section>
+
+<section class="slide rv" id="assumptions">
+  <div class="n">Assumptions</div>
+  <h2>17 assumptions to validate, by owner.</h2>
+  <p class="sub">Every assumption on this page, in one list. Each links back to the section it affects.</p>
+  <div class="scope asm"><div class="sc rv"><h3>Platform <span class="own">Meta engineering</span></h3><ul><li>Automated DMs can be identified: they come from business accounts through the Messaging API. <a class="bk" href="#s-routing">Routing ↑</a></li><li>The first DM is a private reply tied to the comment, so it traces back to the reel. <a class="bk" href="#s-routing">Routing ↑</a></li><li>Instagram can tell API-sent messages from ones typed in the app. <a class="bk" href="#s-routing">Routing ↑</a></li><li>A request opened from Hauls can stay unaccepted, with no read receipt sent. <a class="bk" href="#s-routing">Routing ↑</a></li></ul></div><div class="sc rv"><h3>ML <span class="own">Meta's ML team</span></h3><ul><li>Explore's user-interest embedding can be served on a DM surface. <a class="bk" href="#s-ai">AI ↑</a></li><li>The request classifier holds its accuracy across ManyChat, Chatfuel and native tools. <a class="bk" href="#s-ai">AI ↑</a></li><li>A reel summary computed once can be reused for every commenter. <a class="bk" href="#s-ai">AI ↑</a></li></ul></div><div class="sc rv"><h3>Privacy <span class="own">Privacy and legal teams</span></h3><ul><li>Opt-in DM reading fits Instagram's encryption plans. How isn't public. <a class="bk" href="#s-privacy">Privacy ↑</a></li><li>Files behind a login are never fetched. <a class="bk" href="#s-privacy">Privacy ↑</a></li></ul></div><div class="sc rv"><h3>Metrics <span class="own">Data team</span></h3><ul><li>Launch targets are placeholders, set without Meta's internal data. <a class="bk" href="#s-launch">Launch metrics ↑</a></li><li>30 minutes is the threshold for "the automation may not have sent it." <a class="bk" href="#s-routing">Routing ↑</a></li><li>"Delivered" means the first outside link in the automated reply. <a class="bk" href="#s-launch">Launch metrics ↑</a></li><li>The request filters' effect on comment-to-DM replies is untested. <a class="bk" href="#n2">Notes ↑</a></li></ul></div><div class="sc rv"><h3>Product <span class="own">My framing</span></h3><ul><li>The job to be done and its three layers are my framing, not interview results. <a class="bk" href="#s-jtbd">Job to be done ↑</a></li><li>The critique of Instagram's metrics is an outsider's view. <a class="bk" href="#s-metrics">Metrics ↑</a></li><li>Hauls ships to everyone, regardless of follower count. <a class="bk" href="#s-scope">Scope ↑</a></li><li>Saves joined to links is a concept, not in the prototype. <a class="bk" href="#s-saves">Saves ↑</a></li></ul></div></div>
+  <div class="note"><b>Open for Meta's data team:</b> how reliably can gated messages be told apart from delivered ones across automation tools?</div>
 </section>
 </div>
 
