@@ -142,6 +142,13 @@ li b{font-weight:700}
 .persona .pbits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .persona .pbits span{font-size:12.5px;color:var(--mute);line-height:1;padding:6px 12px;border:1px solid var(--line);border-radius:100px;white-space:nowrap}
 .persona .pbits span i{font-style:normal;margin-right:4px}
+.plan{display:flex;gap:16px;align-items:center;margin-top:12px;padding:14px 18px;border:1px solid var(--line);border-left:3px solid #1F9D8A;border-radius:14px;background:var(--bg)}
+.plan .pd{flex:none;width:52px;text-align:center;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:6px 0}
+.plan .pd span{display:block;font-family:var(--mono);font-size:10px;font-weight:700;color:#1F9D8A;letter-spacing:.08em}
+.plan .pd b{font-size:22px;font-weight:800}
+.plan .pl{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1F9D8A}
+.plan b{font-size:16px}
+.plan p{font-size:14px!important;color:var(--mute);margin-top:2px}
 .dms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .dm{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .dm .av{width:44px;height:44px;font-size:17px}
@@ -354,10 +361,10 @@ details.more[open]>summary{margin-bottom:12px}
     </div>
   </div>
   <div class="ib" aria-hidden="true">
-    <div class="ib-h">Nora's messages <small>Emily, her friend, sinks to 18th</small></div>
+    <div class="ib-h">Nora's messages <small>Emily's Saturday plan sinks to 18th</small></div>
     <div class="ibl" id="ibl"></div>
     <div class="ib-gap">· · ·</div>
-    <div class="ir self"><span class="av" style="background:#1F9D8A">E</span><div><b>emily</b><span>are we still on for saturday??</span></div><span class="rank" id="rk">1st</span></div>
+    <div class="ir self"><span class="av" style="background:#1F9D8A">E</span><div><b>emily</b><span>bottomless mimosas brunch deal Saturday?? need to book by Thursday 🥂</span></div><span class="rank" id="rk">1st</span></div>
   </div>
 </header>
 
@@ -411,10 +418,13 @@ details.more[open]>summary{margin-bottom:12px}
         <span><i>📱</i> Posts often, pretty private</span>
         <span><i>🔁</i> Reels daily</span>
         <span><i>💬</i> Comments keywords</span>
-        <span><i>🧑‍🤝‍🧑</i> Friend Emily plans Saturday with her</span>
         <span><i>🔗</i> Loses the link</span>
       </div>
     </div>
+  </div>
+  <div class="plan">
+    <div class="pd"><span>SAT</span><b>🥂</b></div>
+    <div><div class="pl">Saturday plan</div><b>Brunch and mimosas with Emily</b><p>Emily finds the deals. Nora just has to say yes in time.</p></div>
   </div>
 </section>
 
@@ -430,6 +440,16 @@ details.more[open]>summary{margin-bottom:12px}
     <div class="tl rv"><h3>She doesn't follow these creators</h3><p>Reels surface people she's never heard of. Their handles are meaningless to her.</p></div>
     <div class="tl rv"><h3>Nothing says what the reel was about</h3><p>The handle doesn't help. The link doesn't help. Was it hair, skin, or a recipe?</p></div>
     <div class="tl rv"><h3>The link is buried in one of six chats</h3><p>One creator sent three links. Or three creators sent similar ones. She's scrolling through all of them.</p></div>
+  </div>
+</section>
+
+<section class="slide rv">
+  <div class="n">Who gets missed</div>
+  <h2>Emily's brunch deal arrived Tuesday. Nora saw it Friday.</h2>
+  <div class="dms emd">
+    <div class="dm" style="--d:.15s"><span class="av" style="background:#1F9D8A">E</span><div><b>emily</b><span class="t">Tue</span><p>bottomless mimosas brunch deal Saturday?? need to book by Thursday 🥂</p></div></div>
+    <div class="dm" style="--d:1s"><span class="av" style="background:#1F9D8A">E</span><div><b>emily</b><span class="t">Thu</span><p>nvm it's fully booked 😭</p></div></div>
+    <div class="dmq">Seen Friday, under 14 creator threads. The plan was gone by then.</div>
   </div>
 </section>
 
@@ -458,7 +478,7 @@ details.more[open]>summary{margin-bottom:12px}
 <section class="slide stat rv">
   <div class="n">The result</div>
   <div class="stats">
-    <div><div class="bn"><span class="cnt" data-to="18">18</span><sup>th</sup></div><p>where her friend Emily's chat ends up</p></div>
+    <div><div class="bn"><span class="cnt" data-to="18">18</span><sup>th</sup></div><p>where Emily's Saturday plan ends up</p></div>
     <div><div class="bn"><span class="cnt" data-to="14">14</span><sup>of 17</sup></div><p>chats above Emily are creators (the other 3 are friends)</p></div>
     <div><div class="bn"><span class="cnt" data-to="4">4</span></div><p>steps before the link shows up</p></div>
   </div>
